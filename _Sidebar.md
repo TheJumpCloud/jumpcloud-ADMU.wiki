@@ -30,7 +30,7 @@
 ### Definitions
 * [Definitions](definitions)
 
-## Windows Profile & Types
+## Windows Profile Types
 * [Local User Profile](local-user-profile)
 * [Roaming User Profile](roaming-user-profile)
 * [Microsoft Based Profiles](microsoft-based-profile)
