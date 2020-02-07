@@ -1,4 +1,3 @@
-## Computer Account Secure Channel
 When a computer is bound to AD it forms a secure channel between the system and the domain controller. Once this has been established it renews automatically within compliance of various default and changeable settings. By default this secure channel is renegotiated every 30 days. Before that time it is renewed so Active Directory tasks,jobs and querys can occur. If it is not renewed the secure channel results in a broken state. In relation to the JumpCloud ADMU, querys about the domain accounts on a system can no longer resolve and the USMT will not work as expected.
 
 Because of this, we have added a check infront of both the GUI and CLI tools. This will check the status of the 'Secure Channel' and error out or continue depending on the result.
