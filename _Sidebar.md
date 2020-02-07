@@ -29,7 +29,6 @@
 
 ### Definitions
 * [Definitions](definitions)
-* [Log Levels](log-levels)
 
 ## Windows Profile & Types
 * [Local User Profile](local-user-profile)
