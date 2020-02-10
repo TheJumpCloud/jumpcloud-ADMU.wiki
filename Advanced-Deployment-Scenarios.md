@@ -1,8 +1,8 @@
-The ADMU has been developed with large scale deployments in mind. As the tool stands today we are looking to gather customer input on the various environments and use cases, from this we can tweak and improve to the tool to solve a range of scenarios and stream line the account conversion process.
+The ADMU has been developed with large scale deployments in mind. Organizations with multiple domain-bound systems should be able to mass migrate systems using ADMU.
 
- Powershell Remoting Scenario:
+ PowerShell Remoting Scenario:
 
- It is possible to utilize Powershell Remoting to query, report & execute the ADMU tool on multiple systems from a domain controller or member server.
+ The ADMU tool can be used in conjunction with PowerShell Remoting to query, report & execute aginst multiple systems from a domain controller or member server.
 
  Report local accounts example
 ```powershell

@@ -1,14 +1,17 @@
 **Approximate timings:**
 
- Timings are direcly related to the both the size and number of files present in the windows profile and the speed of the system and its hardware.
+Timings are dependent on the following:
 
- Some aproximations from VM i5-7260 2.2GHz, 512GB RAM, SSD
+* Size and number of files present in a windows profile
+* Speed of the target system and its hardware.
 
- :5 start → scanstate (USMT on win10)
- :40 start → scanstate (NO USMT on system)
+Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD storage are provided below
 
- 2:40 start → loadstate (USMT installed on win10)
+:5 start → scanstate (USMT on win10)
+:40 start → scanstate (NO USMT on system)
 
- 1:00 loadstate → install agent (win10 missing prereq c++)
+2:40 start → loadstate (USMT installed on win10)
 
- **Total Time Estimate: Between 2:30 → 5:00**
+1:00 loadstate → install agent (win10 missing prerequisite c++)
+
+**Total Time Estimate: Between 2:30 → 5:00**

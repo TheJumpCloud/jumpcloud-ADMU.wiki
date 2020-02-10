@@ -1,12 +1,12 @@
- This is a Powershell based GUI executable that utilizes WPF to collect input parameters to pass to the ADMU powershell code.
+The ADMU GUI is a Powershell based executable that utilizes Windows Presentation Foundation (WPF) to collect input parameters and pass those to the ADMU powershell code. 
 
- If the GUI is ran and a system that is not domain joined the utility will not let the user continue with the process. The only option is to quit the application.
+The ADMU GUI should only be run on domain joined systems. If the GUI is ran on a system that is not domain joined, the utility will not let the user continue - The only option is to quit the application.
 
 ![image7](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_7.png)
 
 ### Using the ADMU GUI
 
-To use the GUI run the .exe file on your system as administrator from the Download Links above. It is also required to unblock the Security setting stating `This file came from another computer and might be blocked to help protect this computer`. It may also be flagged by antivirus software and need to be excluded. This will be addressed by code signing the file in a future release and this step no longer be required.
+To use the GUI, run the .exe file on your system as administrator from the [latest release](#FIXME). It is currently required to unblock the Security setting stating: `This file came from another computer and might be blocked to help protect this computer`. The ADMU GUI may be flagged by antivirus software and need to be excluded. Code signing will addressed these issues in a future release.
 
 ![image48](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_48.png)
 

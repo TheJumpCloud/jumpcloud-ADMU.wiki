@@ -1,18 +1,15 @@
 # JumpCloud Active Directory Migration Utility - JCADMU
 
-
 ### Who should use it?
 
-The JumpCloud ADMU is designed for Active Directory or Azure AD migration scenarios, it should be utilized by admins trying to migrate off AD or Azure AD and onto JumpCloud while still keeping current profiles for their users intact.
+The JumpCloud ADMU is designed for Active Directory or Azure AD migration scenarios, it can be utilized by admins who wish to migrate off AD or Azure AD and onto JumpCloud while keeping user profiles intact.
 
 ### What is it?
 
-The Jumpcloud Active Directory Migration Utility’ or ADMU is designed to aid in the conversion of windows non local profiles to local profiles to allow takeover by jumpcloud on systems.
+The JumpCloud Active Directory Migration Utility or ADMU is designed to convert Windows non-local user profiles to local profiles which can ben be managed by JumpCloud.
 
-### Why do i need it?
+### Why do I need it?
 
-JumpCloud has the ability to sync and bind to windows local accounts. However in migration scenarios where the system is currently bound to active directory or azure AD the account can not simply be ‘taken over’. Instead various steps must be taken to prepare and convert the target profile to a state it can be taken over and bound to jumpcloud.
+JumpCloud has the ability to sync and bind to Windows local accounts. However, in migration scenarios where the system is currently bound to active directory or Azure AD, the account can not be taken over. Instead, numerous steps must be taken to prepare and convert the target profile to a state which can be taken over and bound to JumpCloud. The JumpCloud Active Directory Migration Utility automates the otherwise tedious steps to convert AD/ Azure AD profiles to local profiles.
 
-
-Continue to [Getting Started](Getting-Started) for further in depth information about the tool and its use.
-
+Continue to [Getting Started](Getting-Started) for in depth information about the tool and its use.
