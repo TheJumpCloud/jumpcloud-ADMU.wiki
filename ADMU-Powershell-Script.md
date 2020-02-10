@@ -1,4 +1,5 @@
-The powershell script Migration.ps1 requires Functions.ps1 to be present in the same directory as it relies on importing functions from the Functions.ps1 file to work.
+To run the powershell script from the CLI, it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
+
 
 ![image8](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_8.png)
 
