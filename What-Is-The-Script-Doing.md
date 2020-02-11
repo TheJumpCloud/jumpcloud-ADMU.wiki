@@ -1,10 +1,13 @@
-The following example scenario should help provide insight into how the ADMU tool works. This example assumes the following:
+The following example scenario should provide insight into how the ADMU tool works. The example assumes the following:
 
-Domain joined system 10PRO18091 on domain JCADB2.local with Local Domain Account named JCADB2\bob.lazar and a local account named 10PRO18091\Administrator.
+A domain-joined system 10PRO18091 on domain JCADB2.local with local domain account named JCADB2\bob.lazar and a local account named 10PRO18091\Administrator.
 
-Example Migration:
+Using the ADMU, the domain-joined account JCADB2\bob.lazar is to be copied to a local account 10PRO18091\blazar. The system is scheduled to be removed from the JCADB2.local domain. JumpCloud should then be installed and automatically take over the local 10PRO18091\blazar account.
+
+Example Migration Scenario:
+
 * Convert JCADB2\bob.lazar to 10PRO18091\blazar
-* Unjoin System from JCADB2.local domain
+* Remove System from JCADB2.local domain
 * Install JumpCloud agent onto system
 
 ![image15](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_15.png)
