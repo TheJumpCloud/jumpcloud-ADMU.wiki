@@ -24,7 +24,7 @@
 
 ## Definitions
 * [Windows and Microsoft Tools](windows-and-microsoft-tools)
-* [Local User Profile](local-user-profile)
+* [Windows Profiles and Profile Types](windows-profiles-and-profile-types)
 * [Roaming User Profile](roaming-user-profile)
 * [Microsoft Based Profiles](microsoft-based-profile)
 * [Azure AD Join](azure-ad-join)
