@@ -26,7 +26,7 @@
 * [Windows and Microsoft Tools](windows-and-microsoft-tools)
 * [Windows Profiles and Profile Types](windows-profiles-and-profile-types)
 * [Azure AD Join](azure-ad-join)
-* [Azure AD Registration](-azure-ad-registration)
+* [Azure AD Registration](azure-ad-registration)
 * [Hybrid Azure AD Join](hybrid-azure-ad-join)
 
 ### Future Developments
