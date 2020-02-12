@@ -24,7 +24,8 @@
 * [Log Levels](log-levels)
 * [Troubleshooting Errors](troubleshooting-errors)
 
-### Usage Notes And Examples
+### Usage Notes And Scenarios
+* [Online](what-is-the-script-doing)
 * [What Is The Script Doing?](what-is-the-script-doing)
 
 ### Definitions
