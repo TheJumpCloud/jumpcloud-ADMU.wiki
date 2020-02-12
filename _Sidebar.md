@@ -23,7 +23,7 @@
 * [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 
 ## Definitions
-* [Definitions](definitions)
+* [Windows and Microsoft Tools](windows-and-microsoft-tools)
 * [Local User Profile](local-user-profile)
 * [Roaming User Profile](roaming-user-profile)
 * [Microsoft Based Profiles](microsoft-based-profile)
