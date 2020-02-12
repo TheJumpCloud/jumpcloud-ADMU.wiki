@@ -12,7 +12,7 @@
 * [What Is The Script Doing?](what-is-the-script-doing)
 * [Expected Performance](expected-performance)
 
-### ADMU Deployment Options
+#### ADMU Deployment Options
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
