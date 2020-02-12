@@ -4,7 +4,7 @@ The ADMU GUI should only be run on domain joined systems. If the GUI is ran on a
 
 ![image7](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_7.png)
 
-### Using the ADMU GUI
+### Launching the ADMU GUI
 
 To use the GUI, run the .exe file on your system as administrator from the [latest release](#FIXME). It is currently required to unblock the Security setting stating: `This file came from another computer and might be blocked to help protect this computer`. The ADMU GUI may be flagged by antivirus software and need to be excluded. Code signing will addressed these issues in a future release.
 
@@ -16,3 +16,5 @@ To resolve this right click on the .exe that you wish to run and select "Propert
 ![image47](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_47.png)
 
 On the security tab check the box for "Unblock" click "Ok" and you will be able to open the .exe
+
+
