@@ -1,9 +1,9 @@
-### Table of Contents
+# Table of Contents
 
 * [Introduction](Home)
 * [Getting Started](Getting-Started)
 
-### Details
+## Details
 
 * [Change Log](change-log)
 * [Supported O/S's](supported-oss)
@@ -12,14 +12,14 @@
 * [What Is The Script Doing?](what-is-the-script-doing)
 * [Expected Performance](expected-performance)
 
-### Known Issues
-
-* [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
-
 ### ADMU Deployment Options
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
+
+### Known Issues
+
+* [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 
 ### Troubleshooting
 * [Log Levels](log-levels)
