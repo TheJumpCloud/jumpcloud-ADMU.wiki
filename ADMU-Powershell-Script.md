@@ -1,4 +1,4 @@
-The ADMU can be run as a PowerShell command line interface tool. To run ADMU CLI, the Migration.ps1 and Functions.ps1 files should exist in the same directory since the Migration.ps1 files relies on imported functions from the Functions.ps1.
+To run the powershell script from the CLI, it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
 
 ![image8](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_8.png)
 
