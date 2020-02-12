@@ -15,3 +15,5 @@ This can be achieved using the `$AzureADProfile=$true` parameter.
 
 
 ![image1](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_1.png)
+
+https://docs.microsoft.com/en-us/azure/active-directory/devices/concept-azure-ad-join
