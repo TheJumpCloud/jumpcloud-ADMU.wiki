@@ -39,7 +39,7 @@ The 'Local Account Password' is the password used for the newly created account.
 
 ![image19](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_19.png)
 
- Once a profile is selected and text boxes correctly(#FIXME) filled out, the ‘Migrate Profile’ button will become active and can be clicked and the JCADMU.ps1 script will be passed the parameters and ran.
+When a domain profile is selected and parameters inputted correctly, the ‘Migrate Profile’ button will become active and can be clicked this will pass the entered parameters to the migration script.
 
 ## ADMU Steps - What is the script doing?
 
@@ -94,7 +94,7 @@ If installed on the system, the Windows ADK should display in the Control Panel 
 
 ![image29](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_29.png)
 
-Windows ADK and USMT should also be installed under C:\adk:
+Windows ADK and USMT should also be installed under C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\User State Migration Tool:
 
 ![image30](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_30.png)
 
@@ -115,8 +115,6 @@ If the size of the profile exceeds the remaining disk space, the copy could fail
 Although this duplication requires additional time and storage space, it provides admins the ability to revert and return the system to the original state.
 
 ![image31](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_31.png)
-
-![image32](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_32.png)
 
 UPDATE TO C:\WINDOWS\TEMP\JCADMU\
 
