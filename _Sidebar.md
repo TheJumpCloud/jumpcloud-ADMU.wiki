@@ -9,6 +9,7 @@
 * [Supported O/S's](supported-oss)
 * [Computer Account Secure Channel](computer-account-secure-channel)
 * [EULA & Legal Explanation](eula-legal-explanation)
+* [What Is The Script Doing?](what-is-the-script-doing)
 * [Expected Performance](expected-performance)
 
 ### Known Issues
@@ -24,9 +25,7 @@
 * [Log Levels](log-levels)
 * [Troubleshooting Errors](troubleshooting-errors)
 
-### Usage Notes And Scenarios
-* [Online](what-is-the-script-doing)
-* [What Is The Script Doing?](what-is-the-script-doing)
+
 
 ### Definitions
 * [Definitions](definitions)
