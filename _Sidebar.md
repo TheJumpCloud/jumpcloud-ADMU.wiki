@@ -1,4 +1,4 @@
-# Table of Contents
+# Overview
 
 * [Introduction](Home)
 * [Getting Started](Getting-Started)
@@ -17,20 +17,13 @@
 * [ADMU Powershell Script](admu-powershell-script)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
 
-### Known Issues
-
-* [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
-
-### Troubleshooting
+###### Troubleshooting
 * [Log Levels](log-levels)
 * [Troubleshooting Errors](troubleshooting-errors)
+* [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 
-
-
-### Definitions
+## Definitions
 * [Definitions](definitions)
-
-## Windows Profile Types
 * [Local User Profile](local-user-profile)
 * [Roaming User Profile](roaming-user-profile)
 * [Microsoft Based Profiles](microsoft-based-profile)
