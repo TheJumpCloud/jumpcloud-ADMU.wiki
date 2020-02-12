@@ -1,4 +1,6 @@
-To run the powershell script from the CLI, it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
+It is possible to call the powershell script directly passing in parameters. For this it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
+
+_**IMG - PS_functions_start-migration**_
 
 ![image8](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_8.png)
 
@@ -11,6 +13,8 @@ To run the powershell script from the CLI, it is required to run the functions.p
  If the parameters -AcceptEULA -InstallJCAgent -LeaveDomain or -ForceReboot are not added, they will default to $false.
 
  The PowerShell script validates the main parameters (DomainUserName, JumpCloudUserName, TempPassword and JumpCloudConnectKey) and requires that those parameters contain values. The -JumpCloudConnectKey parameter must be 40 characters.
+
+_**IMG - PS_wrong_connect_key**_
 
 ![image10](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_10.png)
 
