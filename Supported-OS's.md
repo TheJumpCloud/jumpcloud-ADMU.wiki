@@ -10,8 +10,8 @@ The [gui_jcadmu.exe](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/admu-gu
 
 Although Windows 7 is no longer officially supported it is possible to run the tool as long as .net4.5 & WMF5.1 is installed on the system.
 
-.net 4.5
+- .net 4.5
 https://www.microsoft.com/en-us/download/details.aspx?id=30653
 
-Windows Management Framework 5.1
+- Windows Management Framework 5.1
 https://www.microsoft.com/en-us/download/details.aspx?id=54616
