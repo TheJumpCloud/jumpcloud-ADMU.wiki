@@ -18,3 +18,10 @@ Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD
 
 ---------------------------
 EXE clicked --> GUI 15s depends on installed apps, number of accounts
+NO USMT installed GUI--> SCANSTATE 50s
+SCANSTATE --> LOADSTATE 55s
+load state to end 2:15 -55s 
+LOADSTATE--> INSTALL AGENT NO C++  3:20 - 2:15-55s
+
+
+
