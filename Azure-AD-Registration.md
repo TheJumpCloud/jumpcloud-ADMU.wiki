@@ -3,3 +3,5 @@ A system can also be ‘registered’ to ‘Azure AD’, this is primarily for B
 ![image2](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_2.png)
 
 ![image3](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_3.png)
+
+https://docs.microsoft.com/en-us/azure/active-directory/devices/concept-azure-ad-register
