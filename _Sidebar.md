@@ -6,7 +6,7 @@
 ## Details
 
 * [Change Log](change-log)
-* [Supported O/S's](supported-oss)
+* [Supported O/S's](supported-os's)
 * [Computer Account Secure Channel](computer-account-secure-channel)
 * [EULA & Legal Explanation](eula-legal-explanation)
 * [What Is The Script Doing?](what-is-the-script-doing)
