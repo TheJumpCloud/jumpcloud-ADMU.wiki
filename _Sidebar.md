@@ -25,8 +25,6 @@
 ## Definitions
 * [Windows and Microsoft Tools](windows-and-microsoft-tools)
 * [Windows Profiles and Profile Types](windows-profiles-and-profile-types)
-* [Roaming User Profile](roaming-user-profile)
-* [Microsoft Based Profiles](microsoft-based-profile)
 * [Azure AD Join](azure-ad-join)
 * [Azure AD Registration](-azure-ad-registration)
 * [Hybrid Azure AD Join](hybrid-azure-ad-join)
