@@ -15,3 +15,6 @@ Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD
 1:00 loadstate → install agent (win10 missing prerequisite c++)
 
 **Total Time Estimate: Between 2:30 → 5:00**
+
+---------------------------
+EXE clicked --> GUI 15s depends on installed apps, number of accounts
