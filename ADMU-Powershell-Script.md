@@ -18,8 +18,10 @@ _**IMG - PS_wrong_connect_key**_
 
 ![image10](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_10.png)
 
-Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the ['user group addition'](#FIXME) step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
+Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the 'user group addition' step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
 
 ![image11](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_11.png)
+
+The image below shows the script returning an error at the 'user group addition' step.
 
 ![image12](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_12.png)
