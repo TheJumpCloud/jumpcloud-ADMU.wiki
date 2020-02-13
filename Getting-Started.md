@@ -12,7 +12,9 @@ An administrator wishing to use the ADMU tool must have the following prerequisi
 
 ### Software Prerequisites
 
+
 ### Legal Prerequisites
+The ADMU leverages Windows and Microsoft tools to create copies of domain accounts as local system accounts. Users of the GUI ADMU will be prompted to accept the [end user license agreement](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/eula-legal-explanation) when using the tool. 
 
 ## Overview
 
