@@ -1,4 +1,4 @@
-The ADMU GUI is a Powershell based executable that utilizes Windows Presentation Foundation (WPF) to collect input parameters and pass those to the ADMU powershell code. 
+The ADMU GUI is a Powershell based executable that utilizes Windows Presentation Foundation (WPF) to collect input parameters and pass those to the ADMU powershell code. The ADMU GUI is intended to be run on individual systems.
 
 If the GUI is ran on a system that is not domain joined, the utility will not let the user continue - The only option is to quit the application.
 
