@@ -6,17 +6,17 @@
 
  * App data folder contains data and settings related to applications. Each windows user/profile has its own broken down into roaming and local. If a system is domain joined certain settings can roam across the domain vs local will only be specific to that user on that system.
 
-## Windows Profile Types
+### Windows Profile Types
 
 Reference: [Microsoft Windows User Profiles](https://docs.microsoft.com/en-us/windows/win32/shell/about-user-profiles)
 
-### Local user profile
+#### Local user profile
 
  * Created upon first logon
  * Stored on local hard disk
  * Changes to profile are stored on computer and user specific
 
-###  Roaming user profile
+####  Roaming user profile
 
  * Downloaded upon first logon & requires connection to server
  * Stored and redirects to file share
