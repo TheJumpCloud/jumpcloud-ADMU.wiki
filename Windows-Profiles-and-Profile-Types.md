@@ -8,7 +8,7 @@
 
 ## Windows Profile Types
 
-Refernce: [Microsoft Windows User Profiles](https://docs.microsoft.com/en-us/windows/win32/shell/about-user-profiles)
+Reference: [Microsoft Windows User Profiles](https://docs.microsoft.com/en-us/windows/win32/shell/about-user-profiles)
 
 ### Local user profile
 
