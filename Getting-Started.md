@@ -1,0 +1,26 @@
+## Prerequisites
+
+An administrator wishing to use the ADMU tool must have the following prerequisites:
+
+* Windows 10 System
+    * Bound to an AD Domain
+    * Domain-bound user account on system
+    * System with [Secure Channel to Domain](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel)
+* JumpCloud
+    * JumpCloud Tenant
+    * JumpCloud user to assign to system 
+
+### Software Prerequisites
+
+### Legal Prerequisites
+
+## Overview
+
+Assuming a domain-bound Windows 10 system is scheduled to be managed by JumpCloud. An administrator can employ the ADMU tool to migrate a domain user on that system to a local account, simultaneously leaving the domain and installing JumpCloud. The ADMU was designed to provide admins with a robust tool to migrate domain users to JumpCloud managed users.
+
+## Single vs. Multi-System ADMU
+
+The ADMU is distributed as both a GUI and a CLI script. Administrators can employ the ADMU for individual systems or script mass deployments and migrate systems and system users en masse. In-depth documentation for the [ADMU GUI](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/admu-gui) is provided for individual migration scenarios. The [advanced deployment scenarios](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/advanced-deployment-scenarios) documentation is provided as a guiding light for mass deployment plans.
+
+
+
