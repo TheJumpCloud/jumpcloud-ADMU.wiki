@@ -5,13 +5,15 @@ An administrator planning to use the ADMU tool must have the following prerequis
 * Windows 8.1 or 10 System
     * Bound to an AD Domain
     * Domain-bound user account on system
-    * System with [Domain Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel)in 'good condition'
+    * System with [Domain Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) in 'good condition'
 * JumpCloud
     * JumpCloud Tenant
     * JumpCloud user to assign to system 
 
 ### Software Prerequisites
-
+* [Microsoft Windows 10 ADK] (https://docs.microsoft.com/en-us/windows-hardware/get-started/adk-install)
+* [Microsoft Visual C++ runtime] (https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
+* Jumpcloud Windows Agent
 
 ### Legal Prerequisites
 The ADMU leverages Windows and Microsoft tools to create copies of domain accounts as local system accounts. Users of the GUI ADMU will be prompted to accept the [end user license agreement](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/eula-legal-explanation) when using the tool. 
