@@ -22,7 +22,8 @@ Assuming a domain-bound Windows 10 system is scheduled to be managed by JumpClou
 
 ## Single vs. Multi-System ADMU
 
-The ADMU is distributed as both a GUI and a CLI script. Administrators can employ the ADMU for individual systems or script mass deployments and migrate systems and system users en masse. In-depth documentation for the [ADMU GUI](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/admu-gui) is provided for individual migration scenarios. The [advanced deployment scenarios](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/advanced-deployment-scenarios) documentation is provided as a guiding light for mass deployment plans.
+The ADMU is distributed as both a GUI and powershell scripts. Administrators can employ the ADMU for individual systems or script mass deployments and migrate systems and system users en masse. In-depth documentation for the [ADMU GUI](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/admu-gui) is provided for individual migration scenarios. The [advanced deployment scenarios](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/advanced-deployment-scenarios) documentation is provided as a guiding light for mass deployment plans.
 
+Currently the tool only allows conversion of single user accounts per system each run. Although it is possible to run the tool multiple times to convert many accounts on a single system.
 
 
