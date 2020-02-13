@@ -1,6 +1,6 @@
 ## Prerequisites
 
-An administrator wishing to use the ADMU tool must have the following prerequisites:
+An administrator planning to use the ADMU tool must have the following prerequisites:
 
 * Windows 8.1 or 10 System
     * Bound to an AD Domain
