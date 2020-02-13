@@ -2,7 +2,7 @@
 
 An administrator wishing to use the ADMU tool must have the following prerequisites:
 
-* Windows 10 System
+* Windows 8.1 or 10 System
     * Bound to an AD Domain
     * Domain-bound user account on system
     * System with [Secure Channel to Domain](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel)
