@@ -11,8 +11,8 @@ An administrator planning to use the ADMU tool must have the following prerequis
     * JumpCloud user to assign to system 
 
 ### Software Prerequisites
-* [Microsoft Windows 10 ADK] (https://docs.microsoft.com/en-us/windows-hardware/get-started/adk-install)
-* [Microsoft Visual C++ runtime] (https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
+* [Microsoft Windows 10 ADK](https://docs.microsoft.com/en-us/windows-hardware/get-started/adk-install)
+* [Microsoft Visual C++ Runtime](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
 * Jumpcloud Windows Agent
 
 ### Legal Prerequisites
