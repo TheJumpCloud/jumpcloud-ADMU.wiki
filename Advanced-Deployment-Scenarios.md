@@ -1,10 +1,10 @@
 The ADMU has been developed with large scale deployments in mind. Organizations with multiple domain-bound systems should be able to mass migrate systems using ADMU. 
 
-Further scripts will be added in the near future to help utilize active directory and its processes to deploy, execute and manage the conversion of large scale deployments.
+Further script examples will be added in the near future to demonstrate how large scale deployments of ADMU could be orchestrated.
 
 **PowerShell Remoting Example:**
 
-The ADMU powershell scripts must first be distributed to the remote systems, then powershell remoting could be utilized to query local accounts and run the migration script.
+The ADMU PowerShell scripts must first be distributed to the remote systems, then PowerShell remoting could be utilized to query local accounts and run the migration script.
 
 Report local accounts example:
 -----------------------------
