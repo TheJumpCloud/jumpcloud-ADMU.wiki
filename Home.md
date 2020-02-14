@@ -17,3 +17,7 @@ Continue to [Getting Started](Getting-Started) for in depth information about th
 ### How do I get it?
 
 Check out the [releases](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases) page for the GUI and powershell tool downloads.
+
+### Have questions? feature request? issues?
+
+Please use the github issues tab, email support@jumpcloud.com or the feature request form.
