@@ -6,7 +6,7 @@ The JumpCloud ADMU is designed for Active Directory or Azure AD migration scenar
 
 ### What is it?
 
-The JumpCloud Active Directory Migration Utility or ADMU is designed to convert Windows non-local user profiles to local profiles which can ben be managed by JumpCloud.
+The JumpCloud Active Directory Migration Utility or ADMU is designed to convert Windows non-local user profiles to local profiles which can then be managed by JumpCloud.
 
 ### Why do I need it?
 
