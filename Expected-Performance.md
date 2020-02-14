@@ -22,6 +22,3 @@ NO USMT installed GUI--> SCANSTATE 50s
 SCANSTATE --> LOADSTATE 55s
 load state to end 2:15 -55s 
 LOADSTATE--> INSTALL AGENT NO C++  3:20 - 2:15-55s
-
-
-
