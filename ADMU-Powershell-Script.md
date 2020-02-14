@@ -1,9 +1,13 @@
-It is possible to call the PowerShell script directly passing in parameters. To run the ADMU from PowerShell, it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
+The ADMU PowerShell script can migrate users by passing in parameters through the PowerShell CLI. 
+
+To run the ADMU from PowerShell, first load functions.ps1 then run the 'Start-Migration' command in the session like the example below:
 
 ![ps-function-start-migration](images/ps_functions_start-migration.png)
 
+Example migration of jsmith user:
+
 ```powershell
-.\Migration.ps1 -DomainUserName 'tcruise' -JumpCloudUserName 'tom.cruise' -TempPassword 'Temp123!' -JumpCloudConnectKey '4e7699c4c1c1e3126fb627240723cb3g292ebc75' -AcceptEULA $true -InstallJCAgent $true -LeaveDomain $true -ForceReboot $true
+Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPassword 'Temp123!' -JumpCloudConnectKey 'CONNECTKEYHERE' -AcceptEULA $true -InstallJCAgent $true -LeaveDomain $true -ForceReboot $true -AZureADProfile $false
 ```
 
  If the parameters -AcceptEULA -InstallJCAgent -LeaveDomain or -ForceReboot are not added, they will default to $false.

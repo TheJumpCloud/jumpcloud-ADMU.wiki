@@ -23,14 +23,15 @@ The 3 required scripts are:
 - Functions.ps1
 - Start-JCADMU.ps1
 
-![powershell-launch-gui](images/ps_launch_gui.png)
+![powershell-launch-gui](images/PS_launch_gui.PNG)
 
 ### Using the ADMU GUI
 
 Once the ADMU GUI launches you will see a list of the accounts on the system and various options and required fields.
-It will also display system information such as, the domain, USMT install status and C:\ free disk space. 
+It will also display system information such as, the domain, USMT install status and C:\ free disk space.
 
 The 'Migrate Profile' button will not be active until all of the following are true:
+
 - Jumpcloud Connect Key 40 chars entered
 - Local Account Username entered
 - Domain account selected
@@ -41,8 +42,8 @@ If a local profile is selected the button will show 'Select Domain Profile'
 
 ![gui-selected-local-accounts](images/gui_selected_local_account.PNG)
 
-If a [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) is not in a healthy state for the system the GUI will not launch. Instead a prompt will inform the user 'The system is domain bound however the secure channel between the domain & system is broken, this must be repaired for the tool to work. Do you require further information about this error?'
+If a [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) between a system and domain is not in a healthy state, GUI will not launch. Instead, a prompt will inform the user 'The system is domain bound however the secure channel between the domain & system is broken, this must be repaired for the tool to work. Do you require further information about this error?'
 
 ![gui-broken-secure-channel](images/gui_broken_secure_channel.png)
 
-If yes is pressed they will be taken to [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) documentation with instructions on the issue and how to resolve it. This will require a connection to a domain controller.
+Upon selecting yes, the system will open the [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) documentation with instructions on the issue and how to resolve it. Repairing the Secure Channel requires an active connection to a domain controller.

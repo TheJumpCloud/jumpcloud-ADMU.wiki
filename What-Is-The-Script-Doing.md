@@ -43,7 +43,7 @@ When a domain profile is selected and parameters inputted correctly, the ‘Migr
 
 ## ADMU Steps - What is the script doing?
 
-* Checks if USMT is installed on the system and present in C:\adk\Assessment and Deployment Kit\User State Migration Tool\
+* Checks if USMT is installed on the system and present in C:\Program Files (x86)\Windows Kits\10\User State Migration Tool\
 * If not present ‘Windows ADK’ installer is downloaded. The ‘Accept EULA’ value is checked.
 * True, the USMT will be installed silently with no user interaction required
 * False, the USMT will be installed and require user interaction
@@ -55,39 +55,45 @@ When a domain profile is selected and parameters inputted correctly, the ‘Migr
 If the system already has ADK/USMT installed on the system but is not located in the default install directory the script will error and return:
 
 ```powershell
-LOG: 'Microsoft Windows ADK  - User State Migration Tool not found in c:\adk. Make sure it is installed correctly and in the required location.'
+LOG: 'Microsoft Windows ADK  - User State Migration Tool not found in C:\Program Files (x86)\Windows Kits\10\. Make sure it is installed correctly and in the required location.'
 ```
 
 If ‘Accept EULA’ parameter is equal to $false or not present the end user will see:
 
 ```powershell
-LOG: 'Installing Windows ADK at c:\adk\ please complete GUI prompts & accept EULA within 5mins or it will exit.'
+LOG: 'Installing Windows ADK at C:\Program Files (x86)\Windows Kits\10\ please complete GUI prompts & accept EULA within 5mins or it will exit.'
 ```
 
-![image22](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_22.png)
+Specify Install Location:
+![install-location-adk](images/adk_install.PNG)
 
-![image23](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_23.png)
+Privacy Options:
+![privacy-options-adk](images/adk_install2.PNG)
 
-![image24](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_24.png)
+License Agreement:
+![license-agreement](images/adk_install3.PNG)
 
-![image25](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_25.png)
+Select the "User State Migration Tool (USMT)"
+![feature-selection](images/adk_install4.PNG)
 
-![image26](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_26.png)
+Install progress should be displayed
+![adk-install-progress](images/adk_install6.PNG)
 
-![image27](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_27.png)
+Finally, close the ADK installer after installation is complete.
+![launch-guid-adk](images/adk_install7.PNG)
 
- Once this is completed the script will continue to the next steps and output to the log:
+Once the ADK is installed, the script will continue to the next steps and output to the log:
 
 ```powershell
 LOG: 'Microsoft Windows ADK - User State Migration Tool ready to be used.'
 ```
 
- If the end user does not complete the above steps in 5mins the script will timeout and exit. The ADMU would have to be run from the beginning in order to complete a profile migration.
+If the end user does not complete the above steps in 5mins the script will timeout and exit. The ADMU would have to be run from the beginning in order to complete a profile migration.
 
- If ‘Accept EULA’ is equal to $true the ADK/USMT will be installed silently to a default location and simply show in the log it was installed or error accordingly.
+If ‘Accept EULA’ is equal to $true the ADK/USMT will be installed silently to a default location and simply show in the log it was installed or error accordingly.
 
 ```powershell
-Log: 'Installing Windows ADK at c:\adk\ silently. By using "$AcceptEULA = "true" you are accepting the "Microsoft Windows ADK EULA". This process could take up to 3mins if .net is required to be installed, it will timeout if it takes longer than 5mins.'
+Log: 'Installing Windows ADK at C:\Program Files (x86)\Windows Kits\10\ silently. By using "$AcceptEULA = "true" you are accepting the "Microsoft Windows ADK EULA". This process could take up to 3mins if .net is required to be installed, it will timeout if it takes longer than 5mins.'
 ```
 
 If installed on the system, the Windows ADK should display in the Control Panel > Add & Remove Programs Entry:
@@ -140,7 +146,7 @@ Depending on the selected options/parameters before migration the script will ta
 
 If the JumpCloud agent is selected to install, the system ensures JumpCloud had not previously been installed. The system is also checks for the required ‘Microsoft Visual C++ Redistributable's version. If JumpCloud and the Microsoft Visual C++ Redistributable software package are not present they are downloaded and installed silently.
 
-They agent is installed using the passed in Connect Key. If this key was incorrect the installer would fail and script stopped. A system must also have an internet connection to register the system to a JumpCloud tenant during this step.
+The agent is installed using the passed in Connect Key. If this key was incorrect the installer would fail and script stopped. A system must also have an internet connection to register the system to a JumpCloud tenant during this step.
 
 ![image34](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_34.png)
 
