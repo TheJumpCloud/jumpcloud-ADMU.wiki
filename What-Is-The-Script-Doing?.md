@@ -1,39 +1,41 @@
- * Checks if USMT is installed on the system and present in C:\adk\Assessment and Deployment Kit\User State Migration Tool\
+ * Checks if USMT is installed on the system and present in C:\Program Files (x86)\Windows Kits\10\
  * If not present ‘windows ADK’ installer is downloaded. The ‘Accept EULA’ value is checked.
  * True, the USMT will be installed silently with no user interaction required
  * False, the USMT will be installed and require user interaction
 
-
-
 ### ADK & USMT INSTALLER
-
-
 
 ![image20](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_20.png)
 
  If the system already has ADK/USMT installed on the system but is not located in the default install directory the script will error and return:
 
 ```powershell
-LOG: 'Microsoft Windows ADK  - User State Migration Tool not found in c:\adk. Make sure it is installed correctly and in the required location.'
+LOG: 'Microsoft Windows ADK  - User State Migration Tool not found in C:\Program Files (x86)\Windows Kits\10\. Make sure it is installed correctly and in the required location.'
 ```
 
 If ‘Accept EULA’ parameter is equal to $false or not present the end user will see:
 
 ```powershell
-LOG: 'Installing Windows ADK at c:\adk\ please complete GUI prompts & accept EULA within 5mins or it will exit.'
+LOG: 'Installing Windows ADK at C:\Program Files (x86)\Windows Kits\10\ please complete GUI prompts & accept EULA within 5mins or it will exit.'
 ```
 
-![image22](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_22.png)
+Specify Install Location:
+![install-location-adk](images/adk_install.PNG)
 
-![image23](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_23.png)
+Privacy Options:
+![privacy-options-adk](images/adk_install2.PNG)
 
-![image24](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_24.png)
+License Agreement:
+![license-agreement](images/adk_install3.PNG)
 
-![image25](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_25.png)
+Select the "User State Migration Tool (USMT)"
+![feature-selection](images/adk_install4.PNG)
 
-![image26](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_26.png)
+Install progress should be displayed
+![adk-install-progress](images/adk_install6.PNG)
 
-![image27](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_27.png)
+Finally, close the ADK installer after installation is complete.
+![launch-guid-adk](images/adk_install7.PNG)
 
  Once this is completed the script will continue to the next steps and output to the log:
 
@@ -69,13 +71,11 @@ Log: 'Starting scanstate tool on user '$netbiosname + '\' + $DomainUserName'
 Log: 'Scanstate Command: .\scanstate.exe c:\Windows\Temp\JCADMU\store /nocompress /i:miguser.xml /i:migapp.xml /l:c:\Windows\Temp\JCADMU\store\scan.log /progress:c:\Windows\Temp\JCADMU\store\scan_progress.log /o /ue:*\* /ui:' $netbiosname /c'
 ```
 
- This step is capturing the current state of the profile and making a copy in c:\windows\temp\JCADMU\
+This step is capturing the current state of the profile and making a copy in c:\windows\temp\JCADMU\
 
+It is possible that if the profile is very large in size and the available disk space is insufficient, the capture could fail. If the ADMU succeeds, the captured profile is eventually deleted and the temporary space recovered.
 
- It is possible that if the profile is very large in size and the available disk space is not enough, the capture could fail. If the ADMU succeeds the captured profile is eventually deleted and space recovered.
-
-
-Although this adds ‘duplication’ time and space it also provides the ability if there is an issue or error the ability to revert and return the system to the original state.
+Although this process adds ‘duplication’ time and space it provides administrators with the ability ability to revert the system to the original state.
 
 ![image31](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_31.png)
 

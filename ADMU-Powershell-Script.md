@@ -1,10 +1,6 @@
-It is possible to call the powershell script directly passing in parameters. For this it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
+It is possible to call the PowerShell script directly passing in parameters. To run the ADMU from PowerShell, it is required to run the functions.ps1 and then run the 'Start-Migration' command in the session.
 
-_**IMG - PS_functions_start-migration**_
-
-![image8](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_8.png)
-
-![image9](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_9.png)
+![ps-function-start-migration](images/ps_functions_start-migration.png)
 
 ```powershell
 .\Migration.ps1 -DomainUserName 'tcruise' -JumpCloudUserName 'tom.cruise' -TempPassword 'Temp123!' -JumpCloudConnectKey '4e7699c4c1c1e3126fb627240723cb3g292ebc75' -AcceptEULA $true -InstallJCAgent $true -LeaveDomain $true -ForceReboot $true
@@ -14,9 +10,7 @@ _**IMG - PS_functions_start-migration**_
 
  The PowerShell script validates the main parameters (DomainUserName, JumpCloudUserName, TempPassword and JumpCloudConnectKey) and requires that those parameters contain values. The -JumpCloudConnectKey parameter must be 40 characters.
 
-_**IMG - PS_wrong_connect_key**_
-
-![image10](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_10.png)
+![powershell-wrong-connect-key](images/ps_wrong_connect_key.PNG)
 
 Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the 'user group addition' step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
 

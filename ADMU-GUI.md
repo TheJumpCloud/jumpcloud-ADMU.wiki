@@ -1,12 +1,12 @@
-The ADMU GUI is a Powershell based executable that utilizes Windows Presentation Foundation (WPF) to collect input parameters and pass those to the ADMU powershell code. The ADMU GUI is intended to be run on individual systems.
+The ADMU GUI is a PowerShell based executable that utilizes Windows Presentation Foundation (WPF) to collect input parameters and pass those to the ADMU PowerShell code. The ADMU GUI is intended to be run on individual systems.
 
 If the GUI is ran on a system that is not domain joined, the utility will not let the user continue - The only option is to quit the application.
 
-![image7](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_7.png)
+![not-domaine-joined-gui](images/gui_nodomainjoined.png)
 
 ### Launching the ADMU GUI
 
-To use the GUI, run the .exe file on your system as administrator from the [latest release](#FIXME). It is currently required to unblock the Security setting stating: `This file came from another computer and might be blocked to help protect this computer`. The ADMU GUI may be flagged by antivirus software and need to be excluded. Code signing will addressed these issues in a future release.
+To use the GUI, run the .exe file on your system as administrator from the [latest release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases). It is currently required to unblock the Security setting stating: `This file came from another computer and might be blocked to help protect this computer`. The ADMU GUI may be flagged by antivirus software and need to be excluded. Code signing will addressed these issues in a future release.
 
 ![image48](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_48.png)
 
@@ -16,13 +16,14 @@ To resolve this right click on the .exe that you wish to run and select "Propert
 
 On the security tab check the box for "Unblock" click "Ok" and you will be able to open the .exe
 
-it is also possible to launch the gui via powershell as long as the support scripts are also in the same folder.
+it is also possible to launch the GUI via PowerShell as long as the support scripts are also in the same folder.
 The 3 required scripts are:
+
 - Form.ps1
 - Functions.ps1
 - Start-JCADMU.ps1
 
-_**IMG - PS_launch_gui**_
+![powershell-launch-gui](images/ps_launch_gui.png)
 
 ### Using the ADMU GUI
 
@@ -34,18 +35,14 @@ The 'Migrate Profile' button will not be active until all of the following are t
 - Local Account Username entered
 - Domain account selected
 
-_**IMG - gui_migrate_profile**_
+![gui-migrate-profiles](images/gui_migrate_profile.PNG)
 
 If a local profile is selected the button will show 'Select Domain Profile'
 
-_**IMG - gui_selected_local_account**_
+![gui-selected-local-accounts](images/gui_selected_local_account.PNG)
 
 If a [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) is not in a healthy state for the system the GUI will not launch. Instead a prompt will inform the user 'The system is domain bound however the secure channel between the domain & system is broken, this must be repaired for the tool to work. Do you require further information about this error?'
 
-_**IMG - gui_broken_secure_channel**_
+![gui-broken-secure-channel](images/gui_broken_secure_channel.png)
 
-If yes is pressed they will be taken to [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) documentation with instructions on the issue and how to resolve it. This will require a connection to a domain controller. 
-
-
-
-
+If yes is pressed they will be taken to [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) documentation with instructions on the issue and how to resolve it. This will require a connection to a domain controller.
