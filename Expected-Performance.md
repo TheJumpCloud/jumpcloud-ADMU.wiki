@@ -1,5 +1,3 @@
-**Approximate timings:**
-
 Timings are dependent on the following:
 
 * Size and number of files present in a windows profile
