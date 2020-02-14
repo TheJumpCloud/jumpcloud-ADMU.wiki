@@ -9,6 +9,8 @@ If the systems secure channel is in a broken state, the system must be able to c
 
 A PowerShell command can be run on the target system to repair the secure channel:
 
+**Option 1:**
+
 ```powershell
 Test-ComputerSecureChannel -Repair -Credential (Get-Credential)
 ```
@@ -22,6 +24,12 @@ Test-ComputerSecureChannel -Verbose
 ```
 
 The command should return "The secure channel between the local computer and the domain is in good condition."
+
+**Option 2:**
+
+```powershell
+Reset-ComputerMachinePassword –server -credential
+```
 
 If the secure channel is repaired, the JumpCloud ADMU tool should execute without error.
 
