@@ -24,5 +24,5 @@ Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD
 
 **Total Time Estimate: 5:00+**
 
-
+-------------------------------
 
