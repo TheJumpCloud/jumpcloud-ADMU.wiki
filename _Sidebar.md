@@ -22,8 +22,7 @@
 * [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 
 ## Definitions
-* [Windows and Microsoft Tools](windows-and-microsoft-tools)
-* [Windows Profiles and Profile Types](windows-profiles-and-profile-types)
+* [Tools & Profile Types](Tools-&-Profile-Types)
 * [Azure AD Join](azure-ad-join)
 * [Azure AD Registration](azure-ad-registration)
 * [Hybrid Azure AD Join](hybrid-azure-ad-join)
