@@ -13,7 +13,7 @@ An administrator planning to use the ADMU tool must have the following prerequis
 ### Software Prerequisites
 * [Microsoft Windows 10 ADK](https://docs.microsoft.com/en-us/windows-hardware/get-started/adk-install)
 * [Microsoft Visual C++ Runtime](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
-* Jumpcloud Windows Agent
+* JumpCloud Windows Agent
 
 ### Legal Prerequisites
 The ADMU leverages Windows and Microsoft tools to create copies of domain accounts as local system accounts. Users of the GUI ADMU will be prompted to accept the [end user license agreement](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/eula-legal-explanation) when using the tool. 
