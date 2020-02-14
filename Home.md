@@ -1,5 +1,7 @@
 # JumpCloud Active Directory Migration Utility - JCADMU
 
+![admu-landging-image](images/ADMU-landing.png)
+
 ### Who should use it?
 
 The JumpCloud ADMU is designed for Active Directory or Azure AD migration scenarios, it can be utilized by admins who wish to migrate off AD or Azure AD and onto JumpCloud while keeping user profiles intact.
