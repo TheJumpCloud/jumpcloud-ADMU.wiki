@@ -16,6 +16,14 @@ To resolve this right click on the .exe that you wish to run and select "Propert
 
 On the security tab check the box for "Unblock" click "Ok" and you will be able to open the .exe
 
+it is also possible to launch the gui via powershell as long as the support scripts are also in the same folder.
+The 3 required scripts are:
+- Form.ps1
+- Functions.ps1
+- Start-JCADMU.ps1
+
+_**IMG - PS_launch_gui**_
+
 ### Using the ADMU GUI
 
 Once the ADMU GUI launches you will see a list of the accounts on the system and various options and required fields.
