@@ -23,9 +23,7 @@
 
 ## Definitions
 * [Tools & Profile Types](Tools-&-Profile-Types)
-* [Azure AD Join](azure-ad-join)
-* [Azure AD Registration](azure-ad-registration)
-* [Hybrid Azure AD Join](hybrid-azure-ad-join)
+* [Azure AD Scenarios](Azure-AD-Scenarios)
 
 ### Future Developments
 * [Feedback Form](feedback-form)
