@@ -14,7 +14,7 @@ JumpCloud has the ability to sync and bind to Windows local accounts. However, i
 
 Continue to [Getting Started](Getting-Started) for in further information about the tool and its use.
 
-### How do I get it?
+### How do I download it?
 
 Check out the [releases](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases) page for the GUI and powershell tool downloads.
 
