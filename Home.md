@@ -20,4 +20,4 @@ Check out the [releases](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases
 
 ### Have questions? feature request? issues?
 
-Please use the github issues tab, email support@jumpcloud.com or the feature request form.
+Please use the github issues tab, email [support@jumpcloud.com](support@jumpcloud.com) or the [feedback form](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/feedback-form).
