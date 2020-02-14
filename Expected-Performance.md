@@ -1,5 +1,3 @@
-**Approximate timings:**
-
 Timings are dependent on the following:
 
 * Size and number of files present in a windows profile
@@ -7,18 +5,33 @@ Timings are dependent on the following:
 
 Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD storage are provided below
 
-:5 start → scanstate (USMT on win10)
-:40 start → scanstate (NO USMT on system)
+---------------------------
+- ADMU EXE clicked --> Launching GUI 15s 
+(depends on installed apps, number of accounts)
 
-2:40 start → loadstate (USMT installed on win10)
+- NO USMT installed --> SCANSTATE Step 10s-1:00
 
-1:00 loadstate → install agent (win10 missing prerequisite c++)
+- SCANSTATE Step --> LOADSTATE Step 1:00 
+(depends on size of profile and number of files)
 
-**Total Time Estimate: Between 2:30 → 5:00**
+- LOADSTATE Step to INSTALL AGENT Step 1:00 
+(depends on size of profile and number of files)
 
+- LOADSTATE--> INSTALL AGENT NO C++  2:00
+
+<<<<<<< HEAD
 ---------------------------
 EXE clicked --> GUI 15s depends on installed apps, number of accounts
 NO USMT installed GUI--> SCANSTATE 50s
 SCANSTATE --> LOADSTATE 55s
 load state to end 2:15 -55s 
 LOADSTATE--> INSTALL AGENT NO C++  3:20 - 2:15-55s
+=======
+- Install agent --> Reboot 30s
+-------------------------------
+
+**Total Time Estimate: 5:00+**
+
+-------------------------------
+
+>>>>>>> e051642ea164edebec53b743326055df18e388f3

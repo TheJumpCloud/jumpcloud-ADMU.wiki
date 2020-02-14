@@ -2,7 +2,7 @@ The following example scenario should provide insight into how the ADMU tool wor
 
 A domain-joined system 10PRO18091 on domain JCADB2.local with local domain account named JCADB2\bob.lazar and a local account named 10PRO18091\Administrator.
 
-Using the ADMU, the domain-joined account JCADB2\bob.lazar is to be copied to a local account 10PRO18091\blazar. The system is scheduled to be removed from the JCADB2.local domain. JumpCloud should then be installed and automatically take over the local 10PRO18091\blazar account.
+Using the ADMU, the domain-joined account JCADB2\bob.lazar is to be copied to a local account 10PRO18091\blazar. The system is scheduled to be removed from the JCADB2.local domain. JumpCloud should then be installed and take over the local 10PRO18091\blazar account.
 
 Example Migration Scenario:
 
@@ -26,15 +26,16 @@ The 'JumpCloud Connect Key' is specific to your organization and can be found in
 
 ![image18](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_18.png)
 
-The ‘Accept EULA’ checkbox allows true or false to be selected. More Info will link to more specifics on the EULA in this document.
+The ‘Accept [EULA](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/eula-legal-explanation)’ checkbox allows true or false to be selected. 
 
 The 'Install JCAgent' checkbox will install the JumpCloud system agent and its prerequisites using the 'JumpCloud Connect Key' to associate with the corresponding organization.
 
 The 'Leave Domain' checkbox will force the system to unbind the from the domain, this is required for the JCAgent service to start.
 
-The 'Force Reboot' checkbox will force the system to reboot with a countdown after the 'leave domain' step, a reboot is required for the domain bind to be removed and jcagent to start.
+The 'Force Reboot' checkbox will force the system to reboot at the end of the migration process, a reboot is required for the domain bind to be removed and jcagent to start.
 
 The 'Local Account Username' is the desired local profile name that should match with the JumpCloud username. This will allow JC to takeover this account and sync the password when bound.
+
 The 'Local Account Password' is the password used for the newly created account. Once JC has take over the new account the password would stay in sync with the JC user that is bound and matches.
 
 ![image19](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_19.png)

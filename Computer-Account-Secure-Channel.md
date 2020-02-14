@@ -28,7 +28,7 @@ The command should return "The Secure Channel between the local computer and the
 **Option 2:**
 
 ```powershell
-Reset-ComputerMachinePassword –server -credential
+Reset-ComputerMachinePassword –server -credential (Get-Credential)
 ```
 
 If the Secure Channel is repaired, the JumpCloud ADMU tool should execute without error.
