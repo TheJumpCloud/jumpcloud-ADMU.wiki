@@ -1,4 +1,3 @@
-## Definitions
 #### Windows ADK - Windows Assessment and Deployment Kit
 
 Windows Assessment and Deployment Kit (ADK) for Windows provides new and improved deployment tools for automating large-scale deployments of Windows.
