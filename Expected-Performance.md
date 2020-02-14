@@ -19,14 +19,6 @@ Approximations from a system with an i5-7260 2.2GHz processor, 512GB RAM and SSD
 
 - LOADSTATE--> INSTALL AGENT NO C++  2:00
 
-<<<<<<< HEAD
----------------------------
-EXE clicked --> GUI 15s depends on installed apps, number of accounts
-NO USMT installed GUI--> SCANSTATE 50s
-SCANSTATE --> LOADSTATE 55s
-load state to end 2:15 -55s 
-LOADSTATE--> INSTALL AGENT NO C++  3:20 - 2:15-55s
-=======
 - Install agent --> Reboot 30s
 -------------------------------
 
@@ -34,4 +26,3 @@ LOADSTATE--> INSTALL AGENT NO C++  3:20 - 2:15-55s
 
 -------------------------------
 
->>>>>>> e051642ea164edebec53b743326055df18e388f3
