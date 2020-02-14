@@ -1,3 +1,5 @@
+
+## Log Levels
 * Information - Tells what is going on
 ```
 2019-07-23 09:01:38 INFO: Download of Windows ADK Setup file completed successfully
