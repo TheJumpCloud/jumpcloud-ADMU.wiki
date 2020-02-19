@@ -6,15 +6,17 @@ If the GUI is ran on a system that is not domain joined, the utility will not le
 
 ### Launching the ADMU GUI
 
-To use the GUI, run the .exe file on your system as administrator from the [latest release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases). It is currently required to unblock the Security setting stating: `This file came from another computer and might be blocked to help protect this computer`. The ADMU GUI may be flagged by antivirus software and need to be excluded. Code signing will addressed these issues in a future release.
+To use the GUI, run the .exe file on your system as administrator from the [latest release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases). On windows 10 'smartscreen' can alert the user the file is high risk. The executables publisher can be verified to ensure it came from jumpcloud Inc.
 
-![image48](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_48.png)
+Chrome/Edge .exe download alert:
 
-To resolve this right click on the .exe that you wish to run and select "Properties".
+![](images/download_keep.PNG)
 
-![image47](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_47.png)
+Windows Smartscreen alert:
 
-On the security tab check the box for "Unblock" click "Ok" and you will be able to open the .exe
+![](images/smartscreen_keepanyway.PNG)
+![](images/smartscreen_windows_runanyway.PNG)
+
 
 it is also possible to launch the GUI via PowerShell as long as the support scripts are also in the same folder.
 The 3 required scripts are:
