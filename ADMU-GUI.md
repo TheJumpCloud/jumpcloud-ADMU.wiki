@@ -10,7 +10,7 @@ To use the GUI, run the .exe file on your system as administrator from the [late
 
 Chrome/Edge .exe download alert:
 
-![download_keep](images/download_keep.PNG)
+![download_keep](images/download_keep.png)
 
 Windows Smartscreen alert:
 
