@@ -14,8 +14,8 @@ Chrome/Edge .exe download alert:
 
 Windows Smartscreen alert:
 
-![smartscreen_keepanyway](images/smartscreen_keepanyway.PNG)
-![smartscreen_windows_runanyway](images/smartscreen_windows_runanyway.PNG)
+![smartscreen_keepanyway](images/smartscreen_keepanyway.png)
+![smartscreen_windows_runanyway](images/smartscreen_windows_runanyway.png)
 
 
 it is also possible to launch the GUI via PowerShell as long as the support scripts are also in the same folder.
