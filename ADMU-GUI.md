@@ -10,12 +10,12 @@ To use the GUI, run the .exe file on your system as administrator from the [late
 
 Chrome/Edge .exe download alert:
 
-![](images/download_keep.PNG)
+![download_keep](images/download_keep.PNG)
 
 Windows Smartscreen alert:
 
-![](images/smartscreen_keepanyway.PNG)
-![](images/smartscreen_windows_runanyway.PNG)
+![smartscreen_keepanyway](images/smartscreen_keepanyway.PNG)
+![smartscreen_windows_runanyway](images/smartscreen_windows_runanyway.PNG)
 
 
 it is also possible to launch the GUI via PowerShell as long as the support scripts are also in the same folder.
