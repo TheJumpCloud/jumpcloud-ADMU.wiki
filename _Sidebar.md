@@ -15,7 +15,9 @@
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
-* [PS Remoting](powershell-remoting)
+  * [PS Remoting](powershell-remoting)
+  * [Deploy Scripts](deploy-scripts)
+  * [Invoke-Command](invoke-command)
 
 ###### Troubleshooting
 * [Logs](logging)
