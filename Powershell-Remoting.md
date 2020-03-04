@@ -23,5 +23,10 @@ Edit the GPO with the following settings:
 ![allow_winrm_2](images/allow_winrm_2.png)
 ![allow_winrm_3](images/allow_winrm_3.png)
 ![allow_winrm_4](images/allow_winrm_4.png)
+
+Verify GPO is pushed to workstation using the 
+```powershell
+gpresult 
+```
 ![allow_winrm_6](images/allow_winrm_6png.png)
 
