@@ -7,9 +7,11 @@ It is also possible to utilize 'Windows Group Policy' to enable powershell remot
 Microsoft Domain GPO:
 --------------------
 ![new_gpo_winrm](images/new_gpo_winrm.png)
+
 Create a new GPO targeting systems
 
 ![edit_gpo_winrm](images/edit_gpo_winrm.png)
+
 Edit the GPO with the following settings
 
 ![allow_winrm_1](images/allow_winrm_1.png)
