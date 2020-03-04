@@ -1,7 +1,9 @@
+Powershell Remoting is a feature of powershell that allows powershell to be called on remote machines. By default it is enabled on server o/s but not workstations. This can be enabled on the system itself using the following cmd.
 ```powershell
 Enable-PSRemoting –Force
 ```
-
+It is also possible to utilize 'Windows Group Policy' to enable powershell remoting by creating a GPO like the following
+--------------------
 Microsoft Domain GPO:
 --------------------
 ![allow_winrm_1](images/allow_winrm_1.png)
