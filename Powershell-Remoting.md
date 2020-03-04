@@ -8,6 +8,7 @@ Microsoft Domain GPO:
 --------------------
 Create a new GPO targeting systems
 ![new_gpo_winrm](images/new_gpo_winrm.png)
+
 Edit the GPO
 ![edit_gpo_winrm](images/edit_gpo_winrm.png)
 ![allow_winrm_1](images/allow_winrm_1.png)
