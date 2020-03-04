@@ -1,4 +1,6 @@
-The ADMU has been developed with large scale deployments in mind. Organizations with multiple domain-bound systems should be able to mass migrate systems using ADMU. The scripts and process is in development and subject to change and improvements, it is currently provided to show potential use cases with the tool.
+The ADMU has been developed with large scale deployments in mind. Organizations with multiple domain-bound systems should be able to mass migrate systems using ADMU. 
+
+The scripts and process is in development and subject to change and improvements, it is currently provided to show potential use cases with the tool.
 
 **PowerShell Remoting Example:**
 
