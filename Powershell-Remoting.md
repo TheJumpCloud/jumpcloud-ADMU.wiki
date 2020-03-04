@@ -10,7 +10,10 @@ Create a new GPO targeting OU containing systems
 
 ![new_gpo_winrm](images/new_gpo_winrm.png)
 
-Edit the GPO with the following settings
+Edit the GPO with the following settings:
+- Allow remote server management through WinRM
+- WinRM (WS-Management) service set to automatic startup
+- Firewall rule for Windows Remote Management on domain network profile
 
 ![edit_gpo_winrm](images/edit_gpo_winrm.png)
 
