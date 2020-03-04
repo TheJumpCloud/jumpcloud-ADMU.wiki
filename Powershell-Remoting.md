@@ -6,7 +6,7 @@ It is also possible to utilize 'Windows Group Policy' to enable powershell remot
 
 Microsoft Domain GPO:
 --------------------
-Create a new GPO targeting systems OU
+Create a new GPO targeting OU containing systems
 
 ![new_gpo_winrm](images/new_gpo_winrm.png)
 
