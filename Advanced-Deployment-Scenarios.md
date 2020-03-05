@@ -2,8 +2,6 @@ The ADMU has been developed with large scale deployments in mind. Organizations 
 
 The scripts and process is in development and subject to change and improvements, it is currently provided to show potential use cases with the tool.
 
-**PowerShell Remoting Example:**
-
 Report local accounts example:
 -----------------------------
 ```powershell
