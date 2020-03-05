@@ -1,3 +1,8 @@
+Below is an example of how invoke-command can be used against a group of offline and online systems with psremoting enabled. When it is ran the 'scriptblock' is run locally on each machine as a disconnected session. This sessions results can then be collected and returned. This framework will be used later to run and collect results from the ADMU, when ran from an input csv or other object.
+
+- C:\Windows\Temp\online_computer_results.txt, the systems that were online with the returned results
+- C:\Windows\Temp\offline_computer_results.txt, the systems that are offline when the script is ran or can't be resolved by DNS.
+
 ```powershell
 $Computers = ('10ent17091', '10ent18031', '10ent18091', '10pro17091', '10pro18031', '7pro1')
 $ScriptBlock = {
