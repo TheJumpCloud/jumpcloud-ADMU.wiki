@@ -28,4 +28,5 @@ If (-not [System.String]::IsNullOrEmpty($OnlineComputers))
         Get-PSSession | ForEach-Object {Receive-PSSession -id  $_.ID} | out-file -FilePath C:\Windows\Temp\online_computer_results.txt
         $OfflineComputers | out-file -FilePath C:\Windows\Temp\offline_computer_results.txt
         $Command | Remove-PSSession  
-}```
+}
+```
