@@ -1,3 +1,8 @@
+The powershell scripts of the ADMU would need to either be
+- Pushed and hosted on each workstation locally
+- Hosted on UNC share and called from the network share
+
+
 ```powershell
 #Creates local folder
 New-Item c:\Share\ -ItemType directory
