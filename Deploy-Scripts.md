@@ -19,9 +19,7 @@ Create a new GPO targeting OU containing systems
 ![admu_copy](images/admu_copy.png)
 
 Edit the GPO with the following settings:
-- Allow remote server management through WinRM
-- WinRM (WS-Management) service set to automatic startup
-- Firewall rule for Windows Remote Management on domain network profile
+- Computer Config, Preferences, Windows Settings, Files
 
 ![admu_copy2](images/admu_copy2.png)
 ![admu_copy3](images/admu_copy3.png)
