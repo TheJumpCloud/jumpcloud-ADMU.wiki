@@ -24,4 +24,8 @@ Edit the GPO with the following settings:
 ![admu_copy2](images/admu_copy2.png)
 ![admu_copy3](images/admu_copy3.png)
 ![admu_copy4](images/admu_copy4.png)
+- Change get action to replace
+- Edit source files to the UNC Share created above
+- Fill in the destination folder. 
 ![admu_copy5](images/admu_copy5.png)
+- Verify GPO pushed & folder exists locally
