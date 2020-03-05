@@ -12,6 +12,9 @@ New-Item c:\Share\ -ItemType directory
 #Creates smbshare
 new-smbshare -Name 'jumpcloudADMU' -Description 'Jumpcloud ADMU' -Path c:\Share\support\admu
 ```
+
+Microsoft Domain GPO:
+--------------------
 ![admu_copy](images/admu_copy.png)
 ![admu_copy2](images/admu_copy2.png)
 ![admu_copy3](images/admu_copy3.png)
