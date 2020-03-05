@@ -5,7 +5,7 @@ The scripts and process is in development and subject to change and improvements
 The following pages outline the remote deployment scenario:
   * [PS Remoting](powershell-remoting) - Enable PS Remoting on Windows systems
   * [Deploy Scripts](deploy-scripts) - Deploy ADMU to each Windows system
-  * [Invoke-Command](invoke-command) - 
+  * [Invoke-Command](invoke-command) - Gather online status results from Windows systems
 
 Report local accounts example:
 -----------------------------
