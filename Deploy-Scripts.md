@@ -15,6 +15,7 @@ new-smbshare -Name 'jumpcloudADMU' -Description 'Jumpcloud ADMU' -Path c:\Share\
 
 Microsoft Domain GPO:
 --------------------
+Create a new GPO targeting OU containing systems
 ![admu_copy](images/admu_copy.png)
 ![admu_copy2](images/admu_copy2.png)
 ![admu_copy3](images/admu_copy3.png)
