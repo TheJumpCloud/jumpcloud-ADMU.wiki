@@ -2,10 +2,10 @@ The ADMU has been developed with large scale deployments in mind. Organizations 
 
 The scripts and process is in development and subject to change and improvements, it is currently provided to show potential use cases with the tool.
 
-Check out the following relate sections:
-  * [PS Remoting](powershell-remoting)
-  * [Deploy Scripts](deploy-scripts)
-  * [Invoke-Command](invoke-command)
+The following pages outline the remote deployment scenario:
+  * [PS Remoting](powershell-remoting) - Enable PS Remoting on Windows systems
+  * [Deploy Scripts](deploy-scripts) - Deploy ADMU to each Windows system
+  * [Invoke-Command](invoke-command) - 
 
 Report local accounts example:
 -----------------------------
