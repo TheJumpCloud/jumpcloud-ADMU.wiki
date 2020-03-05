@@ -18,7 +18,7 @@ Edit the GPO with the following settings:
 ![edit_gpo_winrm](images/edit_gpo_winrm.png)
 
 
-
+Computer Configuration > Administrative Tools > Windows Components > Windows Remote Management (WinRM) > WinRM Service: 
 ![allow_winrm_1](images/allow_winrm_1.png)
 ![allow_winrm_2](images/allow_winrm_2.png)
 ![allow_winrm_3](images/allow_winrm_3.png)
