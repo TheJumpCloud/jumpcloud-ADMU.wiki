@@ -13,6 +13,7 @@ This can be achieved using the `$AzureADProfile=$true` parameter.
 
 Example migration of tcruise azure ad user:
 
+```powershell
 Start-Migration -DomainUserName 'tcruise' -JumpCloudUserName 'tom.cruise' -TempPassword 'Temp123!' -JumpCloudConnectKey '4e7699c4c1c1e3126fb627240723cb3g292ebc75' -AcceptEULA $true -InstallJCAgent $true -AzureADProfile $true
 ```
 
