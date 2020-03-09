@@ -7,8 +7,10 @@ The ADMU Migration script can convert this account to a ‘local profile’.
 
 This can be achieved using the `$AzureADProfile=$true` parameter.
 
+**To run the ADMU from PowerShell, first load functions.ps1 then run the 'Start-Migration' command in the session**
 ```powershell
-.\Migration.ps1 -DomainUserName 'tcruise' -JumpCloudUserName 'tom.cruise' -TempPassword 'Temp123!' -JumpCloudConnectKey '4e7699c4c1c1e3126fb627240723cb3g292ebc75' -AcceptEULA $true -InstallJCAgent $true -AzureADProfile $true
+
+Start-Migration -DomainUserName 'tcruise' -JumpCloudUserName 'tom.cruise' -TempPassword 'Temp123!' -JumpCloudConnectKey '4e7699c4c1c1e3126fb627240723cb3g292ebc75' -AcceptEULA $true -InstallJCAgent $true -AzureADProfile $true
 ```
 
 
