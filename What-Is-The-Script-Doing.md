@@ -10,13 +10,13 @@ Example Migration Scenario:
 * Remove System from JCADB2.local domain
 * Install JumpCloud agent onto system
 
-![image15](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_15.png)
+![computer_domain_settings](images/computer_domain_settings.png)
 
-![image16](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_16.png)
+![user_profiles](images/user_profiles.png)
 
 ADMU GUI utility is launched
 
-![image17](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_17.png)
+![gui_admu_1](images/gui_admu_1.png)
 
 Both local & domain user accounts on the system are displayed in the ADMU GUI. Thee username, last login, profile status and domain roaming fields are collected and presented in the ADMU GUI. System information is listed detailing the computer name, domain name & if USMT is currently present on the system.
 
@@ -24,7 +24,7 @@ Both local & domain user accounts on the system are displayed in the ADMU GUI. T
 
 The 'JumpCloud Connect Key' is specific to your organization and can be found in the systems, new system, [windows aside](https://console.jumpcloud.com/#/systems/new).
 
-![image18](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_18.png)
+![jc_system_connect_key](images/jc_system_connect_key.png)
 
 The ‘Accept [EULA](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/eula-legal-explanation)’ checkbox allows true or false to be selected. 
 
@@ -38,7 +38,7 @@ The 'Local Account Username' is the desired local profile name that should match
 
 The 'Local Account Password' is the password used for the newly created account. Once JC has take over the new account the password would stay in sync with the JC user that is bound and matches.
 
-![image19](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_19.png)
+![gui_admu_2](images/gui_admu_2.png)
 
 When a domain profile is selected and parameters inputted correctly, the ‘Migrate Profile’ button will become active and can be clicked this will pass the entered parameters to the migration script.
 
@@ -51,7 +51,7 @@ When a domain profile is selected and parameters inputted correctly, the ‘Migr
 
 ### ADK & USMT INSTALLER
 
-![image20](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_20.png)
+![gui_migration_1](images/gui_migration_1.png)
 
 If the system already has ADK/USMT installed on the system but is not located in the default install directory the script will error and return:
 
@@ -99,11 +99,11 @@ Log: 'Installing Windows ADK at C:\Program Files (x86)\Windows Kits\10\ silently
 
 If installed on the system, the Windows ADK should display in the Control Panel > Add & Remove Programs Entry:
 
-![image29](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_29.png)
+![adk_file](images/adk_file.png)
 
 Windows ADK and USMT should also be installed under C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\User State Migration Tool:
 
-![image30](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_30.png)
+![usmt_file](images/usmt_file.png)
 
 Next the ADMU will run the ‘Scanstate’ command from the ‘User State Migration Tool using the passed in parameters.
 
@@ -121,7 +121,7 @@ If the size of the profile exceeds the remaining disk space, the copy could fail
 
 Although this duplication requires additional time and storage space, it provides admins the ability to revert and return the system to the original state.
 
-![image31](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_31.png)
+![scan_state_1](images/scan_state_1.png)
 
 UPDATE TO C:\WINDOWS\TEMP\JCADMU\
 
@@ -139,7 +139,7 @@ LOG: 'Starting loadstate tool on user ' $netbiosname + '\' + $DomainUserName + '
 **LOG:** **'Loadstate Command:.\loadstate.exe c:\Windows\Temp\JCADMT\store /i:miguser.xml /i:migapp.xml /nocompress /l:c:\Windows\Temp\JCADMT\store\load.log /progress:c:\Windows\Temp\JCADMT\store\load_progress.log /ue:*\* /ui:' + $netbiosname + '\' + $DomainUserName + '/lac:$TEMPPASSWORD /lae /c /mu:' + $netbiosname + '`\' + $DomainUserName + '`:' + $localcomputername + '\' + $JumpCloudUserName)
 ```
 
-![image33](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_33.png)
+![load_state_1](images/load_state_1.png)
 
 Once the conversion is completed, the newly converted/created user is added to the computers ‘User group’. The new account will display on the logon screen. The newly copied account can be logged into using the temporary password.
 
@@ -149,30 +149,30 @@ If the JumpCloud agent is selected to install, the system ensures JumpCloud had 
 
 The agent is installed using the passed in Connect Key. If this key was incorrect the installer would fail and script stopped. A system must also have an internet connection to register the system to a JumpCloud tenant during this step.
 
-![image34](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_34.png)
+![cant_register_error](images/cant_register_error.png)
 
 The JumpCloud agent service will not start if the system is bound to a domain and the ‘network category’ is 'DomainAuthenticated'.
 
-![image35](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_35.png)
+![get_net_connectionprofile](images/get_net_connectionprofile.png)
 
 If the admin chooses to leave the domain or force reboot, the system will then do so. If the agent is able to check in, the system will show up in the JC console.
 
-![image36](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_36.png)
+![windows_system_details](images/windows_system_details.png)
 
 Once the system checks in, the corresponding JumpCloud user can be bound to the system. If the username matches, the account will be ‘taken over’ and the password will update and sync with JumpCloud.
 
-![image37](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_37.png)
+![jc_bind_user_to_system](images/jc_bind_user_to_system.png)
 
 The user can login with the same password as JumpCloud once in sync.
 
-![image38](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_38.png)
+![jc_user_windows_login](images/jc_user_windows_login.png)
 
 If the above steps complete successfully, the system will be bound to JumpCloud and no longer a member of the active directory domain. As a backup, the system retains a local copy of the original cached domain profile. This can be seen as ‘Account Unknown’ in the user profiles screen, and the user's original name corresponding folder in ```C:\Users\.```. If an administrator is required to reverse or rejoin the system to the domain, the previously joined domain account can be accessed. If the migration process disrupts a business-critical application, rejoining the system to the domain would allow the original user to login to their old domain account.
 
-![image39](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_39.png)
+![user_profile_files](images/user_profile_files.png)
 
-![image40](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_40.png)
+![user_profile_2](images/user_profile_2.png)
 
 Given the case that an administrator can rejoin the system to the domain, the JumpCloud agent will no longer function due to the network configuration changing back to DomainAuthenticated. The domain the profile would return to it's original state.
 
-![image41](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_41.png)
+![user_profile_3](images/user_profile_3.png)
