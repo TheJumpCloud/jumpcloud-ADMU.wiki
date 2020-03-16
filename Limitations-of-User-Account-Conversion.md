@@ -8,7 +8,7 @@ Windows start menu layouts can not be migrated.
 
 Windows default apps, on first profile load the `default application` associations will be lost. These will need to be reconfigured in the `settings` application.
 
-![image42](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_42.png)
+![default_app](images/default_app.png)
 
 Applications that are installed and ran from the appdata directory may not migrate fully. E.g. OneDrive & Microsoft Teams. This may result in the need to resync, reinstall or update shortcuts for the new profile.
 
@@ -16,6 +16,6 @@ After converting the account, outlooks .ost offline cache file must be recreated
 
 [https://blogs.technet.microsoft.com/askds/2010/02/11/usmt-ost-and-pst/](https://blogs.technet.microsoft.com/askds/2010/02/11/usmt-ost-and-pst/)
 
-![image43](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_43.png)
+![365_login](images/365_login.png)
 
 Outlook .ost file
