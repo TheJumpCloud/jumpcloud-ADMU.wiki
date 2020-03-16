@@ -4,7 +4,7 @@ If the $acceptEULA parameter is not passed into the ADMU, the user will have to 
 
 By using the acceptEULA = $true flag, the ADMU tool will also install .net framework & C++ runtimes if required for the JumpCloud system agent install.
 
-![image24](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_24.png)
+![adk_eula_1](images/adk_eula_1.png)
 
 [Microsoft EULA PDF Link](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/Microsoft%20Windows%20ADK%20EULA.pdf)
 
