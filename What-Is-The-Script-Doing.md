@@ -16,7 +16,7 @@ Example Migration Scenario:
 
 ADMU GUI utility is launched
 
-![gui_admu_1](images/gui_admu_1.png)
+![gui_admu_1](images/gui_admu_1.PNG)
 
 Both local & domain user accounts on the system are displayed in the ADMU GUI. Thee username, last login, profile status and domain roaming fields are collected and presented in the ADMU GUI. System information is listed detailing the computer name, domain name & if USMT is currently present on the system.
 
