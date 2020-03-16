@@ -1,4 +1,4 @@
-The ADMU PowerShell script can migrate users by passing in parameters through the PowerShell CLI. 
+The ADMU PowerShell script can migrate users by passing in parameters through the PowerShell CLI.
 
 **To run the ADMU from PowerShell, first load functions.ps1 then run the 'Start-Migration' command in the session like the example below:**
 
@@ -18,7 +18,7 @@ Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPa
 
 Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the 'user group addition' step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
 
-![image11](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_11.png)
+![image11](images/PS_migration_1.PNG)
 
 The image below shows the script returning an error at the 'user group addition' step.
 
