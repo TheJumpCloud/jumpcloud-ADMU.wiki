@@ -18,7 +18,7 @@ Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPa
 
 Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the 'user group addition' step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
 
-![ps_migration_1](images/ps_migration_1.PNG)
+![ps_migration_1](images/ps_migration_1.png)
 
 The image below shows the script returning an error at the 'user group addition' step.
 
