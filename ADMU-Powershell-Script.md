@@ -22,4 +22,4 @@ Currently, if a non-existing domain username is passed through the ADMU PowerShe
 
 The image below shows the script returning an error at the 'user group addition' step.
 
-![image12](https://github.com/TheJumpCloud/jumpcloud-admu/blob/master/images/img_12.png)
+![ps_migration_error_1](images/ps_migration_error_1.png)
