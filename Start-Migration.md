@@ -1,90 +1,214 @@
 # Start-Migration
 
 ## SYNOPSIS
+{{ Fill in the Synopsis }}
 
 ## SYNTAX
 
+### cmd
 ```
-Start-JCDashboard [[-JumpCloudApiKey] <String>] [[-LastContactDays] <Int32>] [[-RefreshInterval] <Int32>]
- [-NoUpdate] [<CommonParameters>]
+Start-Migration -JumpCloudUserName <String> -DomainUserName <String> -TempPassword <String>
+ [-AcceptEULA <Boolean>] [-LeaveDomain <Boolean>] [-ForceReboot <Boolean>] [-AzureADProfile <Boolean>]
+ [-Customxml <Boolean>] [-InstallJCAgent <Boolean>] [-JumpCloudConnectKey <String>] [<CommonParameters>]
+```
+
+### form
+```
+Start-Migration [-inputObject <Object>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Used to start the JumpCloud Dashboard instance.
+{{ Fill in the Description }}
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-Start-JCDashboard
-```
-Launches the JumpCloud Dashboard with the default settings.
-
-### Example 2
-```powershell
-Start-JCDashboard -LastContactDays 30
+PS C:\> {{ Add example code here }}
 ```
 
-Launches the JumpCloud Dashboard and only displays systems that have contacted JumpCloud in the last 30 days.
+{{ Add example description here }}
 
 ## PARAMETERS
 
-### -JumpCloudApiKey
-A JumpCloud API key. This can be found in the JumpCloud admin console within "API Settings" accessible from the drop down icon next to the admin email address in the top right corner of the JumpCloud admin console.
+### -AcceptEULA
+{{ Fill AcceptEULA Description }}
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
-```
-
-### -LastContactDays
-Include systems that have contacted the JumpCloud directory within this number of days
-
-```yaml
-Type: Int32
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 2
-Default value: 90
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -RefreshInterval
-Refresh the components on the dashboard measured in seconds
-
-```yaml
-Type: Int32
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 3
-Default value: 30
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -NoUpdate
-Prevent the module from auto updating
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
+Type: Boolean
+Parameter Sets: cmd
 Aliases:
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### -AzureADProfile
+{{ Fill AzureADProfile Description }}
+
+```yaml
+Type: Boolean
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Customxml
+{{ Fill Customxml Description }}
+
+```yaml
+Type: Boolean
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DomainUserName
+{{ Fill DomainUserName Description }}
+
+```yaml
+Type: String
+Parameter Sets: cmd
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ForceReboot
+{{ Fill ForceReboot Description }}
+
+```yaml
+Type: Boolean
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -InstallJCAgent
+{{ Fill InstallJCAgent Description }}
+
+```yaml
+Type: Boolean
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JumpCloudConnectKey
+{{ Fill JumpCloudConnectKey Description }}
+
+```yaml
+Type: String
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JumpCloudUserName
+{{ Fill JumpCloudUserName Description }}
+
+```yaml
+Type: String
+Parameter Sets: cmd
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -LeaveDomain
+{{ Fill LeaveDomain Description }}
+
+```yaml
+Type: Boolean
+Parameter Sets: cmd
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TempPassword
+{{ Fill TempPassword Description }}
+
+```yaml
+Type: String
+Parameter Sets: cmd
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -inputObject
+{{ Fill inputObject Description }}
+
+```yaml
+Type: Object
+Parameter Sets: form
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+### None
+
+## OUTPUTS
+
+### System.Object
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Start-Migration)
+
