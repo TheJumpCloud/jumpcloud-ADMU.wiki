@@ -4,7 +4,7 @@ In some scenarios the Secure Channel between a system and domain controller may 
 
 The current state of the secure channel is shown in the GUI tool under 'Domain Information'.
 
-![gui_ecure_channel](images/gui_secure_channel.png)
+![gui_secure_channel](images/gui_secure_channel.png)
 
 How do I repair the Secure Channel?
 If the system's Secure Channel is in a broken state, the Secure Channel can likely be restored. In order to restore the Secure Channel, the system must be able to connect to the domain controller.
