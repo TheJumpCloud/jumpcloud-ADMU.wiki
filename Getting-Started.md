@@ -3,9 +3,7 @@
 An administrator planning to use the ADMU tool must have the following prerequisites:
 
 * Windows 8.1 or 10 System
-    * Bound to an AD Domain
-    * Domain-bound user account on system
-    * System with [Domain Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) in 'good condition'
+    * Bound to an AD Domain or Azure AD with a Domain or Azure AD profile on the system.
 * JumpCloud
     * JumpCloud Tenant
     * JumpCloud user to assign to system

@@ -14,6 +14,7 @@
 ###### ADMU Deployment Options
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
+* [Start-Migration](Start-Migration)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
   * [PS Remoting](powershell-remoting)
   * [Deploy Scripts](deploy-scripts)
