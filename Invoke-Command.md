@@ -30,3 +30,5 @@ If (-not [System.String]::IsNullOrEmpty($OnlineComputers))
         $Command | Remove-PSSession  
 }
 ```
+
+After generating a list of systems, the [PowerShell script](ADMU-Powershell-Script.md) could be ran against remote systems with the DomainUserName, JumpCloudUserName, TempPassword and JumpCloudConnectKey parameter set populated for each system.
