@@ -4,7 +4,7 @@ The ADMU PowerShell script can migrate users by passing in parameters through th
 
 ![ps-function-start-migration](images/ps_functions_start-migration.png)
 
-Example migration of jsmith user:
+_**Example migration of jsmith user:**_
 
 ```powershell
 Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPassword 'Temp123!' -JumpCloudConnectKey 'CONNECTKEYHERE' -AcceptEULA $true -InstallJCAgent $true -LeaveDomain $true -ForceReboot $true -AZureADProfile $false
@@ -14,7 +14,7 @@ If the parameters `-AcceptEULA` `-InstallJCAgent` `-LeaveDomain` `-ForceReboot` 
 
 The PowerShell script validates the main parameters `-DomainUserName` `-JumpCloudUserName` `-TempPassword` and `-JumpCloudConnectKey` and requires that these parameters be populated. 
 
--DomainUserName is validated to make sure it exists on the system.
+`-DomainUserName` is validated to make sure it exists on the system.
 
 ![powershell-userprofiles1](images/ps_userprofiles_1.png)
 
