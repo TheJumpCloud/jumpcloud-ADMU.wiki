@@ -43,3 +43,7 @@ The installer process will be ended and script exited. This could be because the
 If `-InstallJCAgent $true` & a valid connect key is provided but the system already has the jumpcloud agent installed on the system. The script would output to the log & not re-install the jcagent and continue to the next migration step.
 
 ![powershell-jumpcloudagent-installed](images/ps_jumpcloudagent_installed.png)
+
+The script will continue to the profile migration step with no errors and call USMT steps if there are no issues, it would look something like this.
+
+![powershell-noerror](images/ps_noerror.png)
