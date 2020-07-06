@@ -38,11 +38,11 @@ The 'Migrate Profile' button will not be active until all of the following are t
 - Local Account Username entered
 - Domain account selected
 
-![gui-migrate-profiles](images/gui_migrate_profile.PNG)
+![gui-migrate-profiles](images/gui_migrate_profile.png)
 
 If a local profile is selected the button will show 'Select Domain Profile'
 
-![gui-selected-local-accounts](images/gui_selected_local_account.PNG)
+![gui-selected-local-accounts](images/gui_selected_local_account.png)
 
 If a [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) between a system and domain is not in a healthy state, GUI will not launch. Instead, a prompt will inform the user 'The system is domain bound however the secure channel between the domain & system is broken, this must be repaired for the tool to work. Do you require further information about this error?'
 
