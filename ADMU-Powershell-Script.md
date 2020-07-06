@@ -26,7 +26,7 @@ Only the domain username JCADB2\bob.lazar exists on this system and as a result 
 
 ![powershell-jumpcloudusernameinuse](images/ps_jumpcloudusernameinuse.png)
 
-If `-InstallJCAgent` $true the Jumpcloud agent will be installed. If true the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error
+If `-InstallJCAgent` `$true` the Jumpcloud agent will be installed. If true the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error
 
 ![powershell-installjcagent-nokey](images/ps_installjcagent_nokey.png)
 
