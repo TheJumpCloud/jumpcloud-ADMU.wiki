@@ -20,26 +20,26 @@ The PowerShell script validates the main parameters `-DomainUserName` `-JumpClou
 
 Only the domain username JCADB2\bob.lazar exists on this system and as a result if we try to pass in `-DomainUserName` ‘blazar2’ it will error.
 
-![powershell-domainuserexists](images/ps_domain_user_exists.PNG)
+![powershell-domainuserexists](images/ps_domain_user_exists.png)
 
 `-JumpCloudUserName` is validated to make sure the local username is unique and not already in use. If it is already in use you would see the following error
 
-![powershell-jumpcloudusernameinuse](images/ps_jumpcloudusernameinuse.PNG)
+![powershell-jumpcloudusernameinuse](images/ps_jumpcloudusernameinuse.png)
 
 If `-InstallJCAgent` $true the Jumpcloud agent will be installed. If true the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error
 
-![powershell-installjcagent-nokey](images/ps_installjcagent_nokey.PNG)
+![powershell-installjcagent-nokey](images/ps_installjcagent_nokey.png)
 
 The `-JumpCloudConnectKey` parameter must be 40 characters and is validated. If the key is less than 40 you would see the following error
 
-![powershell-jumpcloudconnectkey-char](images/ps_jumpcloudconnectkey_char.PNG)
+![powershell-jumpcloudconnectkey-char](images/ps_jumpcloudconnectkey_char.png)
 
 If a `-JumpCloudConnectKey` param is provided & `-InstallJCAgent $true`, the script will attempt to install the JumpCloud agent with the key. If after 30s the installer and agent do not check in to the JumpCloud console you would see the following error
 
-![powershell-jumpcloudconnectkey-error](images/ps_jumpcloudconnectkey_error.PNG)
+![powershell-jumpcloudconnectkey-error](images/ps_jumpcloudconnectkey_error.png)
 
 The installer process will be ended and script exited. This could be because the connect key is not correct or internet access is not present.
 
 If `-InstallJCAgent $true` & a valid connect key is provided but the system already has the jumpcloud agent installed on the system. The script would output to the log & not re-install the jcagent and continue to the next migration step.
 
-![powershell-jumpcloudagent-installed](images/ps_jumpcloudagent_installed.PNG)
+![powershell-jumpcloudagent-installed](images/ps_jumpcloudagent_installed.png)
