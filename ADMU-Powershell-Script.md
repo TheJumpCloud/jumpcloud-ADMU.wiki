@@ -22,19 +22,19 @@ Only the domain username JCADB2\bob.lazar exists on this system and as a result 
 
 ![powershell-domainuserexists](images/ps_domain_user_exists.png)
 
-`-JumpCloudUserName` is validated to make sure the local username is unique and not already in use. If it is already in use you would see the following error
+`-JumpCloudUserName` is validated to make sure the local username is unique and not already in use. If it is already in use you would see the following error.
 
 ![powershell-jumpcloudusernameinuse](images/ps_jumpcloudusernameinuse.png)
 
-If `-InstallJCAgent` `$true` the Jumpcloud agent will be installed. If true the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error
+If `-InstallJCAgent $true` the Jumpcloud agent will be installed and the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error.
 
 ![powershell-installjcagent-nokey](images/ps_installjcagent_nokey.png)
 
-The `-JumpCloudConnectKey` parameter must be 40 characters and is validated. If the key is less than 40 you would see the following error
+The `-JumpCloudConnectKey` parameter must be 40 characters and is validated. If the key is less than 40 you would see the following error.
 
 ![powershell-jumpcloudconnectkey-char](images/ps_jumpcloudconnectkey_char.png)
 
-If a `-JumpCloudConnectKey` param is provided & `-InstallJCAgent $true`, the script will attempt to install the JumpCloud agent with the key. If after 30s the installer and agent do not check in to the JumpCloud console you would see the following error
+If a `-JumpCloudConnectKey` param is provided & `-InstallJCAgent $true`, the script will attempt to install the JumpCloud agent with the key. If after 30s the installer and agent do not check in to the JumpCloud console you would see the following error.
 
 ![powershell-jumpcloudconnectkey-error](images/ps_jumpcloudconnectkey_error.png)
 
