@@ -10,16 +10,36 @@ Example migration of jsmith user:
 Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPassword 'Temp123!' -JumpCloudConnectKey 'CONNECTKEYHERE' -AcceptEULA $true -InstallJCAgent $true -LeaveDomain $true -ForceReboot $true -AZureADProfile $false
 ```
 
- If the parameters -AcceptEULA -InstallJCAgent -LeaveDomain or -ForceReboot are not added, they will default to $false.
+If the parameters `-AcceptEULA` `-InstallJCAgent` `-LeaveDomain` `-ForceReboot` `–AzureADProfile` or `-Customxml` are not added, they will default to $false.
 
- The PowerShell script validates the main parameters (DomainUserName, JumpCloudUserName, TempPassword and JumpCloudConnectKey) and requires that those parameters contain values. The -JumpCloudConnectKey parameter must be 40 characters.
+The PowerShell script validates the main parameters `-DomainUserName` `-JumpCloudUserName` `-TempPassword` and `-JumpCloudConnectKey` and requires that these parameters contain values. 
 
-![powershell-wrong-connect-key](images/ps_wrong_connect_key.PNG)
+-DomainUserName is validated to make sure it exists on the system.
 
-Currently, if a non-existing domain username is passed through the ADMU PowerShell script, the program will continue and error at the 'user group addition' step in the script. Earlier validation of user account existence both locally and on the domain will be added into a future version of the tool.
+![powershell-userprofiles1](images/ps_userprofiles_1.PNG)
 
-![ps_migration_1](images/ps_migration_1.png)
+Only the domain username JCADB2\bob.lazar exists on this system and as a result if we try to pass in `-DomainUserName` ‘blazar2’ it will error.
 
-The image below shows the script returning an error at the 'user group addition' step.
+![powershell-domainuserexists](images/ps_domain_user_exists.PNG)
 
-![ps_migration_error_1](images/ps_migration_error_1.png)
+`-JumpCloudUserName` is validated to make sure the local username is unique and not already in use. If it is already in use you would see the following error
+
+![powershell-jumpcloudusernameinuse](images/ps_jumpcloudusernameinuse.PNG)
+
+If `-InstallJCAgent` $true the Jumpcloud agent will be installed. If true the `-JumpCloudConnectKey` parameter is also required. If it is not passed you would see the following error
+
+![powershell-installjcagent-nokey](images/ps_installjcagent_nokey.PNG)
+
+The `-JumpCloudConnectKey` parameter must be 40 characters and is validated. If the key is less than 40 you would see the following error
+
+![powershell-jumpcloudconnectkey-char](images/ps_jumpcloudconnectkey_char.PNG)
+
+If a `-JumpCloudConnectKey` param is provided & `-InstallJCAgent $true`, the script will attempt to install the JumpCloud agent with the key. If after 30s the installer and agent do not check in to the JumpCloud console you would see the following error
+
+![powershell-jumpcloudconnectkey-error](images/ps_jumpcloudconnectkey_error.PNG)
+
+The installer process will be ended and script exited. This could be because the connect key is not correct or internet access is not present.
+
+If `-InstallJCAgent $true` & a valid connect key is provided but the system already has the jumpcloud agent installed on the system. The script would output to the log & not re-install the jcagent and continue to the next migration step.
+
+![powershell-jumpcloudagent-installed](images/ps_jumpcloudagent_installed.PNG)
