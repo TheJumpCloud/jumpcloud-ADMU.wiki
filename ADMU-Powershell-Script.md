@@ -12,7 +12,7 @@ Start-Migration -DomainUserName 'jsmith' -JumpCloudUserName 'john.smith' -TempPa
 
 If the parameters `-AcceptEULA` `-InstallJCAgent` `-LeaveDomain` `-ForceReboot` `–AzureADProfile` or `-Customxml` are not added, they will default to $false.
 
-The PowerShell script validates the main parameters `-DomainUserName` `-JumpCloudUserName` `-TempPassword` and `-JumpCloudConnectKey` and requires that these parameters contain values. 
+The PowerShell script validates the main parameters `-DomainUserName` `-JumpCloudUserName` `-TempPassword` and `-JumpCloudConnectKey` and requires that these parameters be populated. 
 
 -DomainUserName is validated to make sure it exists on the system.
 
