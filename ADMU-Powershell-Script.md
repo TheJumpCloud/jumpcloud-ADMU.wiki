@@ -16,7 +16,7 @@ The PowerShell script validates the main parameters `-DomainUserName` `-JumpClou
 
 -DomainUserName is validated to make sure it exists on the system.
 
-![powershell-userprofiles1](images/ps_userprofiles_1.PNG)
+![powershell-userprofiles1](images/ps_userprofiles_1.png)
 
 Only the domain username JCADB2\bob.lazar exists on this system and as a result if we try to pass in `-DomainUserName` ‘blazar2’ it will error.
 
