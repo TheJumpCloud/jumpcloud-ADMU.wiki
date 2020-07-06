@@ -38,7 +38,7 @@ The 'Migrate Profile' button will not be active until all of the following are t
 - Local Account Username entered
 - Domain account selected
 
-![gui-migrate-profiles](images/gui_migrate_profile.png)
+![gui-migrate-profiles](images/gui_migrate_profile.PNG)
 
 If a local profile is selected the button will show 'Select Domain Profile'
 
