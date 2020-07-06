@@ -16,6 +16,7 @@
 * [ADMU Powershell Script](admu-powershell-script)
 * [Start-Migration](Start-Migration)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
+  * [Custom XML](custom-xml)
   * [PS Remoting](powershell-remoting)
   * [Deploy Scripts](deploy-scripts)
   * [Invoke-Command](invoke-command)
