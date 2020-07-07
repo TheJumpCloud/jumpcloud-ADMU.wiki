@@ -44,8 +44,4 @@ If a local profile is selected the button will show 'Select Domain Profile'
 
 ![gui-selected-local-accounts](images/gui_selected_local_account.PNG)
 
-If a [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) between a system and domain is not in a healthy state, GUI will not launch. Instead, a prompt will inform the user 'The system is domain bound however the secure channel between the domain & system is broken, this must be repaired for the tool to work. Do you require further information about this error?'
-
-![gui-broken-secure-channel](images/gui_broken_secure_channel.png)
-
-Upon selecting yes, the system will open the [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) documentation with instructions on the issue and how to resolve it. Repairing the Secure Channel requires an active connection to a domain controller.
+In certain scenarios where the system has been out of contact with the domain controller for a long time. The GUI may show under 'Domain Information' 'Secure Channel Healthy: False' This may require the secure channel to be repaired. Further information about this [Secure Channel](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/computer-account-secure-channel) and how to repair it can be found in the link. Repairing the Secure Channel requires an active connection to a domain controller.
