@@ -34,7 +34,7 @@ It will also display system information such as, the domain, USMT install status
 
 The 'Migrate Profile' button will not be active until all of the following are true:
 
-- Local Account Username entered
+- Unique Local Account Username entered
 - Domain account selected
 - Jumpcloud Connect Key 40 chars entered (If InstallJCAgent checkbox is selected)
 
