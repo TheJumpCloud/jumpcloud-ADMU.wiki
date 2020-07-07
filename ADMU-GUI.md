@@ -32,6 +32,8 @@ The 3 required scripts are:
 Once the ADMU GUI launches you will see a list of the accounts on the system and various options and required fields.
 It will also display system information such as, the domain, USMT install status and C:\ free disk space.
 
+It is also possible to now run the account conversion without installing the jumpcloud agent. This allows greater flexibility when testing, for example you could convert a domain account to local while remaining on the domain and not installing the agent to confirm the migration covers files as expected and give you an estimated run time. Following a phased approach to see the results are as expected, before fulling leaving the domain and switching over to a local account.
+
 The 'Migrate Profile' button will not be active until all of the following are true:
 
 - Unique Local Account Username entered
