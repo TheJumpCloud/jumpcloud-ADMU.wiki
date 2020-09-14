@@ -1,12 +1,12 @@
 The ADMU PowerShell script can migrate users by passing in parameters through the PowerShell CLI.
 
-**Install the JumpCloud ADMU from the powershell gallery:**
+**Option 1: Install the JumpCloud ADMU from the powershell gallery:**
 
 https://www.powershellgallery.com/packages/JumpCloud.ADMU
 
 ![ps-function-start-migration](images/ps_functions_start-migration2.png)
 
-**You can also manually load Start-Migration.ps1 file into the local powershell session, then run the 'Start-Migration' command in the session like the example below on systems without PowershellGet:**
+**Option 2: You can also manually load Start-Migration.ps1 file into the local powershell session, then run the 'Start-Migration' command in the session like the example below on systems without PowershellGet:**
 
 ![ps-function-start-migration](images/ps_functions_start-migration.png)
 
