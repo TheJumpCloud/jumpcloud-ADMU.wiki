@@ -1,6 +1,6 @@
 The ADMU PowerShell script can migrate users by passing in parameters through the PowerShell CLI.
 
-**To run the ADMU from PowerShell, first load functions.ps1 then run the 'Start-Migration' command in the session like the example below:**
+**To run the ADMU from PowerShell, first load Start-Migration.ps1 file into the powershell session, then run the 'Start-Migration' command in the session like the example below:**
 
 ![ps-function-start-migration](images/ps_functions_start-migration.png)
 
