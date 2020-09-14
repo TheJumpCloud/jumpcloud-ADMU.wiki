@@ -6,7 +6,7 @@ https://www.powershellgallery.com/packages/JumpCloud.ADMU
 
 ![ps-function-start-migration](images/ps_functions_start-migration2.png)
 
-**Option 2: You can also manually load Start-Migration.ps1 file into the local powershell session, then run the 'Start-Migration' command in the session like the example below on systems without PowershellGet:**
+**Option 2: You can also manually download the [JCADMU Release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases) and load the Start-Migration.ps1 file into the local powershell session, then run the 'Start-Migration' command in the session like the example below on systems without PowershellGet:**
 
 ![ps-function-start-migration](images/ps_functions_start-migration.png)
 
