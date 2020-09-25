@@ -28,15 +28,15 @@ On this tab the, an XML file can be modified to include or exclude application d
                 <include filter='MigXmlHelper.IgnoreIrrelevantLinks()'>
                     <objectSet>
                         <pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
                     </objectSet>
                 </include>
                 <merge script="MigXmlHelper.DestinationPriority()">
                     <objectSet>
                         <pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_LOCAL_APPDATA%\* [*]</pattern>
                     </objectSet>
                 </merge>
             </rules>
@@ -52,15 +52,15 @@ On this tab the, an XML file can be modified to include or exclude application d
                 <include filter='MigXmlHelper.IgnoreIrrelevantLinks()'>
                     <objectSet>
                         <pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
                     </objectSet>
                 </include>
                 <merge script="MigXmlHelper.DestinationPriority()">
                     <objectSet>
                         <pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
-						<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
+				<pattern type="File">%CSIDL_APPDATA%\* [*]</pattern>
                     </objectSet>
                 </merge>
             </rules>
