@@ -20,7 +20,9 @@ Edit the GPO with the following settings:
 
 Computer Configuration > Administrative Tools > Windows Components > Windows Remote Management (WinRM) > WinRM Service > Allow remote server management through WinRM:
 ![allow_winrm_1](images/allow_winrm_1.png)
+
 Configure the IPv filters to allow workstations to connect to the management server.
+
 ![allow_winrm_2](images/allow_winrm_2.png)
 Computer Configuration > Policies > Windows Settings > Security Settings > System Services
 ![allow_winrm_3](images/allow_winrm_3.png)
