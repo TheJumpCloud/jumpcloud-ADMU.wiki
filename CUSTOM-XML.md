@@ -44,6 +44,7 @@ This is similar times if you were to manually copy the folder from 1 profile to 
 ![admu_custom9](images/admu_custom9.png)
 
 ![admu_custom10](images/admu_custom10.png)
+
 The new local profile now has correct links to slack, teams, chrome. I also tested with git and visual studio and was able to open a project without issue.
 
 
