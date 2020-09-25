@@ -17,9 +17,9 @@ Once the 'Use USMT Custom XML' is checked it will switch to the following tab
 ![admu_custom2](images/admu_custom2.png)
 From here you can modify the xml to achieve what you want on the system.
 
-The prepopulated xml will migrate ALL c:\users\brad\Appdata\Local\* and c:\users\brad\Appdata\Roaming\*
+**The prepopulated xml will migrate ALL c:\users\brad\Appdata\Local\* and c:\users\brad\Appdata\Roaming\***
 
-an example of and exclude would be something like this:
+an example of an added exclude for c:\users\brad\Appdata\slack\* would be something like this:
 
 ![admu_custom3](images/admu_custom3.png)
 If for example I mess up the XML and it is no longer valid the form will not let you use it in the migration and display the error e.g. a missing closing brace.
