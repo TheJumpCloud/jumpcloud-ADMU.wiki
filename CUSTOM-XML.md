@@ -1,7 +1,8 @@
 The custom XML functionality allows an admin to craft an xml file to target and exclude specific files in the account migration process to improve conversion times and include all required applications including those that install in appdata or other directories. 
 
-BY DEFAULT: The JumpCloud ADMU will exclude the users appdata folder
-BY DEFAULT: If the default custom.xml is used the JumpCloud ADMU will migrate the users entire appdata folder
+**BY DEFAULT: The JumpCloud ADMU will exclude the users appdata folder**
+
+**BY DEFAULT: If the default custom.xml is used the JumpCloud ADMU will migrate the users entire appdata folder**
 
 It is advised to scope the custom.xml to target and include or exclude what is required to balance speed and completeness of the users profile.
 
