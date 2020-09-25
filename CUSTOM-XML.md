@@ -71,7 +71,29 @@ On this tab the, an XML file can be modified to include or exclude application d
 	</migration>
 ```
 
-
+**Include appdata\slack folder example:**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<migration urlid="http://www.microsoft.com/migration/1.0/migxmlext/CustomFile">
+<component type="Application" context="User">
+        <displayName>Slack</displayName>
+        <role role="Settings">
+            <detects>
+                <detect>
+                    <condition>MigXmlHelper.DoesObjectExist("File","%CSIDL_LOCAL_APPDATA%\Slack\*")</condition>
+                </detect>
+            </detects>
+            <rules>
+                <include filter='MigXmlHelper.IgnoreIrrelevantLinks()'>
+                    <objectSet>
+                        <pattern type="File">%CSIDL_LOCAL_APPDATA%\Slack\* [*]</pattern>
+                    </objectSet>
+                </include>
+           </rules>
+        </role>
+    </component>
+</migration>
+```
 
 Specific applications like Slack in the example below can be excluded from a user's migration profile.
 Note the pattern type in the XML file below. An example of an exclude for c:\users\brad\Appdata\slack\* should looks similar to the XML below:
