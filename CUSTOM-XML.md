@@ -16,7 +16,8 @@ Once the 'Use USMT Custom XML' is checked it will switch to the following tab
 ![admu_custom2](images/admu_custom2.png)
 On this tab the, an XML file can be modified to include or exclude application data in the migration process.
 
-`<migration urlid="http://www.microsoft.com/migration/1.0/migxmlext/AppDataMig">
+```xml
+<migration urlid="http://www.microsoft.com/migration/1.0/migxmlext/AppDataMig">
 	<component context="User" type="Application">
         <displayName>Local AppData</displayName>
         <paths>
@@ -65,9 +66,8 @@ On this tab the, an XML file can be modified to include or exclude application d
             </rules>
         </role>
     </component>
-
 	</migration>
-`
+```
 
 **The pre-populated xml will migrate ALL c:\users\brad\Appdata\Local\* and c:\users\brad\Appdata\Roaming\***
 
