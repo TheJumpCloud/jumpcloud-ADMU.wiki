@@ -11,7 +11,7 @@ It is advised to scope the custom.xml to target and include or exclude what is r
 If the 'Use USMT Custom.XML' check box is selected it will load the 'USMT custom.XML' tab. 
 The XML is then used in the USMT conversion
 
-You should see:
+
 ![admu_custom1](images/admu_custom1.png)
 Once the 'Use USMT Custom XML' is checked it will switch to the following tab
 ![admu_custom2](images/admu_custom2.png)
