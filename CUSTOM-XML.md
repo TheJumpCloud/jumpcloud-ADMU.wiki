@@ -6,7 +6,8 @@ The custom XML functionality allows an admin to craft an xml file to target and 
 
 It is advised to scope the custom.xml to target and include or exclude what is required to balance speed and completeness of the users profile.
 
-GUI Tool Example:
+**GUI Tool Example:**
+
 If the 'Use USMT Custom.XML' check box is selected it will load the 'USMT custom.XML' tab. 
 The XML is then used in the USMT conversion
 
