@@ -16,6 +16,8 @@ Once the 'Use USMT Custom XML' is checked it will switch to the following tab
 ![admu_custom2](images/admu_custom2.png)
 On this tab the, an XML file can be modified to include or exclude application data in the migration process.
 
+**The pre-populated xml will migrate ALL c:\users\brad\Appdata\Local\* and c:\users\brad\Appdata\Roaming\***
+
 ```xml
 <migration urlid="http://www.microsoft.com/migration/1.0/migxmlext/AppDataMig">
 	<component context="User" type="Application">
@@ -69,7 +71,7 @@ On this tab the, an XML file can be modified to include or exclude application d
 	</migration>
 ```
 
-**The pre-populated xml will migrate ALL c:\users\brad\Appdata\Local\* and c:\users\brad\Appdata\Roaming\***
+
 
 Specific applications like Slack in the example below can be excluded from a user's migration profile.
 Note the pattern type in the XML file below. An example of an exclude for c:\users\brad\Appdata\slack\* should looks similar to the XML below:
