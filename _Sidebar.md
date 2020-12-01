@@ -16,6 +16,7 @@
 * [ADMU Powershell Script](admu-powershell-script)
 * [Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
+  * [Convert Profile](convert-profile)
   * [Custom XML](custom-xml)
   * [PS Remoting](powershell-remoting)
   * [Deploy Scripts](deploy-scripts)
