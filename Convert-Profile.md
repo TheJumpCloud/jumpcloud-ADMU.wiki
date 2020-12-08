@@ -31,6 +31,20 @@ Users on systems with a 'broken secure channel' can be converted using the ADMU 
 
 ### Notes
 
+#### Requirements
+
+An account eligible for conversion must not be loaded. In other words, this account can not be logged in or it's user hives loaded in HKEY_USERS. The first step of the conversion process will make a backup of the users registry hives. If this step does not complete the conversion process will exit without making changes.
+
+The following files are checked before conversion
+
+* "C:\Users\userToConvert\NTUSER.DAT"
+* "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat"
+
+They are saved to:
+
+* "C:\Users\userToConvert\NTUSER.DAT.BAK"
+* "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat.bak"
+
 #### Default Applications*
 
 Default applications still reset to their default settings, there may be a way to pass user application settings for default application preferences but there may be additional work and pathfinding before we can implement this.
@@ -53,3 +67,29 @@ In windows 10 the default behavior of system restore is such that system restore
 
 ![convert_1](images/150_3.png)
 
+### Changes to  Registry
+
+The process of converting a user account requires several changes to the registry. After running the tool you can expect the following keys to be created
+
+#### Universal Windows Platform (UWP) App requirements
+
+* HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage
+
+This key contains a hard link to the uwp_jcadmu.exe. This exe is nothing more than the uwp_jcadmu.ps1 file wrapped as an exe. During account conversion, the tool takes stock of the UWP apps registered to the selected user for conversion. There should be about 100 or so of these UWP apps registered to any one account.
+
+On first login, Windows checks to see if this installed component key exists in the user hive, if it doesn't, windows calls the uwp_jcadmu.exe and sets the version to `"1,0,00,0"` or whichever version is set under the `HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage` key.
+
+A closer inspection of the uwp_jcadmu.ps1 exe will reveal that this exe will only execute if a the current user hive contains the `HKCU:\SOFTWARE\JCADMU\` key. This key is only set on new accounts created converted with the ADMU. Those converted account will take a bit longer to boot when they are first logging in as windows registers UWP apps from the previous domain account to the local account.
+
+All other accounts on the system will run the uwp_jcadmu.exe but immediately exit since those accounts will not have the `HKCU:\SOFTWARE\JCADMU\` key in their registry hive.
+
+##### Azure AD UWP App Conversion
+
+Due to a limitation in how the PowerShell function: `Get-AppxPacakges` works, it's recommended that AzureAD accounts be 'joined' to AzureAD before converting the AzureAD user to a local user. `Get-AppxPackages` can identify a standard local and domain account by it's SID but not not an AzureAD account by SID. If converting an AzureAD account while 'unbound' from the AzureAD domain, the converted account will register WUP apps assigned to all users. In this edge case, a converted user could be missing several Windows Store Apps upon login, these can be downloaded from the store again.
+#### User Registry Hive
+
+During conversion, the user registry hive is combed through to find instances where the user being converted has access to registry keys. The ADMU will 'copy' that user's access and 'paste' the same access control to the new user account.
+
+For example:
+
+Say we are converting a domain user JCADB2\alec.baldwin to a local account with the same name 'alec.baldwin'. The ADMU would comb through each user registry key where JCADB2\alec.baldwin has explicit access to a registry key and copy that access to a new access control for LOCALSYSTEM\alec.baldwin. In this way we ensure that local account should have the same access as the domain user. Currently this is the most time-consuming part of the conversion process and subject to change over time.
