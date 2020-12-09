@@ -13,7 +13,7 @@ At a high level, the difference between Migration and Conversion is copying data
 ## Features
 
 * Storage space is no longer a concern since the domain user's data is not copied to a new profile
-* Much faster performance vs "Account Migration" as "Conversion" Migrations.
+* "Conversion" Migrations are much faster than "USMT Migrations" (default behavior) since user's files are not copied.
 * AppData stays intact, custom xml is not required to copy AppData items.
 * The convert process does NOT require a healthy secure channel on a system. A system can be disconnected from a domain controller past 30 days and user profiles can still converted.
 * The C:\Users\USERNAME\ directory is also updated to the new username to match the username.
