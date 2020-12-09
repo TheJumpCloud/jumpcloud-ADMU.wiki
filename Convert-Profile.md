@@ -53,6 +53,22 @@ Default applications, such as browser preferences will be reset after conversion
 
 After converting an account with the ADMU, the conversion process to get the account and it's data back to a directory account is currently completely manual. In the first pass at account conversion, we will allow both the duplication or conversion of domain profiles. As we develop further the conversion process and add the ability to roll back, this conversion process may eventually take over the duplicate ability and allow for a simplified UI.
 
+If account reversion is necessary back to a domain account is necessary, either restore the system from a system backup image prior to the account conversion. Alternatively, attempt to restore by reverting to the system restore point taken before the ADMU converted the user. It's likely the case that the domain user's registry will need to be restored before the domain account is able to login again. To restore the registry, browse into the user's directory with an administrators account, remove or rename the .DAT files that were created during conversion and restore the .DAT.bak files to their original filenames. For example:
+
+Rename:
+
+* "C:\Users\userToConvert\NTUSER.DAT" -> "C:\Users\userToConvert\NTUSER.DAT.OLD"
+* "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat" -> "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat.old"
+
+Restore the backup registry hives by renaming:
+
+* "C:\Users\userToConvert\NTUSER.DAT.BAK" -> "C:\Users\userToConvert\NTUSER.DAT"
+* "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat.bak" -> "C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.dat"
+
+The "userToConvert" may need to be reverted to it's original path name if it was changed during conversion. For example:
+
+The domain user Alec.Baldwin was converted to local user Bob.Evans through ADMU conversion, in this case, the system restore point will restore the "C:\Users\Alec.Baldwin" folder and the "C:\Users\Bob.Evans" will contain files from the domain user. The account folders would have to me merged before the domain user could login again and use their files.
+
 #### Planned but not-yet-implemented Features
 
 * Logon 'splash screen'.
