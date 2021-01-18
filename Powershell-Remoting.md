@@ -36,7 +36,7 @@ Computer Configuration > Policies > Windows Settings > Security Settings > Windo
 ![allow_winrm_4](images/allow_winrm_4.png)
 
 Add aditional firewall rule scope to limit the WinRM rule to only apply to the servers IP
-![fwall_4](images/fwall_1.png)
+![fwall_4](images/fwall_2.png)
 
 Verify GPO is pushed to workstation using the 
 ```powershell
