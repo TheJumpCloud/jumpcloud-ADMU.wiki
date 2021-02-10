@@ -68,12 +68,13 @@ Computer Configuration > Administrative Tools > Windows Components > Windows Rem
 
 Troubleshooting Commands:
 ```powershell
-Get-WSManCredSSP
 winrm get winrm/config/client
 winrm get winrm/config/service
-Test-WSMan -computername '10ent17091'
-Enter-PSSession -Computername '10ent17091'
+Test-WSMan -computername 'COMPUTERNAME'
+Enter-PSSession -Computername 'COMPUTERNAME'
 Invoke-Command { whomami } -Computer '10ent17091.jcadb2.local' -Authentication credssp -Credential "jcadb2\administrator"
 ```
-
+```powershell
+Get-WSManCredSSP
+```
 ![credssp_3](images/get-wsmancredssp.png)
