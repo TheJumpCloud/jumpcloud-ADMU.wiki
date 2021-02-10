@@ -1,4 +1,3 @@
-The ADMU is currently in an Early Access (EA) period.
 Have feedback to share? 
 
 - Post a [Github issue](https://github.com/TheJumpCloud/jumpcloud-ADMU/issues)
@@ -7,9 +6,7 @@ Have feedback to share?
 
 ## Future Development Ideas:
 
-* Auto association of users to jumpcloud directory
+* Auto association of users to jumpcloud directory 
 * Ability to convert multiple accounts
-* Custom USMT xml templates
-* Show local, domain & azure accounts in GUI
-* Show if account is in local admin group
 * Ability to change & edit username
+* Integration into the JC agent installer
