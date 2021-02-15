@@ -14,6 +14,7 @@
 ###### ADMU Deployment Options
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
+* [Convert Profile](Convert-Profile)
 * [Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
   * [PS Remoting](Powershell-Remoting)
