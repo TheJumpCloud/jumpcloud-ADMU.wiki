@@ -69,6 +69,8 @@ The "userToConvert" may need to be reverted to it's original path name if it was
 
 The domain user Alec.Baldwin was converted to local user Bob.Evans through ADMU conversion, in this case, the system restore point will restore the "C:\Users\Alec.Baldwin" folder and the "C:\Users\Bob.Evans" will contain files from the domain user. The account folders would have to me merged before the domain user could login again and use their files.
 
+*Note*: in 1.6.2 and 2.0.0 versions of the ADMU, the registry backup functionality changed slightly to first make backup copies of the user registry files. Those backup files are modified during account conversion. If conversion was successful, the original NTUSER.DAT and UsrClass.dat files are renamed to NTUSER_original.DAT and UsrClass.dat respectively. Lastly the backup files NTUSER.DAT.BAK and UsrClass.dat.bak are renamed to NTUSER.DAT and UsrClass.dat respectively. Should the ADMU fail to convert before this rename step, the original profile files should remain untouched.
+
 #### Planned but not-yet-implemented Features
 
 * Logon 'splash screen'.
