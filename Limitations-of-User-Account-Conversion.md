@@ -17,17 +17,19 @@ Windows default apps, on first profile load the `default application` associatio
 
 After converting an account, outlooks .ost offline cache file must be recreated and re-authenticated. Office activation and association should still be present but require a re-authentication.
 
-If presented with an error stating that you must connect to exchange before you can use your .ost file. Sign into Office using the account's office credentials.
+If presented with an error stating that "you must connect to exchange before you can use your .ost file", sign into Office using the account's office credentials.
 
 ![outlook error](images/outlook_error.png)
 
 ![365_login](images/365_login.png)
 
+Outlook should open and being syncing with the configured outlook mail server.
+
 ## Syncing Apps (Box, OneDrive, Google Drive, etc.)
 
-File syncing apps which copy user data from the local system to a cloud storage service often times rely on a hard-coded file-path. If a sync app is configured to sync the `C:\Users\ianjohnson\SyncedFiles` directory, ADMU migration could break sync with the remote server.
+File syncing apps which copy user data from the local system to a cloud storage service often times rely on a hard-coded file-path. If a sync app is configured to sync the `C:\Users\ianjohnson\SyncedFiles` directory, ADMU migration used to (prior to v1.6.4) break sync with the remote server.
 
-If for example, the aforementioned domain user `DOMAIN\ianjohnson` were converted to `COMPUTERNAME\ian.johnson` (note the difference being the '.' between 'ian' and 'johnson') and the user's home path was updated to `C:\Users\ian.johnson\SyncedFiles`, the `C:\Users\ianjohnson\SyncedFiles` directory would no longer exist after migration. To solve for this issue the default behavior of the ADMU beginning on v1.6.4 and above is to no longer update the home path to the JumpCloud username.
+If for example, the aforementioned domain user `DOMAIN\ianjohnson` were converted to `COMPUTERNAME\ian.johnson` (note the difference being the '.' between 'ian' and 'johnson') and the user's home path was updated to `C:\Users\ian.johnson\SyncedFiles`, the `C:\Users\ianjohnson\SyncedFiles` directory would no longer exist after migration. To solve for this issue, the default behavior of the ADMU beginning on v1.6.4 and above is to no longer update the home path to the JumpCloud username.
 
 ![homepath](images/home_path.png)
 
@@ -35,15 +37,14 @@ Note the "Update Home Path" option is unchecked by default.
 
 ### Expected Conversion Behavior
 
-The follow table displays the difference between either marking the "Update Home Path" parameter checked or unchecked (default behavior)
+The follow table displays the difference between either marking the "Update Home Path" parameter checked or leaving it unchecked (default behavior).
 
 | Domain Username   	| JumpCloud Username 	| User Path Before ADMU 	| Update Home Path              	| User Path After ADMU 	|
 |-------------------	|--------------------	|-----------------------	|-------------------------------	|----------------------	|
 | Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Unchecked (Default Behavior)  	| C:\Users\ianjohnson  	|
 | Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Checked                       	| C:\Users\ian.johnson 	|
-|                   	|                    	|                       	|                               	|                      	|
 
-If the "Update Home Path" were checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory.
+If the "Update Home Path" parameter was checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory. As such the default behavior is to leave update the new local account to *point* to the old domain user's home path - this ensures that applications configured with hard-coded file paths should still be able to find those locations after migration. Unless there's a specific need to update a user's home path to the same name as the JumpCloud Username, we do not recommend checking the "Update Home Path" parameter during migrations.
 
 ![onedrive](images/one_drive.png)
 
