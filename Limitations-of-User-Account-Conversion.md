@@ -1,21 +1,56 @@
-There are limitations to consider when using the USMT utility for user account conversion. Because of this it is recommended to follow a one, some, many approach for migration to understand what and how the tool can and can not do in your specific environment.
-
-It would be possible to utilize the tool on a testing machine, convert a local account, keep the system bound to the domain and run both accounts in parallel. Investigate and be sure the newly converted ‘local account’ runs all applications and has all files as expected. Then switch over to that account and unbind from the domain. Providing this phased approach could help reduce friction and uncertainty in the process.
+There are limitations to consider when using ADMU. It is recommended to test account migration on a test domain account before moving to a real user account.
 
 ### Known Limitations
 
+The following list should serve as a *general* list of known limitations. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
+## Start Menu Layouts
+
 Windows start menu layouts can not be migrated.
+
+## Default Apps
 
 Windows default apps, on first profile load the `default application` associations will be lost. These will need to be reconfigured in the `settings` application.
 
 ![default_app](images/default_app.png)
 
-Applications that are installed and ran from the appdata directory may not migrate fully. E.g. OneDrive & Microsoft Teams. This may result in the need to resync, reinstall or update shortcuts for the new profile.
+## Microsoft Apps
 
-After converting the account, outlooks .ost offline cache file must be recreated and the account re-logged into. However the office activation and association should still be present but require a reauth.
+After converting an account, outlooks .ost offline cache file must be recreated and re-authenticated. Office activation and association should still be present but require a re-authentication.
 
-[https://blogs.technet.microsoft.com/askds/2010/02/11/usmt-ost-and-pst/](https://blogs.technet.microsoft.com/askds/2010/02/11/usmt-ost-and-pst/)
+If presented with an error stating that you must connect to exchange before you can use your .ost file. Sign into Office using the account's office credentials.
+
+![outlook error](images/outlook_error.png)
 
 ![365_login](images/365_login.png)
 
-Outlook .ost file
+## Syncing Apps (Box, OneDrive, Google Drive, etc.)
+
+File syncing apps which copy user data from the local system to a cloud storage service often times rely on a hard-coded file-path. If a sync app is configured to sync the `C:\Users\ianjohnson\SyncedFiles` directory, ADMU migration could break sync with the remote server.
+
+If for example, the aforementioned domain user `DOMAIN\ianjohnson` were converted to `COMPUTERNAME\ian.johnson` (note the difference being the '.' between 'ian' and 'johnson') and the user's home path was updated to `C:\Users\ian.johnson\SyncedFiles`, the `C:\Users\ianjohnson\SyncedFiles` directory would no longer exist after migration. To solve for this issue the default behavior of the ADMU beginning on v1.6.4 and above is to no longer update the home path to the JumpCloud username.
+
+![homepath](images/home_path.png)
+
+Note the "Update Home Path" option is unchecked by default.
+
+### Expected Conversion Behavior
+
+The follow table displays the difference between either marking the "Update Home Path" parameter checked or unchecked (default behavior)
+
+| Domain Username   	| JumpCloud Username 	| User Path Before ADMU 	| Update Home Path              	| User Path After ADMU 	|
+|-------------------	|--------------------	|-----------------------	|-------------------------------	|----------------------	|
+| Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Unchecked (Default Behavior)  	| C:\Users\ianjohnson  	|
+| Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Checked                       	| C:\Users\ian.johnson 	|
+|                   	|                    	|                       	|                               	|                      	|
+
+If the "Update Home Path" were checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory.
+
+![onedrive](images/one_drive.png)
+
+At least with One Drive, re-authentication is required after ADMU migration. Successful re-authorization should re-enable sync services as long as migration was completed **without** checking the "Update Home Path" parameter.
+
+## UWP App Printing
+
+The conversion process may break the windows universal platform app (UWP Apps) print dialogue box. Clicking the print icon from the windows photos app will display the print dialog box before promptly closing the app. We are investigating the issue further before implementing a fix. Printing from a non-Windows UWP app is recommended.
+
+![photos_error](images/uwp_print_error.png)
