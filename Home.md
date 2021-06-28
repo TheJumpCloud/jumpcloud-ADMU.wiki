@@ -20,6 +20,10 @@ Continue to [Getting Started](Getting-Started) for in further information about 
 
 Check out the [releases](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases) page for the GUI and PowerShell tool downloads.
 
+### What are the limitations
+
+For known issues and limitations, please see the [Limitations of Account Conversion](./Limitations-of-User-Account-Conversion.md) documentation.
+
 ### Have questions? feature request? issues?
 
 Please use the Github issues tab, email [support@jumpcloud.com](support@jumpcloud.com) or the [feedback form](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/feedback-form).
