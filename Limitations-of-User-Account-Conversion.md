@@ -3,6 +3,23 @@ There are limitations to consider when using ADMU. It is recommended to test acc
 ### Known Limitations
 
 The following list should serve as a *general* list of known limitations. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
+
+## Antivirus and Windows Registry
+
+The ADMU modifies several registry keys during migration. Some AntiVirus products have flagged the registry key modifications and killed the ADMU process during migration. We have been able to reproduce this with BitDefender and SentinelOne, other products that monitor Windows Registry may be problematic. During migration the ADMU copies the user registry of the domain user to the new local profile, it's during this step where some AV products have flagged the ADMU and killed the process. Please test the ADMU with the AntiVirus solution deployed in your production environment before migrating accounts.
+
+If the migration process is killed before completion, accounts may be left in a half-migrated state. If this occurs, steps may need to be taken before the ADMU can run again. Please see the [reverting conversion](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Convert-Profile#reverting-conversion) steps and take action as necessary.
+
+If migration is halted before completion, it's likely the case that the new local user was created but not migrated. Should this be the case, and the domain profile can still be logged into using domain credentials, simply remove the newly created local user and it's corresponding home path.
+
+Ex. If migration was halted due to AntiVirus killing the ADMU process before the registry copy step, an empty local profile would exist on the system. To remove this empty profile:
+
+1. Open `lusrmgr.msc` and identify the local user
+2. Delete the local user using the graphical prompt
+3. Delete the user's home directory ex. `C:\Users\localUsername`
+
+After removing the new local user, the ADMU can be run again with the same parameter set.
+
 ## Start Menu Layouts
 
 Windows start menu layouts can not be migrated.
