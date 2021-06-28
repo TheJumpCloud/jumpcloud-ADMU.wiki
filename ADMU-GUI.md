@@ -28,7 +28,7 @@ Once the ADMU GUI launches you will see a list of the accounts on the system and
 
 System information such as, the domain, C:\ free disk space and local profile paths/ sizes are also displayed.
 
-Refer to the [parameter documentation](./Start-Migration.md) for an explanation of each setting and configurable option. By default [Convert Profile](./Convert-Profile.md) is selected - this is the preferred method of converting a domain profile to local profile. If unselected, the ADMU will utilize the Windows User State Migration Tool to copy profile data.
+Refer to the [parameter documentation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md) for an explanation of each setting and configurable option. By default [Convert Profile](./Convert-Profile.md) is selected - this is the preferred method of converting a domain profile to local profile. If unselected, the ADMU will utilize the Windows User State Migration Tool to copy profile data.
 
 ![not-domaine-joined-gui](images/1.6.4.png)
 
