@@ -1,10 +1,10 @@
 When a computer is bound to AD, it forms a Secure Channel between the system and the domain controller. Once this channel has been established, it renews automatically. By default, this Secure Channel is renegotiated every 30 days and is renewed before the expiration date. AD systems with a Secure Channel to the domain controller can securely execute Active Directory tasks, jobs and queries. If the Secure Channel is not renewed the system and domain controller relationship may exist in a broken state.
 
-In some scenarios the Secure Channel between a system and domain controller may need to be repaired as certain domain queries and functions may not work as expected. 
-
 The current state of the secure channel is shown in the GUI tool under 'Domain Information'.
 
-![gui_secure_channel](images/gui_secure_channel.png)
+If the Secure Channel of a system is broken, account names will be listed as security identifiers (SIDs) instead of account names
+
+![gui_secure_channel](images/1.6.4.png)
 
 How do I repair the Secure Channel?
 If the system's Secure Channel is in a broken state, the Secure Channel can likely be restored. In order to restore the Secure Channel, the system must be able to connect to the domain controller.
@@ -33,6 +33,6 @@ The command should return "The Secure Channel between the local computer and the
 Reset-ComputerMachinePassword –server -credential (Get-Credential)
 ```
 
-If the Secure Channel is repaired, the JumpCloud ADMU tool should execute without error.
+If the Secure Channel is repaired, the JumpCloud ADMU tool can migrate users using the USMT. The ADMU does not require a repaired Secure Channel if using the Convert-User parameter as it does not rely on AD.
 
 Additional information about [Secure Channel](https://social.technet.microsoft.com/wiki/contents/articles/24644.detailed-concepts-secure-channel-explained.aspx) can be found on Microsoft's TechNet site.
