@@ -1,22 +1,25 @@
-There are limitations to consider when using ADMU. It is recommended to test account migration on a test domain account before moving to a real user account.
+There are limitations to consider when using ADMU. It is recommended to test account migration on a test domain user before moving to a real user account.
 
 ### Known Limitations
 
-The following list should serve as a *general* list of known limitations. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
+The following is a *general* list of known limitations, other undocumented issues may exist. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
 
 ## Antivirus and Windows Registry
 
-The ADMU modifies several registry keys during migration. Some AntiVirus products have flagged the registry key modifications and killed the ADMU process during migration. We have been able to reproduce this with BitDefender and SentinelOne, other products that monitor Windows Registry may be problematic. During migration the ADMU copies the user registry of the domain user to the new local profile, it's during this step where some AV products have flagged the ADMU and killed the process. Please test the ADMU with the AntiVirus solution deployed in your production environment before migrating accounts.
+The ADMU modifies several registry keys during migration. Some AntiVirus products have flagged these registry key modifications as malicious and killed the ADMU process during migration. We have been able to reproduce this behavior with BitDefender and SentinelOne. Other antivirus products may interfere with ADMU migration.
 
-If the migration process is killed before completion, accounts may be left in a half-migrated state. If this occurs, steps may need to be taken before the ADMU can run again. Please see the [reverting conversion](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Convert-Profile#reverting-conversion) steps and take action as necessary.
+During migration the ADMU copies the user registry of the domain user to the new local profile, it's during this step where some AV products have flagged the ADMU and killed the process. Please test the ADMU with the AntiVirus solution deployed in your production environment before migrating accounts.
 
-If migration is halted before completion, it's likely the case that the new local user was created but not migrated. Should this be the case, and the domain profile can still be logged into using domain credentials, simply remove the newly created local user and it's corresponding home path.
+If the migration process is killed before completion, accounts may be left in a half-migrated state. If this occurs, steps may need to be taken before the ADMU can be run again. Please see the [reverting conversion](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Convert-Profile#reverting-conversion) steps and take action as necessary.
 
-Ex. If migration was halted due to AntiVirus killing the ADMU process before the registry copy step, an empty local profile would exist on the system. To remove this empty profile:
+If migration is halted before completion, it's likely the case that the new local user was created, but, not migrated. Should this be the case, and if the domain profile can still be logged into using domain credentials, simply remove the newly created local user and it's corresponding home path before running ADMU on that account again.
 
-1. Open `lusrmgr.msc` and identify the local user
-2. Delete the local user using the graphical prompt
-3. Delete the user's home directory ex. `C:\Users\localUsername`
+Ex. If migration was halted due to AntiVirus closing the process, an empty local profile would exist on the system. To remove this empty profile:
+
+1. Open Start Menu and type `lusrmgr.msc`
+2. Identify the newly created local user
+3. Delete the local user using the graphical prompt
+4. Delete the user's home directory ex. `C:\Users\localUsername`
 
 After removing the new local user, the ADMU can be run again with the same parameter set.
 
@@ -61,7 +64,7 @@ The follow table displays the difference between either marking the "Update Home
 | Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Unchecked (Default Behavior)  	| C:\Users\ianjohnson  	|
 | Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Checked                       	| C:\Users\ian.johnson 	|
 
-If the "Update Home Path" parameter was checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory. As such the default behavior is to leave update the new local account to *point* to the old domain user's home path - this ensures that applications configured with hard-coded file paths should still be able to find those locations after migration. Unless there's a specific need to update a user's home path to the same name as the JumpCloud Username, we do not recommend checking the "Update Home Path" parameter during migrations.
+If the "Update Home Path" parameter was checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory. As such, the ADMU's default migration behavior is to *point* the migrated user's home path to the previous domain user's home path - this ensures that applications configured with hard-coded file paths are able to find those locations after migration. Unless there's a specific need to update a user's home path to the same name as the JumpCloud username, we do not recommend checking the "Update Home Path" parameter during migrations.
 
 ![onedrive](images/one_drive.png)
 
