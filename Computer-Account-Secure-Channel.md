@@ -2,7 +2,7 @@ When a computer is bound to AD, it forms a Secure Channel between the system and
 
 The current state of the secure channel is shown in the GUI tool under 'Domain Information'.
 
-If the Secure Channel of a system is broken, account names will be listed as security identifiers (SIDs) instead of account names
+If the Secure Channel of a system is broken, account names will be listed as security identifiers (SIDs) instead of account names. The ADMU does not require a repaired Secure Channel if using the "Convert Profile" parameter as it does not rely on AD.
 
 ![gui_secure_channel](images/1.6.4.png)
 
@@ -33,6 +33,6 @@ The command should return "The Secure Channel between the local computer and the
 Reset-ComputerMachinePassword –server -credential (Get-Credential)
 ```
 
-If the Secure Channel is repaired, the JumpCloud ADMU tool can migrate users using the USMT. The ADMU does not require a repaired Secure Channel if using the Convert-User parameter as it does not rely on AD.
+If the Secure Channel is repaired, the JumpCloud ADMU tool can migrate users using the USMT. The ADMU does not require a repaired Secure Channel if using the "Convert Profile" parameter as it does not rely on AD.
 
 Additional information about [Secure Channel](https://social.technet.microsoft.com/wiki/contents/articles/24644.detailed-concepts-secure-channel-explained.aspx) can be found on Microsoft's TechNet site.
