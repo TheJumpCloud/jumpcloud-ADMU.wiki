@@ -1,5 +1,3 @@
-
-
 ### Launching the ADMU GUI
 
 To use the GUI, run the gui_jcadmu.exe file as administrator from the [latest release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases). On windows 10 'smartscreen' can alert the user the file is high risk. The executables publisher can be verified to ensure it came from jumpcloud Inc.
