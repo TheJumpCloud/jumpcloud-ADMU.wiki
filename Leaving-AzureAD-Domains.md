@@ -5,3 +5,12 @@ If a system is bound to an AzureAD domain, the ADMU can forcefully remove the sy
 ### To manually leave AzureAD Domains
 
 To manually force a system to leave an AzureAD domain, open the settings app on the local system, click "Accounts" and in the left hand column, select "Access work or school". Select the AzureAD instance to which the system is connected and follow the on-screen prompts to "Disconnect" from the AzureAD domain.
+
+### Using JumpCloud Commands to trigger leaving the AzureAD Domain
+
+By default, Windows commands in JumpCloud console are run as NTAuthority/System. This context provides the correct credential authority to remotely leave AzureAD domains. To leave an AzureAD domain through the JumpCloud command context create a command with the following payload:
+
+**Name:** Leave AzureAD Domain
+**Type:** Windows
+**Windows PowerShell:** True (checked)
+**Command:** `dsregcmd.exe /leave; restart-computer`
