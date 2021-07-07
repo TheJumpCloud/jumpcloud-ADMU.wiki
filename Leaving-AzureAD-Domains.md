@@ -11,6 +11,11 @@ To manually force a system to leave an AzureAD domain, open the settings app on 
 By default, Windows commands in JumpCloud console are run as NTAuthority/System. This context provides the correct credential authority to remotely leave AzureAD domains. To leave an AzureAD domain through the JumpCloud command context create a command with the following payload:
 
 **Name:** Leave AzureAD Domain
+
 **Type:** Windows
+
 **Windows PowerShell:** True (checked)
+
 **Command:** `dsregcmd.exe /leave; restart-computer`
+
+Assign the command to the computer currently bound to the AzureAD domain and run the command. The system should restart and leave the domain after reboot.
