@@ -20,7 +20,7 @@ By default, Windows commands in JumpCloud console are run as NTAuthority/System.
 
 **Windows PowerShell:** True (checked)
 
-**Command:** `dsregcmd.exe /leave; restart-computer`
+**Command:** `dsregcmd.exe /leave`
 
 Assign the command to the computer currently bound to the AzureAD domain and run the command. The system should restart and leave the domain after reboot.
 
