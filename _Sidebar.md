@@ -25,6 +25,7 @@
 * [Logs](logging)
 * [Troubleshooting Errors](troubleshooting-errors)
 * [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
+* [Leaving AzureAD Domains](Leaving-AzureAD-Domains)
 
 ## Definitions
 * [Tools & Profile Types](Tools-&-Profile-Types)
