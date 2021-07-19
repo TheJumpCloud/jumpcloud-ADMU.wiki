@@ -75,3 +75,9 @@ At least with One Drive, re-authentication is required after ADMU migration. Suc
 The conversion process may break the windows universal platform app (UWP Apps) print dialogue box. Clicking the print icon from the windows photos app will display the print dialog box before promptly closing the app. We are investigating the issue further before implementing a fix. Printing from a non-Windows UWP app is recommended.
 
 ![photos_error](images/uwp_print_error.png)
+
+## Trusted Platform Module - Keyset does not exist
+
+If after migration and subsequent login to an Office 365 app a Keyset error (like the screenshot below) is displayed, credentials may be cached and in need of replacement. If the user's account is listed under Settings > Email & Accounts but is unmodifiable, the account should be removed from Settings > Access work or School by clicking the "disconnect button" on the migrated user's account. Afterwords, signing into Office 365 apps should prompt for re-entry of the user's credentials. Successful authentication should resolve the issue.
+
+![tpm keyset issue](images/tpm_keyset.png)
