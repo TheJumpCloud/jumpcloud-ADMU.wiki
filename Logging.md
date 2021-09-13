@@ -1,14 +1,5 @@
 ADMU will output local logs to the C:\windows\temp\JCADMU.log file. The ADMU log contains details on actions, errors and information.
 
-The ADMU invokes the Microsoft's User State Migration Tool (USMT) during user migration. Log specific to the USMT are located under the C:\windows\temp\JCADMU\store\ directory. If USMT succeeds and ADMU is not interrupted the following logs files will automatically be deleted on success.
-
-- scan.log
-- scan_progress.log
-- load.log
-- load_progress.log
-
-ADMU Wiki logs:
-
 Below is a sample log of a ADMU conversion of domain user Alec Baldwin, this system has a broken secure channel
 
 Comments in the logs are noted by `##LOG NOTES## description`

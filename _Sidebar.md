@@ -7,14 +7,11 @@
 
 * [Supported O/S's](supported-os's)
 * [Computer Account Secure Channel](computer-account-secure-channel)
-* [EULA & Legal Explanation](eula-legal-explanation)
-* [What Is The Script Doing?](what-is-the-script-doing)
-* [Expected Performance](expected-performance)
+* [Migrating Profiles](Convert-Profile)
 
 ###### ADMU Deployment Options
 * [ADMU GUI](admu-gui)
 * [ADMU Powershell Script](admu-powershell-script)
-* [Convert Profile](Convert-Profile)
 * [Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
   * [PS Remoting](Powershell-Remoting)

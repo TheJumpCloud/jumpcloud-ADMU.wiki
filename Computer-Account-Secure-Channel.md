@@ -4,7 +4,7 @@ The current state of the secure channel is shown in the GUI tool under 'Domain I
 
 If the Secure Channel of a system is broken, account names will be listed as security identifiers (SIDs) instead of account names. The ADMU does not require a repaired Secure Channel if using the "Convert Profile" parameter as it does not rely on AD.
 
-![gui_secure_channel](images/1.6.4.png)
+![gui_secure_channel](images/admu_gui_v200_secureChannel.png)
 
 How do I repair the Secure Channel?
 If the system's Secure Channel is in a broken state, the Secure Channel can likely be restored. In order to restore the Secure Channel, the system must be able to connect to the domain controller.

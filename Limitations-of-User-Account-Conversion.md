@@ -47,6 +47,8 @@ Outlook should open and being syncing with the configured outlook mail server.
 
 ## Syncing Apps (Box, OneDrive, Google Drive, etc.)
 
+Note: The Update Home Path parameter has been removed from the 2.0.0 and greater GUI version of the tool. If there is a need to update a user's home path, please run the [CLI version of the ADMU]([ADMU-Powershell-Script.md](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/ADMU-Powershell-Script)).
+
 File syncing apps which copy user data from the local system to a cloud storage service often times rely on a hard-coded file-path. If a sync app is configured to sync the `C:\Users\ianjohnson\SyncedFiles` directory, ADMU migration used to (prior to v1.6.4) break sync with the remote server.
 
 If for example, the aforementioned domain user `DOMAIN\ianjohnson` were converted to `COMPUTERNAME\ian.johnson` (note the difference being the '.' between 'ian' and 'johnson') and the user's home path was updated to `C:\Users\ian.johnson\SyncedFiles`, the `C:\Users\ianjohnson\SyncedFiles` directory would no longer exist after migration. To solve for this issue, the default behavior of the ADMU beginning on v1.6.4 and above is to no longer update the home path to the JumpCloud username.
