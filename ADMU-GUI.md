@@ -24,7 +24,9 @@ Selecting this checkbox parameter will require the JumpCloud Connect Key to be e
 
 ##### AutoBind JC User
 
-Selecting this checkbox parameter will require the JumpCloud API Key to be entered. The ADMU will attempt to bind the username specified in the Account Migration information to the system after migration. If this parameter is selected and the user is bound to the system, the newly created user can login with their JumpCloud password instead of the temporary password.
+Selecting this checkbox parameter will require the JumpCloud API Key to be entered. The ADMU will attempt to bind the username specified in the Account Migration information to the system after migration. If this parameter is selected and the user is bound to the system, the newly created user can login with their JumpCloud password instead of the temporary password. The username provided in the Local Account Username field will be validated against the JumpCloud console if this parameter is selected. If the username is not found in the JumpCloud organization, a notification popup will display that the user was not found. Usernames entered in the ADMU must match the case sensitive username in JumpCloud.
+
+![prompt message](./images/test-jumpcloudusername.png)
 ##### Force Reboot
 
 Selecting this checkbox parameter will force reboot the system after migration. If this parameter is selected, the log and success/failure message will not display at the end of migration. It's often required to restart the system if the `leaveDomain` parameter is selected, these two parameters are often selected together.
