@@ -1,4 +1,4 @@
-Have feedback to share? 
+Have feedback to share?
 
 - Post a [Github issue](https://github.com/TheJumpCloud/jumpcloud-ADMU/issues)
 - Create a [Github pull request](https://github.com/TheJumpCloud/jumpcloud-ADMU/pulls)

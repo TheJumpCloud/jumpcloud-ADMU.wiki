@@ -14,7 +14,6 @@
 * [ADMU Powershell Script](admu-powershell-script)
 * [Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
-  * [PS Remoting](Powershell-Remoting)
   * [Invoke-admu-discovery](Invoke-admu-discovery)
   * [Invoke-admu-migration](Invoke-admu-migration)
 
@@ -24,9 +23,5 @@
 * [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 * [Leaving AzureAD Domains](Leaving-AzureAD-Domains)
 
-## Definitions
-* [Tools & Profile Types](Tools-&-Profile-Types)
-* [Azure AD Scenarios](Azure-AD-Scenarios)
-
-### Future Developments
+###### Support
 * [Feedback Form](feedback-form)

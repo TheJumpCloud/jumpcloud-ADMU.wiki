@@ -66,7 +66,10 @@ The ADMU can be launch via PowerShell as long as the support scripts are also in
 The 3 required scripts are:
 
 - Form.ps1
-- Functions.ps1
+- Start-Migration.ps1
 - Start-JCADMU.ps1
 
-![powershell-launch-gui](images/PS_launch_gui.PNG)
+```powershell
+cd \PathContaining\Start-Migration.ps1
+.\Start-JCADMU.ps1
+```

@@ -92,7 +92,3 @@ The uwp_jcadmu.exe will only execute if a the current user hive contains the `HK
 All other accounts on the system will run the uwp_jcadmu.exe but immediately exit since those accounts will not have the `HKCU:\SOFTWARE\JCADMU\` key in their registry hive. This key on the converted user account will contain links to the previous domain profile path location and SID.
 
 ![convertedUserReg](images/150_4.png)
-
-#### Azure AD UWP App Conversion
-
-Due to a limitation in how the PowerShell function: `Get-AppxPacakges` works, it's recommended that AzureAD accounts be 'joined' to AzureAD before converting the AzureAD user to a local user. `Get-AppxPackages` can identify a standard local and domain account by it's SID but not not an AzureAD account by SID. If converting an AzureAD account while 'unbound' from the AzureAD domain, the converted account will register UWP apps assigned to all users. In this edge case, a converted user could be missing several Windows Store Apps upon login, these can be downloaded from the store again.
