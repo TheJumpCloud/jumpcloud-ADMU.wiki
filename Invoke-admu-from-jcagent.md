@@ -27,13 +27,12 @@ Once run on each system a new repo will be created on the GH account 'Jumpcloud-
 For each system it is run on a json file named COMPUTERNAME.json will be added to the repo.
 This json, will contain the following values.
 
-`SID`
-
-`LocalPath`
-
-`LocalComputerName`
-
-`LocalUsername` 
+```pwsh
+SID
+LocalPath
+LocalComputerName
+LocalUsername
+```
 
 if can be translated otherwise it will output the SID if secure channel is in a broken state (e.g. offline >30 days)
 
@@ -51,14 +50,14 @@ Once you have run the discovery script/command against the required systems and 
 
 The collate script also uses
 
-`$GHUsername`
-
-`$GHToken`
-
-`$GHRepoName`
+```pwsh
+$GHUsername
+$GHToken
+$GHRepoName
+```
 
 The collate script will download all the COMPUTERNAME.json files, convert and add all the json files to a single csv.
-This csv will be outputed in the $discoverycsvlocation
+This csv will be outputted in the $discoverycsvlocation
 
 Once you have this csv file, you can edit it as required keeping in mind the following.
 - ADMU can only convert 1 domain profile per system
@@ -72,24 +71,17 @@ Once the csv has been cleaned and filled in it can be uploaded back to the GitHu
 ---
 The final invoke script/cmd will download the jcdiscovery.csv to the system, install the ADMU powershell cmdlet and use the related computername row to invoke the admu.
 
-Fill in the require vars at the top of the script to dictate the ADMU behaviours when it is invoked.
+Fill in the require vars at the top of the script to dictate the ADMU behaviors when it is invoked.
 
-`$JumpCloudUserName`
-
-`$SelectedUserName`
-
-`$TempPassword`
-
-`$LeaveDomain`
-
-`$ForceReboot`
-
-`$UpdateHomePath`
-
-`$InstallJCAgent`
-
-`$AutobindJCUser`
-
-`$JumpCloudConnectKey`
-
-`$JumpCloudAPIKey`
+```pwsh
+$JumpCloudUserName
+$SelectedUserName
+$TempPassword
+$LeaveDomain
+$ForceReboot
+$UpdateHomePath
+$InstallJCAgent
+$AutobindJCUser
+$JumpCloudConnectKey
+$JumpCloudAPIKey
+```
