@@ -1,6 +1,6 @@
 The Jumpcloud ADMU tool supports all major operating systems with some requirements.
 
-Windows 8.1 & 10 require no additional installs to run the gui or powershell ADMU scripts. 
+Windows 8.1 & 10/ 11 require no additional installs to run the gui or powershell ADMU scripts. 
 
 The [gui_jcadmu.exe](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/admu-gui) is built upon .net 4+.
 
