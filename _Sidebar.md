@@ -14,8 +14,7 @@
 * [ADMU Powershell Script](admu-powershell-script)
 * [Start-Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
 * [Advanced Deployment Scenarios](advanced-deployment-scenarios)
-  * [Invoke-admu-discovery](Invoke-admu-discovery)
-  * [Invoke-admu-migration](Invoke-admu-migration)
+  * [Invoke ADMU From JumpCloud Commands](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Invoke-admu-from-jcagent)
 
 ###### Troubleshooting
 * [Logs](logging)
