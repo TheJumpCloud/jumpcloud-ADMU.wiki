@@ -18,7 +18,7 @@
 
 ###### Troubleshooting
 * [Logs](logging)
-* [Reverting Migration/ Failed Migration](revert-migration)
+* [Reverting Migration/ Failed Migration](Revert-ADMU-Migration)
 * [Troubleshooting Errors](troubleshooting-errors)
 * [Limitations Of User Account Conversion](limitations-of-user-account-conversion)
 * [Leaving AzureAD Domains](Leaving-AzureAD-Domains)
