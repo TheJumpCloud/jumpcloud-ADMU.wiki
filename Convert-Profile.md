@@ -44,31 +44,9 @@ Where yyyy-mm-dd-HHMMSS is the year, month, day, hours, minutes, seconds in whic
 
 Default applications, such as browser preferences will be reset after conversion. There may exist a method to pass user default application preferences to the migrated account but more work is required before rolling that into a ADMU release.
 
-#### Reverting Conversion
+#### Reverting Migration
 
-It is possible to revert an account which has been migrated with the ADMU. Reversion of a migrated account is a manual process. Take care to only modify the keys specified below.
-
-To revert an account which has been migrated (or partially migrated) follow these steps:
-
-1. Check the domain user's profile in the system registry
-   1. Open Registry Editor (regedit.exe) as an Administrator
-   2. Navigate to `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList`
-   3. View the SID Key for the `domain user`
-      1. (If necessary) Update the ProfileImagePath to point back to the user's original home location ex. `C:\Users\domainUsername`
-   4. View the SID Key for the `local user` created during migration
-      1. (If necessary) Update the profileImagePath to point to something other than the domain user's home location `C:\Users\aPathThatDoesNotExist`
-2. Revert changes to the `NTUSER.DAT` and `UsrClass.dat` files.
-   1. After a successful migration the `NTUSER.DAT` and `UsrClass.dat` files saved to the user's directory are inaccessible to the domain user. Only the `NTUSER_original_yyyy-mm-dd-HHMMSS.BAK` and `UsrClass_original_yyyy-mm-dd-HHMMSS.bak` files are accessible by the domain user
-   2. Rename `C:\Users\userToConvert\NTUSER.DAT` to `C:\Users\userToConvert\NTUSER_converted.DAT`
-   3. Rename `C:\Users\userToConvert\NTUSER_original_yyyy-mm-dd-HHMMSS.BAK` to `C:\Users\userToConvert\NTUSER.DAT`
-   4. Rename `C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.bak` to `C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass_converted.bak`
-   5. Rename `C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass_original_yyyy-mm-dd-HHMMSS.bak` to `C:\Users\userToConvert\AppData\Local\Microsoft\Windows\UsrClass.bak`
-3. Re-Join the system to the domain
-4. Login to the original account username with the domain account credential set
-
-##### Failed Migrations
-
-If for some reason the ADMU fails to migrate an account it may be left in a state where the domain credential set cannot access the account which was set to be migrated. If this is the case, the steps noted above should restore access to the account.
+Converted of failed account migrations can be reverted by following directions [account reversion directions](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Revert-ADMU-Migration)
 
 ### Changes to  Registry
 
