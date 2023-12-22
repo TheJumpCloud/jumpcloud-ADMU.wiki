@@ -87,3 +87,7 @@ If after migration and subsequent login to an Office 365 app a Keyset error (lik
 ## Azure AD UWP App Conversion
 
 Due to a limitation in how the PowerShell function: `Get-AppxPackages` works, it's recommended that AzureAD accounts be 'bound' to AzureAD before converting the AzureAD user to a local user. `Get-AppxPackages` can identify a standard local and domain account by it's SID but not not an AzureAD account by SID. If converting an AzureAD account while 'unbound' from the AzureAD domain, the converted account will register UWP apps assigned to all users. In this edge case, a converted user could be missing several Windows Store Apps upon login, these can be downloaded from the store again.
+
+## Windows Hello Biometrics
+The migration of Windows Hello Biometrics such as fingerprints is not transferable to the newly created profile for the migrated user due to security safeguards. Biometrics data are often stored in hardware like TPM or BIOS, further inhibiting the ability to migrate it from one profile to another. Therefore, it is advisable that if a user or device is using Windows Hello biometrics, make sure to remove the user’s biometrics in Windows settings prior to using the ADMU migration tool.
+
