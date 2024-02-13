@@ -29,7 +29,7 @@ Windows start menu layouts can not be migrated.
 
 ## Default Apps
 
-Windows default apps, on first profile load the `default application` associations will be lost. These will need to be reconfigured in the `settings` application.
+Prior to version 2.6.2, Windows default apps, on first profile load the `default application` associations will be lost. These will need to be reconfigured in the `settings` application. Please update to the latest version to be able to migrate default apps and protocol (http, ftp). If you encounter any issue, please raise an issue on our GitHub Issue page.
 
 ![default_app](images/default_app.png)
 
