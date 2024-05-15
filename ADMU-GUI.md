@@ -46,7 +46,7 @@ This field should correspond to a user in an organization's JumpCloud console. T
 
 This field is the temporary password in which the newly created local account may use to login. If the `AutoBind JC User` is not selected, the newly migrated user will login with this account password, else the JumpCloud password for this user may be used to login.
 
-![not-domaine-joined-gui](images/admu_gui_v200.png)
+<img width="1000" alt="Screenshot 2024-05-15 at 12 53 53 PM" src="https://github.com/TheJumpCloud/jumpcloud-ADMU/assets/54448601/88678d56-afd2-4b20-b583-e6781984fe73">
 
 The 'Migrate Profile' button will not be active until the form validates. Informational and error icons next to each field should display additional information if the cursor hovers over the icon.
 ### Launching the ADMU GUI
