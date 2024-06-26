@@ -4,10 +4,9 @@ It is possible to revert an account migration manually. In some cases ADMU migra
 
 ![Screen Shot 2023-04-19 at 12 09 16 PM](https://user-images.githubusercontent.com/54448601/233162836-178b8006-dc5e-4bae-9150-594db1c73221.png)
 
-If Windows is unable to access the "NTUSER.DAT" file assigned to the account security identifier (SID), a temporary profile will be created. Files or changes saved to this account are removed upon logout. 
+If Windows is unable to access the "NTUSER.DAT" file assigned to the account security identifier (SID), a temporary profile will be created. Files or changes saved to this account are removed upon logout.
 
 ![Screen Shot 2023-04-19 at 12 09 39 PM](https://user-images.githubusercontent.com/54448601/233162949-3186905d-7272-4325-892a-6c5520516e92.png)
-
 
 ## Steps to revert Migration
 
@@ -44,7 +43,6 @@ Change their ProfileImagePath to the original location of the user profile, in t
 Lastly update the new local user SID to point to a null location so that the profileImagePaths are not in conflict. In this screenshot the user SID with .bak denotes that the user profile who was signed in as a temporarily profile, their ProfileImagePath was updated to be C:\Users\null to ensure it's not in conflict with the AD user.
 
 ![Screen Shot 2023-04-19 at 3 39 49 PM](https://user-images.githubusercontent.com/54448601/233206214-5060a7f3-b880-41ee-9ec9-a713942343b5.png)
-
 
 ### If unbound from the domain, rebind
 

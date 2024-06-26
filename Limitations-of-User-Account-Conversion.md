@@ -2,7 +2,7 @@ There are limitations to consider when using ADMU. It is recommended to test acc
 
 ### Known Limitations
 
-The following is a *general* list of known limitations, other undocumented issues may exist. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
+The following is a _general_ list of known limitations, other undocumented issues may exist. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
 
 ## Antivirus and Windows Registry
 
@@ -47,13 +47,11 @@ Outlook should open and being syncing with the configured outlook mail server.
 
 ## Syncing Apps (Box, OneDrive, Google Drive, etc.)
 
-Note: The Update Home Path parameter has been removed from the 2.0.0 and greater GUI version of the tool. If there is a need to update a user's home path, please run the [CLI version of the ADMU]([ADMU-Powershell-Script.md](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/ADMU-Powershell-Script)).
+Note: The Update Home Path parameter has been removed from the 2.0.0 and greater GUI version of the tool. If there is a need to update a user's home path, please run the [CLI version of the ADMU](<[ADMU-Powershell-Script.md](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/ADMU-Powershell-Script)>).
 
 File syncing apps which copy user data from the local system to a cloud storage service often times rely on a hard-coded file-path. If a sync app is configured to sync the `C:\Users\ianjohnson\SyncedFiles` directory, ADMU migration used to (prior to v1.6.4) break sync with the remote server.
 
 If for example, the aforementioned domain user `DOMAIN\ianjohnson` were converted to `COMPUTERNAME\ian.johnson` (note the difference being the '.' between 'ian' and 'johnson') and the user's home path was updated to `C:\Users\ian.johnson\SyncedFiles`, the `C:\Users\ianjohnson\SyncedFiles` directory would no longer exist after migration. To solve for this issue, the default behavior of the ADMU beginning on v1.6.4 and above is to no longer update the home path to the JumpCloud username.
-
-![homepath](images/home_path.png)
 
 Note the "Update Home Path" option is unchecked by default.
 
@@ -61,12 +59,12 @@ Note the "Update Home Path" option is unchecked by default.
 
 The follow table displays the difference between either marking the "Update Home Path" parameter checked or leaving it unchecked (default behavior).
 
-| Domain Username   	| JumpCloud Username 	| User Path Before ADMU 	| Update Home Path              	| User Path After ADMU 	|
-|-------------------	|--------------------	|-----------------------	|-------------------------------	|----------------------	|
-| Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Unchecked (Default Behavior)  	| C:\Users\ianjohnson  	|
-| Domain\ianjohnson 	| ian.johnson        	| C:\Users\ianjohnson   	| Checked                       	| C:\Users\ian.johnson 	|
+| Domain Username   | JumpCloud Username | User Path Before ADMU | Update Home Path             | User Path After ADMU |
+| ----------------- | ------------------ | --------------------- | ---------------------------- | -------------------- |
+| Domain\ianjohnson | ian.johnson        | C:\Users\ianjohnson   | Unchecked (Default Behavior) | C:\Users\ianjohnson  |
+| Domain\ianjohnson | ian.johnson        | C:\Users\ianjohnson   | Checked                      | C:\Users\ian.johnson |
 
-If the "Update Home Path" parameter was checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would *most likely* be unable to find it's original sync directory. As such, the ADMU's default migration behavior is to *point* the migrated user's home path to the previous domain user's home path - this ensures that applications configured with hard-coded file paths are able to find those locations after migration. Unless there's a specific need to update a user's home path to the same name as the JumpCloud username, we do not recommend checking the "Update Home Path" parameter during migrations.
+If the "Update Home Path" parameter was checked on `ian.johnson`'s account and a sync app was set to sync files on that account. The sync app would _most likely_ be unable to find it's original sync directory. As such, the ADMU's default migration behavior is to _point_ the migrated user's home path to the previous domain user's home path - this ensures that applications configured with hard-coded file paths are able to find those locations after migration. Unless there's a specific need to update a user's home path to the same name as the JumpCloud username, we do not recommend checking the "Update Home Path" parameter during migrations.
 
 ![onedrive](images/one_drive.png)
 
@@ -84,10 +82,10 @@ If after migration and subsequent login to an Office 365 app a Keyset error (lik
 
 ![tpm keyset issue](images/tpm_keyset.png)
 
-## Azure AD UWP App Conversion
+## Entra ID (Azure AD) UWP App Conversion
 
-Due to a limitation in how the PowerShell function: `Get-AppxPackages` works, it's recommended that AzureAD accounts be 'bound' to AzureAD before converting the AzureAD user to a local user. `Get-AppxPackages` can identify a standard local and domain account by it's SID but not not an AzureAD account by SID. If converting an AzureAD account while 'unbound' from the AzureAD domain, the converted account will register UWP apps assigned to all users. In this edge case, a converted user could be missing several Windows Store Apps upon login, these can be downloaded from the store again.
+Due to a limitation in how the PowerShell function: `Get-AppxPackages` works, it's recommended that EntraID (Azure AD) accounts be 'bound' to EntraID (Azure AD) before converting the EntraID (Azure AD) user to a local user. `Get-AppxPackages` can identify a standard local and domain account by it's SID but not not an EntraID (Azure AD) account by SID. If converting an EntraID (Azure AD) account while 'unbound' from the EntraID (Azure AD) domain, the converted account will register UWP apps assigned to all users. In this edge case, a converted user could be missing several Windows Store Apps upon login, these can be downloaded from the store again.
 
 ## Windows Hello Biometrics
-The migration of Windows Hello Biometrics such as fingerprints is not transferable to the newly created profile for the migrated user due to security safeguards. Biometrics data are often stored in hardware like TPM or BIOS, further inhibiting the ability to migrate it from one profile to another. Therefore, it is advisable that if a user or device is using Windows Hello biometrics, make sure to remove the user’s biometrics in Windows settings prior to using the ADMU migration tool.
 
+The migration of Windows Hello Biometrics such as fingerprints is not transferable to the newly created profile for the migrated user due to security safeguards. Biometrics data are often stored in hardware like TPM or BIOS, further inhibiting the ability to migrate it from one profile to another. Therefore, it is advisable that if a user or device is using Windows Hello biometrics, make sure to remove the user’s biometrics in Windows settings prior to using the ADMU migration tool.

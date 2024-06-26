@@ -8,6 +8,7 @@ The scripts can be found in the following subfolder
 [InvokeFromJCAgent](https://github.com/TheJumpCloud/jumpcloud-ADMU/tree/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent)
 
 There are 3 steps/scripts:
+
 - 1_ADMU_Discovery.ps1
 - 2_ADMU_Collate.ps1
 - 3_ADMU_Invoke.ps1

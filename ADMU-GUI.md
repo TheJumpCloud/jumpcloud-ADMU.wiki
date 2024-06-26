@@ -27,9 +27,11 @@ Selecting this checkbox parameter will require the JumpCloud Connect Key to be e
 Selecting this checkbox parameter will require the JumpCloud API Key to be entered. The ADMU will attempt to bind the username specified in the Account Migration information to the system after migration. If this parameter is selected and the user is bound to the system, the newly created user can login with their JumpCloud password instead of the temporary password. The username provided in the Local Account Username field will be validated against the JumpCloud console if this parameter is selected. If the username is not found in the JumpCloud organization, a notification popup will display that the user was not found. Usernames entered in the ADMU must match the case sensitive username in JumpCloud.
 
 ![prompt message](./images/test-jumpcloudusername.png)
+
 ##### Force Reboot
 
 Selecting this checkbox parameter will force reboot the system after migration. If this parameter is selected, the log and success/failure message will not display at the end of migration. It's often required to restart the system if the `leaveDomain` parameter is selected, these two parameters are often selected together.
+
 ##### Leave Domain
 
 Selecting this checkbox parameter will un-join the system from it's configured domain.
@@ -46,9 +48,10 @@ This field should correspond to a user in an organization's JumpCloud console. T
 
 This field is the temporary password in which the newly created local account may use to login. If the `AutoBind JC User` is not selected, the newly migrated user will login with this account password, else the JumpCloud password for this user may be used to login.
 
-<img width="1000" alt="Screenshot 2024-05-15 at 12 53 53 PM" src="https://github.com/TheJumpCloud/jumpcloud-ADMU/assets/54448601/88678d56-afd2-4b20-b583-e6781984fe73">
+![alt text](images/validMigrationOptions.png)
 
 The 'Migrate Profile' button will not be active until the form validates. Informational and error icons next to each field should display additional information if the cursor hovers over the icon.
+
 ### Launching the ADMU GUI
 
 To use the GUI, run the gui_jcadmu.exe file as administrator from the [latest release](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases). On windows 10 'smartscreen' can alert the user the file is high risk. The executables publisher can be verified to ensure it came from jumpcloud Inc.

@@ -27,7 +27,7 @@ If (-not [System.String]::IsNullOrEmpty($OnlineComputers))
         $Command = Invoke-Command -ComputerName:($OnlineComputers.ComputerName) -ScriptBlock:($ScriptBlock) -InDisconnectedSession -SessionOption:($SessionOptions)
         Get-PSSession | ForEach-Object {Receive-PSSession -id  $_.ID} | out-file -FilePath C:\Windows\Temp\online_computer_results.txt
         $OfflineComputers | out-file -FilePath C:\Windows\Temp\offline_computer_results.txt
-        $Command | Remove-PSSession  
+        $Command | Remove-PSSession
 }
 ```
 
