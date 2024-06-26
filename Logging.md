@@ -1,7 +1,7 @@
-ADMU will output local logs to the C:\windows\temp\JCADMU.log file. The ADMU log contains details on actions, errors and information.The GUI progress form have a View Log button that opens the log file.
-![alt text](images/migrationStatus.png)
+ADMU will output logs to the C:\windows\temp\JCADMU.log file. The ADMU log contains details on actions, errors and information.The GUI progress form have a View Log button that opens the log file.
+![alt text](images/viewLogAfterMigration.png)
 
-Below is a sample log of a ADMU conversion of domain user Alec Baldwin, this system has a broken secure channel
+Below is a sample log of a ADMU conversion of domain user Alec Baldwin.
 
 Comments in the logs are noted by `##LOG NOTES## description`
 
@@ -71,10 +71,10 @@ In this case JCADB2\alec.baldwin with SID "S-1-5-21-156575111-3938707022-2951340
 
 ## Log Levels
 
-- Information - Tells what is going on
+- Information - Logging information
 
 ```
-2019-07-23 09:01:38 INFO: Download of Windows ADK Setup file completed successfully
+2019-07-23 09:01:38 INFO: Profile Conversion Completed
 ```
 
 - Warning - A non script terminating error
