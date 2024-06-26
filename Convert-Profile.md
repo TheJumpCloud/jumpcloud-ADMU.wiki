@@ -27,7 +27,7 @@ Users on systems with a 'broken secure channel' can still be migrated. A system 
 
 #### Requirements
 
-An account eligible for conversion must not be loaded. In other words, this account can not be logged in or it's user hives loaded in HKEY_USERS. The first step of the conversion process will make a backup of the users registry hives. If this step does not complete the conversion process will exit without making changes. If the account to migrate is loaded the `NTUSER.DAT` and `UsrClass.dat` files can not be copied and thus the ADMU will exit.
+An account eligible for conversion must not be loaded. In other words, the account can not be logged in or it's user hives loaded in HKEY_USERS. The first step of the conversion process will make a backup of the users registry hives. If this step does not complete the conversion process will exit without making changes. If the account to migrate is loaded the `NTUSER.DAT` and `UsrClass.dat` files can not be copied and the ADMU will throw an error message.
 
 The following files are checked before conversion:
 
@@ -46,20 +46,18 @@ Just before overwriting the registry files `NTUSER.DAT` and `UsrClass.dat` a fin
 
 Where yyyy-mm-dd-HHMMSS is the year, month, day, hours, minutes, seconds in which the backup file was made.
 
-#### Default Applications
-
-Default applications, such as browser preferences will be reset after conversion. There may exist a method to pass user default application preferences to the migrated account but more work is required before rolling that into a ADMU release.
-
 #### Reverting Migration
 
 Converted of failed account migrations can be reverted by following directions [account reversion directions](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Revert-ADMU-Migration)
 
 ### Changes to Registry
 
-The process of converting a user account requires several changes to the registry. After running the tool you can expect the following keys to be created:
+The process of converting a user account requires several changes to the registry. After running the tool the following keys will be created:
 
 - HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage
 - HKU:\theSIDOfTheNewLocalUser\SOFTWARE\JCADMU
+
+The `HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage` key is used to update the universal windows applications (UWP) on the first login post-migration.
 
 The `HKU:\theSIDOfTheNewLocalUser\SOFTWARE\JCADMU` key will contain the migrated users previous home directory path and SID.
 
@@ -67,12 +65,14 @@ The `HKU:\theSIDOfTheNewLocalUser\SOFTWARE\JCADMU` key will contain the migrated
 
 To migrate the previous domain user's UWP apps to the new local user, we create the following registry key: `HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage`
 
-This key contains a hard link to the uwp_jcadmu.exe. This exe is nothing more than the uwp_jcadmu.ps1 file wrapped as an exe and stored in your C:\Windows directory. During account conversion, the tool takes stock of the UWP apps registered to the selected user for conversion. There should be about 100 or so of these UWP apps registered to any one account.
+This key contains a link to the `uwp_jcadmu.exe`. This exe is the [uwp_jcadmu.ps1](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/Deploy/uwp_jcadmu.ps1) file wrapped as an exe and stored in your C:\Windows directory. During account conversion, the ADMU records the UWP apps registered to the selected user being migrated. After migration the `uwp_jcadmu.exe` application restores these windows applications for the newly migrated account.
 
 On first login, Windows checks to see if this installed component key exists in the user hive, if it doesn't, windows calls the uwp_jcadmu.exe and sets the version to `"1,0,00,0"` or whichever version is set under the `HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\ADMU-AppxPackage` key.
 
-The uwp_jcadmu.exe will only execute if a the current user hive contains the `HKCU:\SOFTWARE\JCADMU\` key. This key is only set on new accounts created converted with the ADMU. Those converted account will take a bit longer to boot when they are first logging in as windows registers UWP apps from the previous domain account to the local account.
+The `uwp_jcadmu.exe` will only execute if a the current user hive contains the `HKCU:\SOFTWARE\JCADMU\` key. This key is only set on new accounts created converted with the ADMU. Those converted account will take a bit longer to boot when they are first logging in as windows registers UWP apps from the previous domain account to the local account.
 
 All other accounts on the system will run the uwp_jcadmu.exe but immediately exit since those accounts will not have the `HKCU:\SOFTWARE\JCADMU\` key in their registry hive. This key on the converted user account will contain links to the previous domain profile path location and SID.
 
 ![convertedUserReg](images/150_4.png)
+
+TODO: Show screenshot of the UWP app finishing migration
