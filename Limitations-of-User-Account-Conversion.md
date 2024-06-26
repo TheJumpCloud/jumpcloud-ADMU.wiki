@@ -1,18 +1,18 @@
-There are limitations to consider when using ADMU. It is recommended to test account migration on a test domain user before moving to a real user account.
+There are limitations to consider when using ADMU. It is recommended to test account migration on a test domain user before migrating a real user account.
 
 ### Known Limitations
 
-The following is a _general_ list of known limitations, other undocumented issues may exist. Please test the ADMU on a test account which accurately represents your organizations user base before moving to production.
+The following is a _general_ list of known limitations, other undocumented issues may exist. Please test the ADMU on an account which accurately represents your organizations user base before migrating users.
 
 ## Antivirus and Windows Registry
 
-The ADMU modifies several registry keys during migration. Some AntiVirus products have flagged these registry key modifications as malicious and killed the ADMU process during migration. We have been able to reproduce this behavior with BitDefender and SentinelOne. Other antivirus products may interfere with ADMU migration.
+The ADMU modifies several registry keys during migration. Some AntiVirus products have flagged these registry key modifications as malicious, and halted the ADMU process during migration. We have been able to reproduce this behavior with BitDefender and SentinelOne. Other antivirus products may interfere with ADMU migration.
 
-During migration the ADMU copies the user registry of the domain user to the new local profile, it's during this step where some AV products have flagged the ADMU and killed the process. Please test the ADMU with the AntiVirus solution deployed in your production environment before migrating accounts.
+During migration the ADMU copies the user registry of the domain user to the new local profile. It's during this step where some AntiVirus products have flagged the ADMU and killed the process. Please test the ADMU with the AntiVirus solution deployed in your production environment before migrating accounts.
 
 If the migration process is killed before completion, accounts may be left in a half-migrated state. If this occurs, steps may need to be taken before the ADMU can be run again. Please see the [reverting conversion](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/Convert-Profile#reverting-conversion) steps and take action as necessary.
 
-If migration is halted before completion, it's likely the case that the new local user was created, but, not migrated. Should this be the case, and if the domain profile can still be logged into using domain credentials, simply remove the newly created local user and it's corresponding home path before running ADMU on that account again.
+If migration is halted before completion, it's likely the case that the new local user was created, but, not migrated. If the domain profile can still be logged into using domain credentials, simply remove the newly created local user and it's corresponding home path before running ADMU on that account again.
 
 Ex. If migration was halted due to AntiVirus closing the process, an empty local profile would exist on the system. To remove this empty profile:
 
@@ -23,13 +23,17 @@ Ex. If migration was halted due to AntiVirus closing the process, an empty local
 
 After removing the new local user, the ADMU can be run again with the same parameter set.
 
+You may need to whitelist the JumpCloud ADMU exe or PowerShell Module before you are able to successful migrate.
+
 ## Start Menu Layouts
 
 Windows start menu layouts can not be migrated.
 
 ## Default Apps
 
-Prior to version 2.6.2, Windows default apps, on first profile load the `default application` associations will be lost. These will need to be reconfigured in the `settings` application. Please update to the latest version to be able to migrate default apps and protocol (http, ftp). If you encounter any issue, please raise an issue on our GitHub Issue page.
+Prior to version 2.6.2, Windows default apps and associations would be lost post-migration. Later versions of the tool should retain default application and protocol preferences.
+
+Prior to version 2.6.2 those applications would need to be reconfigured in the `settings` application.
 
 ![default_app](images/default_app.png)
 
@@ -37,7 +41,7 @@ Prior to version 2.6.2, Windows default apps, on first profile load the `default
 
 After converting an account, outlooks .ost offline cache file must be recreated and re-authenticated. Office activation and association should still be present but require a re-authentication.
 
-If presented with an error stating that "you must connect to exchange before you can use your .ost file", sign into Office using the account's office credentials.
+If presented with an error: stating "you must connect to exchange before you can use your .ost file", sign into Office using the account's credentials.
 
 ![outlook error](images/outlook_error.png)
 
