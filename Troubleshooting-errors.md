@@ -1,142 +1,60 @@
-A log is generated each time the ADMU is ran and stored in `C:\Windows\Temp\jcadmu.log`. The jcadmu.log file can help troubleshoot possible issues with the tool. Frequently found errors are detailed below along with their common resolution paths.
+## JumpCloud ADMU Log location
 
-## Error Messages and their meanings
+Each time the JumpCloud ADMU is ran new logs are appended to the `C:\Windows\Temp\jcadmu.log` file.
 
-```txt
-Could not get the profile path for S-1-5-21-4145648710-2827424607-2491035611-1106 exiting...
-```
+### JumpCloud ADMU Error Messages
 
-The User Account did not have a corresponding profile image path in it's registry entry. The account is most likely invalid.
+The latest version of the ADMU will throw specific error messages to help determine the terminating reason for a failed migration.
 
-```txt
-Could not get the profile path for someJumpCloudUserName exiting...
-```
+The log messages can help deduce why a migration was unsuccessful. There are several reasons why a migration might fail. The most common of these is that the migration user (the user being migrated) has a service or process loaded in memory before or during migration. If that's the case, typically restarting, logging into an administrator account and re-attempting migration can solve the issue. Depending on the exact issue however additional work may be required.
 
-The User Account did not have a corresponding profile image path in it's registry entry. The account is most likely invalid.
+## NTUser & UsrClass registry files
 
-```txt
-SID or Username is invalid
-```
+The JumpCloud ADMU relies heavily on access to the user's registry hive. The two files that the tool commonly accesses while migration is underway are the `C:\Users\someUser\NTUSER.DAT` & `C:\Users\someUser\AppData\Local\Microsoft\Windows\UsrClass.dat` files. Both of these must be closed and accessible for a successful account migration. Logging in as the migration user will load both of these files into memory and lock them. These files can also become locked by:
 
-The user account could not be found on the system. The Account is most likely invalid if this step does not resolve with a valid SID
+- Automated process or services with the user's cached credentials launching during migration
+- The user logging into the device during migration
+- A scheduled task launching with the user's cached credentials
 
-```txt
-Could Not Backup Registry Hives: Exiting...
-```
+If at any point another service loads and locks these files an attempted migration will typically fail. This is fine, the tool should attempt to place the computer back in the state it was in before migration so migration can be re-attempted. The only exception to this is the case where an AntiVirus application halts migration or false flags the tool as malicious during migration.
 
-The ADMU could not create a copy of the domain or new local user's registry NTUser.dat files. If the account has a process in memory loaded this could trigger this error. Restart the system and try again. If this does not resolve the issue, a scheduled task triggered to start at login could be loaded. Check Task Scheduler if any processes are cached with the user's credentials and set to load at startup. If that's the case, the user's registry is mostly likely being opened and improperly closed by that process. Either remove the task or disable it. Tasks can be assigned to the new local user after migration if they are necessary.
+## Load/Unload Error
 
-```txt
-The user: someJumpCloudUserName could not be created, exiting
-```
+The load/unload error is expected when the tool does not have access to the user's NTUSER or UsrClass files.
 
-If the JumpCloud Username could not be created, it's likely the case that the local user already exists on the system. Sometimes this can occur is the ADMU is ran more than once for a particular account. Using `lusrmgr.msc` delete the local user from the system. Delete the `C:\Users\someJumpCloudUserName` profile directory before running the ADMU again.
+## Registry Copy Error
 
-```txt
-The user: $JumpCloudUserName could not be initalized, exiting
-```
+The registry copy error can be encountered when the tool does not have access to the user's NTUSER or UsrClass files.
 
-If the JumpCloud Username could not be initialized - ensure that the Administrator running the ADMU has permission to create user accounts on that system.
+If the tool exits and fails to throw the registry copy error, it's likely the case that an AntiVirus application has halted further code from executing.
 
-```txt
-Could not load and unload registry of migration user, exiting
-```
+During migration, the ADMU invokes reg.exe to copy a backup version of the AD user's NTUSER and UsrClass registry hives into a newly created local user account. This action can be considered suspicious depending on the various AntiVirus software vendors.
 
-If the account has a process in memory loaded this could trigger this error. Restart the system and try again. If this does not resolve the issue, a scheduled task triggered to start at login could be loaded. Check Task Scheduler if any processes are cached with the user's credentials and set to load at startup. If that's the case, the user's registry is mostly likely being opened and improperly closed by that process. Either remove the task or disable it. Tasks can be assigned to the new local user after migration if they are necessary.
+## Registry Backup Error
 
-```txt
-Could not copy backup registry hives to the destination location in $($olduserprofileimagepath): Exiting...
-```
+The registry backup error can occur near the beginning of migration, it's one of the first steps taken before the tool attempts to write to a new user profile.
 
-If the account has a process in memory loaded this could trigger this error. Restart the system and try again. If this does not resolve the issue, a scheduled task triggered to start at login could be loaded. Check Task Scheduler if any processes are cached with the user's credentials and set to load at startup. If that's the case, the user's registry is mostly likely being opened and improperly closed by that process. Either remove the task or disable it. Tasks can be assigned to the new local user after migration if they are necessary.
+If the `C:\Users\someUser\NTUSER.DAT` and/or `C:\Users\someUser\AppData\Local\Microsoft\Windows\UsrClass.dat` files are inaccessible, missing or read-only then the registry backup error can be thrown.
 
-```txt
-Could not rename origional registry files for backup purposes: Exiting...
-```
+## Registry Rename Error
 
-If the account has a process in memory loaded this could trigger this error. Restart the system and try again. If this does not resolve the issue, a scheduled task triggered to start at login could be loaded. Check Task Scheduler if any processes are cached with the user's credentials and set to load at startup. If that's the case, the user's registry is mostly likely being opened and improperly closed by that process. Either remove the task or disable it. Tasks can be assigned to the new local user after migration if they are necessary.
+The registry rename error can be encountered if one of the required NTUSER or UsrClass files can not be found, accessed or written.
 
-```txt
-Could not rename backup registry files to a system recognizable name: Exiting...
-```
+During migration, a backup of the migration user's NTUSER.DAT and UsrClass.dat files are made. The copied version of the files are renamed with a timestamped tag in the event migration needs to be reverted or a migration fails.
 
-If the account has a process in memory loaded this could trigger this error. Restart the system and try again. If this does not resolve the issue, a scheduled task triggered to start at login could be loaded. Check Task Scheduler if any processes are cached with the user's credentials and set to load at startup. If that's the case, the user's registry is mostly likely being opened and improperly closed by that process. Either remove the task or disable it. Tasks can be assigned to the new local user after migration if they are necessary.
+If a user was migrated on Aug 10, 2024 they would have a backup file written to their registry hive directories with a similar name:
 
-```txt
-Unable to rename user profile path to new name - someJumpCloudUserName.
-```
+NTUSER_original_2024-08-10-145323.DAT
+UsrClass_original_2024-08-10-145323.dat
 
-If this error is triggered, it's likely the case that the account running the ADMU does not have permission to rename directories in `C:\Users\`. Run the ADMU with an account that does have permission to rename directories in the users directory.
+If the `C:\Users\someUser\NTUSER.DAT` and/or `C:\Users\someUser\AppData\Local\Microsoft\Windows\UsrClass.dat` files are inaccessible, missing or read-only then the registry rename error can be thrown.
 
-ERROR: System is NOT joined to a domain.
+## User Creation Error
 
-```
-The system is not bound to a domain. The ADMU requires a system be bound to a domain before converting domain accounts to local accounts.
+The user creation error can be thrown if the ADMU fails to create the specified user. If this error is encountered it's likely the case that the user specified already exists on the local system. The GUI version of the tool will prevent you from beginning migration but the PowerShell scripted version of the tool will error if the user already exists.
 
-```
+To determine if a user already exists, open the Windows menu on the local device and search for `lusrmgr.msc`. Delete the local user from the system. Delete the `C:\Users\someJumpCloudUserName` (where `someJumpCloudUserName` is the new local user, not the AD user to be migrated) profile directory before running the ADMU again.
 
-ERROR: Microsoft Windows ADK - User State Migration Tool not found in c:\adk. Make sure it is installed correctly and in the required location.
+## User Initialization Error
 
-```
-The Microsoft Windows ADK must be installed in c:\adk. If it is installed in another directory the script will fail. The ADK default installer path in 'C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit'. To resolve this uninstall the ADK and either reinstall or let the script install in c:\adk.
-
-```
-
-ERROR: Failed To Download Windows ADK Setup
-
-```
-If the download step fails to download the file to the directory the script will error out. This could be due to a lack of internet connectivity or other network issues.
-
-```
-
-ERROR: Failed to complete scanstate tool
-
-```
-the log will show the 'scanstate' command that is being run on the system, if it fails to complete, the script will error out. The preceding INFO log entry can help with troubleshooting and verifying if the command is correct. It could be possible that the disk does not have sufficient space to complete the scanstate command.
-```
-
-INFO: Starting scanstate tool on user jcadb2\bob.lazar
-
-```
-
-```
-
-INFO: Scanstate Command: .\scanstate.exe c:\Windows\Temp\JCADMU\store /nocompress /i:miguser.xml /i:migapp.xml /l:c:\Windows\Temp\JCADMU\store\scan.log /progress:c:\Windows\Temp\JCADMU\store\scan_progress.log /o /ue:\*\* /ui: $netbiosname /c
-
-```
-
-```
-
-ERROR: Failed to complete loadstate tool
-
-```
-This is similar to the scanstate error but for the loadstate tool, if it fails to complete the script will error out. This could be due to issues with the scanstate step and a corrupted store state in c:\Windows\Temp\JCADMU\store\
-
-```
-
-ERROR: Failed To add new user ' + $JumpCloudUserName + ' to Users group
-
-```
-If the script fails to add the newly created user to the 'users' group on the system it will error out. This could be due to the fact the account doesn't exist or a duplicate or incorrect account name was used etc.
-
-```
-
-ERROR: Jumpcloud agent installation failed
-
-```
-The Jumpcloud agent could error due to the agents prerequisites failing to install (C++ runtimes) or due to the installer being passed an incorrect connect key. If either of these steps fail it will error out.
-
-```
-
-ERROR: Unable to leave domain, Jumpcloud agent will not start until resolved
-
-```
-The final step is for the system to leave the domain and remove the active directory bind of the system. This utilizes a WMI call to leave the domain from the client side. If this step fails to occur, the ADMU will produce this error. If the domain bind still exists the workstation will not be able to start the JumpCloud agent.
-
-```
-
-WARNING: Removal Of Temp Files & Folders Failed
-
-```
-The script attempts at various stages to clear and recursively delete files to leave the system in a clean state. If any of the files in use are locked, this step will output a warning. This would indicate the files may still be on the system and should be manually cleared if required.
-```
+The user initialization error can occur if the user running ADMU doesn't have Administrator permission. If this error is encountered, ensure the user does not exist with `lusrmgr.msc`, delete the `C:\Users\someJumpCloudUserName` (where `someJumpCloudUserName` is the new local user, not the AD user to be migrated) profile if for some reason it exists and re-attempt migration as an Administrator.
