@@ -75,4 +75,4 @@ All other accounts on the system will run the uwp_jcadmu.exe but immediately exi
 
 ![convertedUserReg](images/150_4.png)
 
-TODO: Show screenshot of the UWP app finishing migration
+![uwp_status](images/uwp_progress.png)
