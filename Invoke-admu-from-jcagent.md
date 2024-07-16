@@ -69,7 +69,7 @@ $GHRepoName
 The collate script will download all the COMPUTERNAME.json files, convert and add all the json files to a single CSV ("jcdiscovery.csv").
 This CSV will be outputted in the $discoverycsvlocation
 
-Once created, edit the CSV with each migration user's intended JumpCloud username. Only a single account per system can be migrated at a time, meaning only one entry per system hostname should be present in the CSV.
+Once created, edit the CSV with each migration user's intended JumpCloud username.
 
 If using the auto-bind feature, the JumpCloud username entered in this CSV **must** exist in JumpCloud prior to migration.
 
