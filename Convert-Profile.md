@@ -15,7 +15,6 @@ At a high level, account migration will copy the selected domain user's registry
 Using the executable GUI version of the tool, users can be migrated by selecting a user and clicking "Migrate Profile"
 
 ![alt text](images/migrationOverview.png)
-THIS IMAGE SHOULD SHOW "MIGRATE PROFILE" button AND SHOW A SELECTED USER
 
 At a minimum, a user needs to be selected and a "Local Account Username" & "Local Account Password" needs to be specified to run the application.
 
