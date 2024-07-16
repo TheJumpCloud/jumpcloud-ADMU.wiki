@@ -8,6 +8,8 @@ The latest version of the ADMU will throw specific error messages to help determ
 
 The log messages can help deduce why a migration was unsuccessful. There are several reasons why a migration might fail. The most common of these is that the migration user (the user being migrated) has a service or process loaded in memory before or during migration. If that's the case, typically restarting, logging into an administrator account and re-attempting migration can solve the issue. Depending on the exact issue however additional work may be required.
 
+![migration error message window](images/migrationError.png)
+
 ## NTUser & UsrClass registry files
 
 The JumpCloud ADMU relies heavily on access to the user's registry hive. The two files that the tool commonly accesses while migration is underway are the `C:\Users\someUser\NTUSER.DAT` & `C:\Users\someUser\AppData\Local\Microsoft\Windows\UsrClass.dat` files. Both of these must be closed and accessible for a successful account migration. Logging in as the migration user will load both of these files into memory and lock them. These files can also become locked by:
