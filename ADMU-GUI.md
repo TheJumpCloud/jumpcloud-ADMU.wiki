@@ -16,7 +16,11 @@ The following options can be configured when migrating accounts. Refer to the [p
 
 ##### JumpCloud API Key
 
-[A JumpCloud Administrator's Organization API Key](https://support.jumpcloud.com/support/s/article/jumpcloud-apis1). This field is required if the `Autobind JC User` checkbox parameter is selected. This value must be 40 characters in length. If an MSP administrator key is entered, the tool will prompt you to select the appropriate organization.
+[A JumpCloud Administrator's Organization API Key](https://support.jumpcloud.com/support/s/article/jumpcloud-apis1). This field is required if the `Autobind JC User` checkbox parameter is selected. This value must be 40 characters in length. 
+
+![ADMU_singleOrg](https://github.com/user-attachments/assets/d2d863fa-1694-4b03-b1df-a706cee9c871)
+
+If an MSP administrator key is entered, the tool will prompt you to select the appropriate organization.
 
 ![mtp selection window](images/mtp_selection.png)
 
