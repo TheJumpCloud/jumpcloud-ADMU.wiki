@@ -1,14 +1,21 @@
 The JumpCloud Agent can help admins migrate Domain accounts to Local Accounts by invoking the ADMU remotely. As with any automation task, information about systems needs to be gathered prior to running any scripts. In order to automate the process of migrating users across multiple systems, the JumpCloud agent must first be installed on the systems you wish to migrate. The agent will remotely gather user data from the systems to migrate.
 
-There are three steps to the remote migration process.
+## Prerequisites
 
-1. [Setup and Discovery](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Discovery.ps1): Searching for and recording data about the systems
-2. [Investigation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Collate.ps1): Collecting the data, and deciding what users to migrate
-3. [Remote Invocation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1): Remotely trigger the ADMU on systems to migrate their intended users.
+- GitHub Account
+- JumpCloud Admin Account API Key
+- JumpCloud PowerShell Module installed on a local device
 
-Each step requires the corresponding script to be run. Further instructions for each step are detailed below:
+There are two steps to the remote migration process.
 
-**[Setup and Discovery](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Discovery.ps1)**
+1. [Collect Data & Upload CSV](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1): Searching for and recording data about the systems
+2. [Remote Invocation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1): Remotely trigger the ADMU on systems to migrate their intended users.
+
+The first script takes data collected by the JumpCloud agent for every device in your organization. That data is combined into a single CSV file and uploaded to GitHub this script can be run locally on a system. The generated CSV file must be manually edited to inform the second script which users should be migrated to corresponding JumpCloud usernames.
+
+The second script is to be run as a JumpCloud Command. It references the CSV created in the first script and attempts to migrate users and systems based on the data in the generated CSV file.
+
+**[Collect Data & Upload CSV](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1)**
 
 ---
 
@@ -16,29 +23,29 @@ In order to gather data about systems, a location to store data is required. In 
 
 Within GitHub create a private repository called "JumpCloud-ADMU-Discovery". This repository name can be changed as long as the `$GHRepoName` variable is updated to match the repository name.
 
-On the JumpCloud Console, create a new command containing the [discovery script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Discovery.ps1)
+On a local device, download the [collection script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Discovery.ps1) and open it using a text editor.
 
 Populate the variables:
 
 `$GHUsername` - This is your GitHub account username.
-
 `$GHToken` - This is the generated GitHub token with required rights.
-
 `$GHRepoName` - This is the name that will be used when creating the GitHub repo.
 
-If you want to modify where the script output is saved you can change:
+After editing these variables save the file.
 
-`$newjsonoutputdir`
+In a PowerShell terminal window with the JumpCloud Agent already installed. Run the `Connect-JCOnline` command to connect to your JumpCloud Organization. When prompted, enter you administrator API Key.
 
-`$workingdir`
+Run the script through the PowerShell terminal window:
 
-By default the script will populate user data and store it in the /Windows/Temp directory.
+```powershell
+./path/to/1_ADMU_Collect.ps1
+```
 
-Run the cmd through the JumpCloud command portal on a group of systems that you want to collect profile information from.
+The script should fetch all JumpCloud systems in the organization, filter users that are managed by AD and upload that list of user to the GitHub repository under the file "jcdiscovery.csv".
 
-As the command runs on scoped systems files named COMPUTERNAME.json will be added to the "JumpCloud-ADMU-Discovery" repository. These json files, will contain the following values:
+Each user should contain an entry for:
 
-```pwsh
+```powershell
 SID
 LocalPath
 LocalComputerName
@@ -48,40 +55,15 @@ JumpCloudUserName
 
 The LocalUserName field will display a username unless the system secure channel is broken, in which case the account SID will be displayed.
 
-If the script is run multiple times on the same system it will overwrite the json file with the latest domain profile data.
+If the script is run multiple times on the same system it will overwrite the csv file with the latest user data.
 
-**[Investigation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Collate.ps1)**
-
----
-
-Once the discovery script/command has been run on required systems and the COMPUTERNAME.json files have been populated in the GitHub repository. The next step is to collate all the json files into a single .CSV file.
-
-The [script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Collate.ps1) for this step should collect all .Json files on the repository, copy them to your local system and create a single CSV.
-
-Populate the variables:
-
-```pwsh
-$GHUsername
-$GHToken
-$GHRepoName
-```
-
-The collate script will download all the COMPUTERNAME.json files, convert and add all the json files to a single CSV ("jcdiscovery.csv").
-This CSV will be outputted in the $discoverycsvlocation
-
-Once created, edit the CSV with each migration user's intended JumpCloud username.
-
-If using the auto-bind feature, the JumpCloud username entered in this CSV **must** exist in JumpCloud prior to migration.
-
-Once edited, the CSV should contain one row per system and each row should contain a corresponding JumpCloud username per migration user. Upload the edited CSV to the root directory of the "JumpCloud-ADMU-Discovery" repository - the CSV will be referenced by systems when invoking the ADMU remotely.
-
-To upload the CSV file to the repository, simply drag the file to the root directory of the repository while viewing the repository through a web browser.
+This "jcdiscovery.csv" file can be edited directly on GitHub or with a local CSV editor. The invoke script will reference this file on GitHub when migrations are attempted on individual machines. Each row contains an AD user, the `JumpCloudUserName` cell needs to be populated for any user that should be migrated on any device.
 
 **[Remote Invocation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1)**
 
 ---
 
-The final invoke [script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) will download the jcdiscovery.csv to the system, install the ADMU PowerShell module, search the CSV for a matching system hostname and invoke the ADMU with the values in the corresponding row.
+The [invoke script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) will download the jcdiscovery.csv to the system, install the ADMU PowerShell module, search the CSV for a matching system hostname and invoke the ADMU with the values in the corresponding row.
 
 Example CSV:
 |SID |LocalPath |LocalComputerName|LocalUsername |JumpCloudUserName|
