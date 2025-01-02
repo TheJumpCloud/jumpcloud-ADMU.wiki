@@ -60,3 +60,16 @@ To determine if a user already exists, open the Windows menu on the local device
 ## User Initialization Error
 
 The user initialization error can occur if the user running ADMU doesn't have Administrator permission. If this error is encountered, ensure the user does not exist with `lusrmgr.msc`, delete the `C:\Users\someJumpCloudUserName` (where `someJumpCloudUserName` is the new local user, not the AD user to be migrated) profile if for some reason it exists and re-attempt migration as an Administrator.
+
+## User Folder Error
+
+The user folder error can occur if the user to be migrated have one of their main folders (Desktop, Documents, Downloads, Music, Pictures, Videos, Favorites) redirected to another location such as a network shared drive for example: `\\192.168.50.78\SharedFolder\USERNAME\Desktop`. If the issue is encountered, make sure that the redirected folders are set to the default path by:
+
+1. Sign in to the user
+2. Right-click on the folder that have a redirected path in File Explorer and select Properties.
+3. Click on the Location tab.
+4. Click on the Restore Default button.
+5. Click on Yes to confirm the change.
+6. Click on OK to close the Properties window.
+
+![Redirected User Folder](images/redirectedfolder.png)
