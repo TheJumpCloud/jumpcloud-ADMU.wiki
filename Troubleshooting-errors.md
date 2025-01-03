@@ -76,4 +76,4 @@ The user folder redirection error can occur if the user to be migrated have one 
 5. Click on Yes to confirm the change.
 6. Click on OK to close the Properties window.
 
-![Redirected User Folder](images/redirectedfolder.png)
+![Redirected User Folder](images/redirectedFolder.png)
