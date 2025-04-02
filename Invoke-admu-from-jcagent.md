@@ -112,16 +112,16 @@ $SetDefaultWindowsUser = $true # Set the default last logged on windows user to 
 $postMigrationBehavior = 'Shutdown' # Restart or Shutdown
 ```
 
-![command window in jumpcloud console](/images/command-window.png)
+![command-window-in-jumpcloud-console](/images/command-window.png)
 
 The remote invoke script should be run on the same systems the discovery script was run. User accounts will be remotely converted to local accounts and if the auto-bind parameter is set those users will be bound as JumpCloud users to those systems.
 
-![command scope in jumpcloud console](/images/command-scope.png)
+![command-scope-in-jumpcloud-console](/images/command-scope.png)
 
 It's recommended to change the default timeout command time of this script in the JumpCloud console as some accounts with larger data sets can take more than the default two min timeout to complete migration. There's no harm in increasing the value to 900 seconds (15 mins).
 
-![command timeout in jumpcloud console](/images/command-timeout.png)
+![command-timeout-in-jumpcloud-console](/images/command-timeout.png)
 
 When the JumpCloud command has run on some device, there should be a command result object for that invocation. A successful migration should have a command result with an exit code of `0`. The Verbose logs of the ADMU tool are streamed to the JumpCloud command result log. Additional logs are stored in each device's `C:\Windows\Temp\jcadmu.log` file.
 
-![command results in jumpcloud console](/images/command-results.png)
+![command-results-in-jumpcloud-console](/images/command-results.png)
