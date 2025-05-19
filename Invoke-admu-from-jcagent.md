@@ -38,7 +38,7 @@ Any device that needs to be migrated should have the JumpCloud Agent installed. 
 After installing the JumpCloud agent on all (or at least most) of the AD devices to migrate, data from each of these devices will be used to identify the AD users on each device and which users you plan to migrate. There are two scripts that can be used to get this data as a CSV and optionally update this data if you plan to use the System Context API for binding.
 
 1. [Collect Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1): Searching for and recording data about the systems. This script can be run on any local device.
-2. [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Update.ps1): Updating the CSV and optionally adding new data to the CSV.
+2. [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Update.ps1): Updating the CSV and optionally adding new data to the CSV.
 
 These two scripts have recently been updated, to support new features added to the ADMU as of the [2.8.0 release of the tool](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases/tag/v2.8.0).
 
