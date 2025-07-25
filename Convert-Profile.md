@@ -52,7 +52,7 @@ Converted of failed account migrations can be reverted by following directions [
 #### Active Directory Group Policies
 Please note that the ADMU tool does not remove existing Active Directory (AD) policies. You should remove these policies or test them for compatibility, as they will not be monitored after migration.
 
-* The tool now removes the wallpaper policy, as it was found to cause a persistent black wallpaper screen for the user post-migration. If you have a wallpaper policy set prior migration, you redeploy it by using this [command](https://github.com/TheJumpCloud/support/blob/f1158e590ecba446d31720610e7d1da800a3a91f/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20Change%20Lock%20Screen%20%26%20Desktop%20Background.md?plain=1#L4) 
+* As of v2.8.7 the tool removes the wallpaper policy, as it was found to cause a persistent black wallpaper screen for the user post-migration. If you have a wallpaper policy set prior migration, you can redeploy it by using this [command](https://github.com/TheJumpCloud/support/blob/f1158e590ecba446d31720610e7d1da800a3a91f/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20Change%20Lock%20Screen%20%26%20Desktop%20Background.md?plain=1#L4) 
 
 ### Changes to Registry
 
