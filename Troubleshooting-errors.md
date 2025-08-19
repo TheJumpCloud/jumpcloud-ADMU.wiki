@@ -77,3 +77,13 @@ The user folder redirection error can occur if the user to be migrated have one 
 6. Click on OK to close the Properties window.
 
 ![Redirected User Folder](images/redirectedFolder.png)
+
+## User Profile Folder Name Error
+
+This error occurs when a user's profile folder in C:\Users\ has a suffix like `.WORKGROUP` or `.ADMU` `(e.g., C:\Users\John.Doe.WORKGROUP)`. This naming convention is typically created automatically by ADMU during a domain migration. It's a mechanism to prevent conflicts with an existing user profile folder. The presence of this suffix indicates that the user's account has been part of a previous migration.
+
+## User Profile Previous SID Error
+
+This error is triggered when a user's profile in the Windows Registry contains a value named PreviousSID. This key is a clear indicator that the user account has been migrated using the JumpCloud Active Directory Migration Utility (ADMU). 
+
+This error is more of a notification than a critical failure. It provides essential history about the user's account.
