@@ -161,6 +161,7 @@ $BindAsAdmin = $false # Bind user as admin (default False)
 $JumpCloudAPIKey = '' # This field is required if the device is not eligible to use the systemContext API/ the systemContextBinding variable is set to false
 $JumpCloudOrgID = '' # This field is required if you use a MTP API Key
 $SetDefaultWindowsUser = $true # Set the default last logged on windows user to the JumpCloud user (default True)
+$ReportStatus = $false # Report status back to JumpCloud Description (default False)
 
 # Option to shutdown or restart
 # Restarting the system is the default behavior
