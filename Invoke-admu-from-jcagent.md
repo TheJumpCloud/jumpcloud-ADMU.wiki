@@ -121,7 +121,7 @@ During this phase, the CSV file can be edited and saved locally or on GitHub. Th
 
 In this phase, the [Remote Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) script will be used to remotely migrate AD users on devices. The remote migration script should be saved as a JumpCloud command. When the command is run on a device, it will download the CSV data either from GitHub or through directly as a CSV uploaded to the JumpCloud command.
 
-The remote migration script will search the CSV for a matching `LocalComputerName`, `SerialNumber` and non-null `JumpCloudUserName` and attempt to migrate users with the [PowerShell ADMU](https://www.powershellgallery.com/packages/JumpCloud.ADMU) module.
+The remote migration script will search the CSV for a matching `LocalComputerName`, `SerialNumber` and non-null `JumpCloudUserName` and attempt to migrate users with the JumpCloud ADMU executable file downloaded and saved to `C:\Windows\Temp` by the migration script.
 
 ##### Remote Migration Requirements
 
