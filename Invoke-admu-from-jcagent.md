@@ -196,6 +196,6 @@ When the JumpCloud command has run on some device, there should be a command res
 
 ![command-results-in-jumpcloud-console](images/command-results.png)
 
-When `$ReportStatus = $true`, the script updates the Device description field for a close to real-time migration updates.
+When `$ReportStatus = $true`, the script updates the Device description field for a close to real-time migration updates. This makes it easier to check on the status of the migration since command results does not output all the logs until the script if fully done running.
 <img width="915" height="142" alt="image" src="https://github.com/user-attachments/assets/a31cbdd2-bff7-4a0d-a2e4-aefa732f156e" />
 
