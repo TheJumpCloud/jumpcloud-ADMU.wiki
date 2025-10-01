@@ -195,3 +195,7 @@ It's recommended to change the default timeout command time of this script in th
 When the JumpCloud command has run on some device, there should be a command result object for that invocation. A successful migration should have a command result with an exit code of `0`. The Verbose logs of the ADMU tool are streamed to the JumpCloud command result log. Additional logs are stored in each device's `C:\Windows\Temp\jcadmu.log` file.
 
 ![command-results-in-jumpcloud-console](images/command-results.png)
+
+When `$ReportStatus = $true`, the script updates the Device description field for a close to real-time migration updates.
+<img width="915" height="142" alt="image" src="https://github.com/user-attachments/assets/a31cbdd2-bff7-4a0d-a2e4-aefa732f156e" />
+
