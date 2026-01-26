@@ -1,201 +1,276 @@
-The JumpCloud Agent can help admins migrate domain accounts to Local accounts by invoking the ADMU remotely.
+The JumpCloud Agent can help admins migrate domain accounts to local accounts by invoking the ADMU remotely.
 
-As with any automation task, information about systems needs to be gathered prior to running any scripts. In order to automate the process of migrating AD users on multiple systems, the JumpCloud agent must first be installed on the systems you wish to migrate. The agent will remotely gather user data from the systems to migrate.
+As with any automation task, information about systems needs to be gathered prior to running any scripts. In order to automate the process of migrating AD users on multiple systems, the JumpCloud agent must first be installed on the systems you wish to migrate.
 
 ## Overview
 
 The workflows described in this document can be used to remotely migrate AD users on devices where the JumpCloud agent is already installed. When the JumpCloud agent is installed on a device, the agent will query and store data about the device. This data is accessible through the JumpCloud Administrator Console and our [API](https://docs.jumpcloud.com/api/2.0/index.html#tag/System-Insights).
 
-### Remote Migration
+## Migration Approaches
 
-#### Migration with API Key vs System Context API
+As of ADMU version 2.12.0, there are **two approaches** for remote migration:
 
-In order to associate/bind a JumpCloud user to a device during remote migration, an API call to JumpCloud must be made while the ADMU tool is performing migration on an AD user. This API call can be done either with an API Key or the [System Context API](https://jumpcloud.com/support/use-system-context-authorization-with-jumpcloud-apis).
+1. **CSV-Based Migration** - Collect data centrally, populate a CSV file, and upload it to a JumpCloud Command
+2. **Description-Based Migration** - Deploy a recurring query script that stores migration data in each device's description field
 
-Devices can be enrolled in a JumpCloud Organization in several different ways. Only devices enrolled using an JumpCloud Administrator's [ConnectKey](https://jumpcloud.com/support/understand-the-agent#understanding-the-connect-key) are eligible to use the [System Context API](https://jumpcloud.com/support/use-system-context-authorization-with-jumpcloud-apis). If devices in your organization were enrolled using the user portal or though automated device enrollment (using a non-admin ConnectKey), these devices would not be eligible to use the System Context API key.
+Both approaches use the same [Remote Migration Script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1), but differ in how migration data is gathered and stored. Choose the approach that best fits your organization's workflow.
 
-If your AD devices are eligible to use the System Context API, the [Remote Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) script will not require you to enter an API Key/ OrgID.
+## Prerequisites
 
-If your AD devices are not eligible to use the System Context API, an API Key/ OrgID must be supplied when using the [Remote Invocation](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) script.
-
-### Prerequisites
-
-- GitHub Account (Optional if storing CSV in GitHub)
-- JumpCloud Admin Account API Key (Optional if using the System Context API)
-- [JumpCloud PowerShell Module](https://jumpcloud.com/support/install-the-jumpcloud-powershell-module) installed on a local device
+- JumpCloud Admin Account
+- JumpCloud Admin API Key (required for CSV approach or if not using System Context API)
+- [JumpCloud PowerShell Module](https://jumpcloud.com/support/install-the-jumpcloud-powershell-module) installed on a local device (for CSV approach)
 - AD users and devices to migrate
 
-There are generally three phases to the migration process:
+---
 
-#### Phase 1: Install the JumpCloud Agent on AD Devices
+## Approach 1: CSV-Based Migration
+
+This approach collects data centrally, generates a CSV file with migration mappings, and uploads the CSV to a JumpCloud Command.
+
+### Phase 1: Install the JumpCloud Agent on AD Devices
 
 In order to migrate devices remotely, the JumpCloud agent needs to be installed on AD managed devices. Refer to the JumpCloud documentation for [Installing the JumpCloud Agent](https://jumpcloud.com/support/install-the-agent-from-command-line#windows) to install the agent on managed devices.
 
 Any device that needs to be migrated should have the JumpCloud Agent installed. In the next phase, data collected by the JumpCloud agent will be used to identify AD users to migrate.
 
-#### Phase 2: Collect Data and Plan for Migration
+### Phase 2: Collect and Update Migration Data
 
-After installing the JumpCloud agent on all (or at least most) of the AD devices to migrate, data from each of these devices will be used to identify the AD users on each device and which users you plan to migrate. There are two scripts that can be used to get this data as a CSV and optionally update this data if you plan to use the System Context API for binding.
+After installing the JumpCloud agent on AD devices, use two scripts to collect data about AD users and prepare a CSV file for migration.
 
-1. [Collect Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1): Searching for and recording data about the systems. This script can be run on any local device.
-2. [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Update.ps1): Updating the CSV and optionally adding new data to the CSV.
+#### Step 1: Collect Data
 
-These two scripts have recently been updated, to support new features added to the ADMU as of the [2.8.0 release of the tool](https://github.com/TheJumpCloud/jumpcloud-ADMU/releases/tag/v2.8.0).
-
-##### Collecting Data
-
-The [Collect Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1) script is intended to be run on some JumpCloud Administrators local device. This script requires the [JumpCloud PowerShell Module](https://jumpcloud.com/support/install-the-jumpcloud-powershell-module) be installed.
-
-To run the data collection script, save script on your local device, `CD` into the directory you saved the script and run it using one of the following methods. **Note** Using GitHub to store this data is optional.
-
-###### Run the script and save the CSV in the present working directory:
-
-This command will export the data as a CSV in the current directory (or another directory of your choosing).
+The [Collect Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1) script queries the JumpCloud API for device and user data. Run this script on your local device with the JumpCloud PowerShell Module installed.
 
 ```powershell
 ./1_ADMU_Collect.ps1 -ExportToCSV -ExportPath $PWD
 ```
 
-###### Run the script and save the CSV in GitHub:
+This generates a CSV file with the following structure:
 
-Within GitHub create a private repository called `JumpCloud-ADMU-Discovery`. This repository name can be changed as long as the `$GHRepoName` variable is updated to match the repository name.
+| SID                                                | LocalPath               | LocalComputerName | LocalUsername  | JumpCloudUserName | JumpCloudUserID | JumpCloudSystemID        | SerialNumber |
+| -------------------------------------------------- | ----------------------- | ----------------- | -------------- | ----------------- | --------------- | ------------------------ | ------------ |
+| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | Win-George22T     | GeorgeCostanza |                   |                 | 68025540f5256aad5ea2a962 | 0982455f     |
+| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | GeorgeC-24F       | GeorgeCostanza |                   |                 | 67e1db3b0be5cffca16bc27e | beaf868e     |
 
-This command will create a CSV of data and also export the data to a GitHub repository
+Each row represents an AD user discovered on a device. The CSV should contain:
 
-```powershell
-./1_ADMU_Collect.ps1 -ExportToGitHub -GitHubUsername "your-gh-username" -GitHubToken "your-gh-token" -GitHubRepoName "Jumpcloud-ADMU-Discovery"
-```
+- **SID** - The Security Identifier of the AD user profile
+- **LocalPath** - The local path of the AD user profile
+- **LocalComputerName** - The name of the device
+- **LocalUsername** - The local username of the AD user profile
+- **JumpCloudUserName** - **(Required)** The JumpCloud username to migrate this AD user to
+- **JumpCloudUserID** - The JumpCloud user ID (required for System Context API binding)
+- **JumpCloudSystemID** - The JumpCloud system ID of the device
+- **SerialNumber** - The serial number of the device
 
-![gh-repo](images/gh-repo.png)
+**Manually populate the `JumpCloudUserName` column** for each AD user you want to migrate. This field is required for the migration script to process the user.
 
-After creating a CSV or optionally using a private GitHub repository to store this data. Open the CSV and view it's contents, the CSV file should look something like this:
+#### Step 2: Update Data
 
-| SID                                                | LocalPath               | LocalComputerName | LocalUsername                                      | JumpCloudUserName | JumpCloudUserID | JumpCloudSystemID        | SerialNumber |
-| -------------------------------------------------- | ----------------------- | ----------------- | -------------------------------------------------- | ----------------- | --------------- | ------------------------ | ------------ |
-| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | Win-George22T     | GeorgeCostanza                                     |                   |                 | 68025540f5256aad5ea2a962 | 0982455f     |
-| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | GeorgeC-24F       | S-1-12-1-1616384916-1297768490-51239584-3993624739 |                   |                 | 67e1db3b0be5cffca16bc27e | beaf868e     |
+The [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Update.ps1) script performs two functions:
 
-The CSV should contain a header for:
-
-- SID - The Security Identifier of the AD user profile
-- LocalPath - The local path of the AD User profile
-- LocalComputerName - The name of the device
-- LocalUsername - The local username of the AD user profile (this may display as the SID if the device has not contacted the domain in a while)
-- JumpCloudUserName - The JumpCloud username of which the AD user will be migrated to
-- JumpCloudUserID - The JumpCloud user ID of the user (optional and only required if using the System Context API)
-- JumpCloudSystemID - The JumpCloud system ID of the device
-- SerialNumber - The serial number of the device
-
-Each row should be populated with data from AD users on devices the JumpCloud agent is installed on. In order to migrate these users, the `JumpCloudUserName` field should be populated with the JumpCloud username of a matching JumpCloud use you want to migrate the AD user to. This field is required for the remote migration script to work.
-
-If you are using the System Context API, the `JumpCloudUserID` field should be populated with the JumpCloud user ID of the user you want to bind to the device. If you've manually populated a `JumpCloudUserName` in a row of data the [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Update.ps1) script will perform a lookup of the JumpCloud username and populate the `JumpCloudUserID` field with the corresponding JumpCloud user ID.
-
-##### Updating Data
-
-The [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Update.ps1) script can be used to add additional rows to the CSV and to update the `JumpCloudUserID` field with the corresponding JumpCloud user ID if a `JumpCloudUserName` is populated in the CSV. This script is intended to be run on any local device with the JumpCloud PowerShell module installed.
-
-To run the update script, save the script on your local device, `CD` into the directory you saved the script and run it using one of the following methods. **Note** Using GitHub to store this data is optional.
-
-###### Run the script and save the CSV in the present working directory:
-
-This command takes a `FilePath` parameter which should be the path of the CSV from the previous script. This command will import the CSV and update and `JumpCloudUserID` fields where the `JumpCloudUserName` field is populated.
-
-It will also query the JumpCloud API for any new devices and AD users that have been added to the organization since the first script was run and add them to the CSV.
+1. Looks up JumpCloud user IDs for usernames you populated
+2. Adds any new devices/users discovered since the initial collection
 
 ```powershell
 ./2_ADMU_Update.ps1 -FilePath ./jcdiscovery.csv
 ```
 
-After running the update script (assuming the `JumpCloudUserName` column was populated for a row), the CSV should look something like this:
+After running this script, the CSV will be populated with JumpCloud user IDs:
 
-| SID                                                | LocalPath               | LocalComputerName | LocalUsername                                      | JumpCloudUserName | JumpCloudUserID          | JumpCloudSystemID        | SerialNumber |
-| -------------------------------------------------- | ----------------------- | ----------------- | -------------------------------------------------- | ----------------- | ------------------------ | ------------------------ | ------------ |
-| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | Win-George22T     | GeorgeCostanza                                     | george.costanza   | 67dc4dcff81ebe26fcec1311 | 68025540f5256aad5ea2a962 | 0982455f     |
-| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | GeorgeC-24F       | S-1-12-1-1616384916-1297768490-51239584-3993624739 | george.costanza   | 67dc4dcff81ebe26fcec1311 | 67e1db3b0be5cffca16bc27e | beaf868e     |
+| SID                                                | LocalPath               | LocalComputerName | LocalUsername  | JumpCloudUserName | JumpCloudUserID          | JumpCloudSystemID        | SerialNumber |
+| -------------------------------------------------- | ----------------------- | ----------------- | -------------- | ----------------- | ------------------------ | ------------------------ | ------------ |
+| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | Win-George22T     | GeorgeCostanza | george.costanza   | 67dc4dcff81ebe26fcec1311 | 68025540f5256aad5ea2a962 | 0982455f     |
+| S-1-12-1-1616384916-1297768490-51239584-3993624739 | C:\Users\GeorgeCostanza | GeorgeC-24F       | GeorgeCostanza | george.costanza   | 67dc4dcff81ebe26fcec1311 | 67e1db3b0be5cffca16bc27e | beaf868e     |
 
-The `JumpCloudUserID` field should be populated with the corresponding JumpCloud user ID of the user you want to bind to the device. If you are using the System Context API to associate users to devices, this field is required. If you are using an API Key to associate users to devices, this field is optional.
+The `JumpCloudUserID` field is required if you're using the System Context API for user binding. If using an API Key for binding, this field is optional.
 
-During this phase, the CSV file can be edited and saved locally or on GitHub. The remote migration script will reference this data when performing the migration on devices.
+### Phase 3: Remote Migration with CSV
 
-#### Phase 3: Remote Migration
+Copy the contents of the [Remote Migration Script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) and create a new JumpCloud Command in the administrator console.
 
-In this phase, the [Remote Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) script will be used to remotely migrate AD users on devices. The remote migration script should be saved as a JumpCloud command. When the command is run on a device, it will download the CSV data either from GitHub or through directly as a CSV uploaded to the JumpCloud command.
-
-The remote migration script will search the CSV for a matching `LocalComputerName`, `SerialNumber` and non-null `JumpCloudUserName` and attempt to migrate users with the JumpCloud ADMU executable file downloaded and saved to `C:\Windows\Temp\gui_jcadmu.exe` by the migration script.
-
-##### Remote Migration Requirements
-
-A remote migration will fail and exit if the following conditions are not met:
-
-- The CSV row contains a null `JumpCloudUserName` field
-- The device running the migration script does not match a `LocalComputerName` and `SerialNumber` in the CSV
-- (Optional) The `JumpCloudUserID` field is null and the `$SystemContextBinding` parameter is set to `$true` in the script
-
-##### Remote Migration Steps
-
-Copy the contents of the [Remote Migration](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) script and create a new JumpCloud command in the administrator console.
-
-Populate each of the required variables for the script.
-
-Refer to the ADMU documentation for [parameter behavior](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md)
+Set the data source to CSV:
 
 ```pwsh
-# CSV or Github input
-$dataSource = 'csv' # csv or github
+# CSV or Description input
+$dataSource = 'CSV' # CSV or Description
+```
 
-# CSV variables only required if the dataSource is set to 'csv' this is the name of the CSV uploaded to the JumpCloud command
-$csvName = 'jcdiscovery.csv'
+Upload your CSV file to the JumpCloud Command:
 
-# Github variables only required if dataSource is set to 'github' and the csv is stored in a remote repo
-$GitHubUsername = ''
-$GitHubToken = '' # https://github.com/settings/tokens needs token to write/create repo
-$GitHubRepoName = 'Jumpcloud-ADMU-Discovery'
+![command-upload-csv-in-jumpcloud-console](images/command-file.png)
 
-# ADMU variables
+Configure the migration parameters in the script. Refer to the ADMU documentation for [parameter behavior](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md).
+
+---
+
+## Approach 2: Description-Based Migration
+
+This approach (available in ADMU v2.12.0+) uses a recurring script to query each device and store migration data directly in the device's description field. No CSV file is needed.
+
+### Phase 1: Install the JumpCloud Agent on AD Devices
+
+In order to migrate devices remotely, the JumpCloud agent needs to be installed on AD managed devices. Refer to the JumpCloud documentation for [Installing the JumpCloud Agent](https://jumpcloud.com/support/install-the-agent-from-command-line#windows) to install the agent on managed devices.
+
+### Phase 2: Deploy the Device Query Script
+
+Deploy the [DeviceQuery.ps1](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/DeviceInit/DeviceQuery.ps1) script as a **recurring JumpCloud Command** scoped to Windows devices.
+
+This script:
+
+- Discovers AD users on each device
+- Uses the System Context API to write migration data to the device's description field
+- Stores data as JSON in the device record
+
+#### Example Device Description JSON
+
+After the DeviceQuery script runs, each device's description field will contain JSON like this:
+
+```json
+[
+  {
+    "st": "Pending",
+    "msg": "Planned",
+    "sid": "S-1-12-1-1616384916-1297768490-51239584-3993624739",
+    "localPath": "C:\\Users\\GeorgeCostanza",
+    "un": null,
+    "uid": null,
+    "lastLogin": "2025-12-05T17:42:22.7950000Z"
+  },
+  {
+    "st": "Pending",
+    "msg": "Planned",
+    "sid": "S-1-12-1-3466645622-1152519358-2404555438-459629385",
+    "localPath": "C:\\Users\\ReidSullivan",
+    "un": null,
+    "uid": null,
+    "lastLogin": "2025-12-04T21:29:05.0660000Z"
+  }
+]
+```
+
+**JSON Field Definitions:**
+
+- **st** - Migration status (Pending, Complete, Failed)
+- **msg** - Status message (Planned, In Progress, etc.)
+- **sid** - Security Identifier of the AD user
+- **localPath** - Local path to the user profile
+- **un** - **(Required)** JumpCloud username to migrate to
+- **uid** - JumpCloud user ID (required for System Context API binding)
+- **lastLogin** - Timestamp of the user's last login
+
+### Phase 3: Populate JumpCloud User Mappings
+
+After the DeviceQuery script has run and populated device descriptions, you need to manually populate the `un` (username) and `uid` (user ID) fields for each user you want to migrate.
+
+This can be done by:
+
+1. **Manually editing** the device description field in the JumpCloud console
+2. **Using a script** to automate the mapping (sample automation script coming soon)
+
+For each user object in the JSON, populate:
+
+- `un` field with the JumpCloud username
+- `uid` field with the JumpCloud user ID (if using System Context API)
+
+### Phase 4: Remote Migration with Description
+
+Copy the contents of the [Remote Migration Script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1) and create a new JumpCloud Command.
+
+Set the data source to Description:
+
+```pwsh
+# CSV or Description input
+$dataSource = 'Description' # CSV or Description
+```
+
+When the script runs on a device, it will:
+
+1. Read the device's own description field
+2. Parse the JSON for users with populated `un` and `uid` fields
+3. Migrate those users using the ADMU executable
+
+No CSV upload is required for this approach.
+
+---
+
+## Remote Migration Configuration
+
+Both migration approaches use the same [Remote Migration Script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1). Configure these variables based on your migration requirements:
+
+### Migration with API Key vs System Context API
+
+To associate/bind a JumpCloud user to a device during migration, an API call to JumpCloud must be made. This can be done with:
+
+1. **API Key** - Use an admin API key (`$systemContextBinding = $false`)
+2. **System Context API** - Device makes API calls on its own behalf (`$systemContextBinding = $true`)
+
+Devices enrolled using an admin's [ConnectKey](https://jumpcloud.com/support/understand-the-agent#understanding-the-connect-key) are eligible to use the [System Context API](https://jumpcloud.com/support/use-system-context-authorization-with-jumpcloud-apis). Devices enrolled via user portal or non-admin ConnectKey require an API Key.
+
+### Script Configuration Variables
+
+```pwsh
+# Data source: CSV or Description
+$dataSource = 'CSV' # CSV or Description
+
+# CSV variables (only required if dataSource is 'CSV')
+$csvName = 'jcdiscovery.csv' # Name of the CSV file uploaded to the command
+
+# ADMU migration parameters
 $TempPassword = 'Temp123!Temp123!'
 $LeaveDomain = $true
 $ForceReboot = $true
 $UpdateHomePath = $false
 $AutoBindJCUser = $true
 $BindAsAdmin = $false # Bind user as admin (default False)
-$JumpCloudAPIKey = '' # This field is required if the device is not eligible to use the systemContext API/ the systemContextBinding variable is set to false
-$JumpCloudOrgID = '' # This field is required if you use a MTP API Key
-$SetDefaultWindowsUser = $true # Set the default last logged on windows user to the JumpCloud user (default True)
-$ReportStatus = $false # Report status back to JumpCloud Description (default False)
+$JumpCloudAPIKey = '' # Required if systemContextBinding is false
+$JumpCloudOrgID = '' # Required if using MSP API Key
+$SetDefaultWindowsUser = $true # Set last logged on user (default True)
+$ReportStatus = $false # Update device description with status (default False)
 
-# Option to shutdown or restart
-# Restarting the system is the default behavior
-# If you want to shutdown the system, set the postMigrationBehavior to Shutdown
-# The 'shutdown' behavior performs a shutdown of the system in a much faster manner than 'restart' which can take 5 mins form the time the command is issued
+# Post-migration behavior
 $postMigrationBehavior = 'Restart' # Restart or Shutdown
 
-# option to bind using the systemContext API
-$systemContextBinding = $false # Bind using the systemContext API (default False)
-# If you want to bind using the systemContext API, set the systemContextBinding to true
-# The systemContextBinding option is only available for devices that have enrolled a device using a JumpCloud Administrators Connect Key
-# for more information, see the JumpCloud documentation: https://docs.jumpcloud.com/api/2.0/index.html#section/System-Context
+# Option to remove the existing MDM
+$removeMDM = $false # Remove the existing MDM (default false)
+
+# System Context API binding
+$systemContextBinding = $false # Bind using System Context API (default False)
 ```
 
-If using a CSV, set the `$dataSource` variable to `csv` and upload the CSV to the JumpCloud command.
+Refer to the ADMU documentation for [parameter behavior](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU/Docs/Start-Migration.md).
 
-![command-upload-csv-in-jumpcloud-console](images/command-file.png)
+## Running the Remote Migration
 
-If using GitHub, set the `$dataSource` variable to `github` and populate the `$GitHubUsername`, `$GitHubToken` and `$GitHubRepoName` variables.
+### Remote Migration Requirements
 
-![command-window-in-jumpcloud-console](images/command-window.png)
+A remote migration will fail and exit if:
 
-The remote migration script should be run on the same systems the discovery script was run. User accounts will be remotely converted to local accounts and if the auto-bind parameter is set those users will be bound as JumpCloud users to those systems.
+- The `JumpCloudUserName` (CSV) or `un` (Description) field is null/empty
+- The device does not match expected identifiers in the data source
+- The `JumpCloudUserID`/`uid` field is null when using System Context API (`$systemContextBinding = $true`)
+
+### Command Scope and Timeout
+
+Scope the command to the devices you want to migrate:
 
 ![command-scope-in-jumpcloud-console](images/command-scope.png)
 
-It's recommended to change the default timeout command time of this script in the JumpCloud console as some accounts with larger data sets can take more than the default two min timeout to complete migration. There's no harm in increasing the value to 900 seconds (15 mins).
+**Increase the command timeout** to at least 900 seconds (15 minutes) for accounts with large profiles:
 
 ![command-timeout-in-jumpcloud-console](images/command-timeout.png)
 
-When the JumpCloud command has run on some device, there should be a command result object for that invocation. A successful migration should have a command result with an exit code of `0`. The Verbose logs of the ADMU tool are streamed to the JumpCloud command result log. Additional logs are stored in each device's `C:\Windows\Temp\jcadmu.log` file.
+### Monitoring Migration Results
+
+When the command completes, check the command result:
+
+- **Exit code 0** indicates successful migration
+- Verbose ADMU logs are streamed to the command result
+- Additional logs stored at `C:\Windows\Temp\jcadmu.log` on each device
 
 ![command-results-in-jumpcloud-console](images/command-results.png)
 
-When `$ReportStatus = $true`, the script updates the Device description field for a close to real-time migration updates. This makes it easier to check on the status of the migration since command results does not output all the logs until the script if fully done running.
-<img width="915" height="142" alt="image" src="https://github.com/user-attachments/assets/a31cbdd2-bff7-4a0d-a2e4-aefa732f156e" />
+When `$ReportStatus = $true`, the script updates the device description field with near real-time migration updates, making it easier to monitor progress:
 
+<img width="915" height="142" alt="image" src="https://github.com/user-attachments/assets/a31cbdd2-bff7-4a0d-a2e4-aefa732f156e" />
