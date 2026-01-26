@@ -1,36 +1,58 @@
-When a computer is bound to AD, it forms a Secure Channel between the system and the domain controller. Once this channel has been established, it renews automatically. By default, this Secure Channel is renegotiated every 30 days and is renewed before the expiration date. AD systems with a Secure Channel to the domain controller can securely execute Active Directory tasks, jobs and queries. If the Secure Channel is not renewed the system and domain controller relationship may exist in a broken state.
+# Computer Account Secure Channel
 
-The current state of the secure channel is shown in the GUI tool under 'System Information > Domain Name'.
+When a computer is bound to Active Directory, it forms a **Secure Channel** between the system and the domain controller. Once this channel has been established, it renews automatically. By default, this Secure Channel is renegotiated every 30 days and is renewed before the expiration date. AD systems with a working Secure Channel can securely execute Active Directory tasks, jobs, and queries. If the Secure Channel is not renewed, the system and domain controller relationship may exist in a broken state.
 
-If the Secure Channel of a system is broken, account names will be listed as security identifiers (SIDs) instead of account names. The ADMU does not require a repaired Secure Channel as it does not rely on AD.
+## How This Affects ADMU
+
+**Important:** The ADMU tool **does not require a working Secure Channel** to perform migrations. This is a key advantage that allows ADMU to migrate users even on systems that have been disconnected from the domain for extended periods.
+
+### Identifying Broken Secure Channels
+
+The current state of the Secure Channel is shown in the ADMU GUI under the **System Information** panel:
+
+- **Working Secure Channel**: Domain user accounts display as readable usernames (e.g., `DOMAIN\username`)
+- **Broken Secure Channel**: Account names display as Security Identifiers (SIDs) instead (e.g., `S-1-5-21-...`)
+
+> **Note:** If you see SIDs instead of usernames in the GUI, the Secure Channel is broken. However, ADMU can still successfully migrate these accounts.
 
 ![gui_secure_channel](images/admu_gui_v200_secureChannel.png)
+_Note: Screenshot displays an older version of the ADMU GUI_
 
-If the Secure Channel is broken, it can be repaired
-If the system's Secure Channel is in a broken state, the Secure Channel can likely be restored. In order to restore the Secure Channel, the system must be able to connect to the domain controller.
+## Repairing the Secure Channel (Optional)
 
-A PowerShell command can be run on the target system to repair the Secure Channel:
+While **not required for ADMU migration**, you may want to repair the Secure Channel if you need to perform other domain-dependent operations before migration. The system must be able to connect to a domain controller to restore the Secure Channel.
 
-**Option 1:**
+### Option 1: Test and Repair
+
+Run this PowerShell command on the target system:
 
 ```powershell
 Test-ComputerSecureChannel -Repair -Credential (Get-Credential)
 ```
 
-The command should return True if successful.
+The command should return `True` if successful.
 
-If the following PowerShell command is ran:
+**Verify the repair:**
 
 ```powershell
 Test-ComputerSecureChannel -Verbose
 ```
 
-The command should return "The Secure Channel between the local computer and the domain is in good condition."
+Successful output: `"The Secure Channel between the local computer and the domain is in good condition."`
 
-**Option 2:**
+### Option 2: Reset Machine Password
+
+Alternatively, reset the computer account password:
 
 ```powershell
-Reset-ComputerMachinePassword –server -credential (Get-Credential)
+Reset-ComputerMachinePassword -Server <DomainControllerName> -Credential (Get-Credential)
 ```
 
-Additional information about [Secure Channel](https://social.technet.microsoft.com/wiki/contents/articles/24644.detailed-concepts-secure-channel-explained.aspx) can be found on Microsoft's TechNet site.
+Replace `<DomainControllerName>` with your domain controller's name or FQDN (e.g., `DC01` or `dc01.contoso.com`).
+
+---
+
+**Additional Resources:**
+
+- [Microsoft: Secure Channel Explained](https://learn.microsoft.com/en-us/archive/technet-wiki/24644.detailed-concepts-secure-channel-explained)
+- [Microsoft: Test-ComputerSecureChannel cmdlet](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel)
