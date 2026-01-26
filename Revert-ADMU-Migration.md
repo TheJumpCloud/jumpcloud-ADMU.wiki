@@ -30,7 +30,9 @@ In this case, a temporary profile at C:\Users\TEMP is created, and files/changes
 1. Launch the ADMU GUI (`gui_jcadmu.exe`)
 2. Navigate to the **Migrated Accounts** tab
 3. Select the user profile to revert\
-4. Click **Revert**
+4. Click **Restore Profile**
+
+![Previously Migrated Accounts](images/previouslyMigratedAccounts.png)
 
 The GUI will automatically:
 
