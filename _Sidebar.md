@@ -1,7 +1,6 @@
 # Overview
 
 - [Introduction](Home)
-- [Getting Started](Getting-Started)
 
 ## Details
 
