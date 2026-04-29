@@ -10,10 +10,17 @@ The workflows described in this document can be used to remotely migrate AD user
 
 As of ADMU version 2.12.0, there are **two approaches** for remote migration:
 
-1. **CSV-Based Migration** - Collect data centrally, populate a CSV file, and upload it to a JumpCloud Command
-2. **Description-Based Migration** - Deploy a recurring query script that stores migration data in each device's description field
+1. **CSV-Based Migration**
+2. **Description-Based Migration**
 
 Both approaches use the same [Remote Migration Script](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/3_ADMU_Invoke.ps1), but differ in how migration data is gathered and stored. Choose the approach that best fits your organization's workflow.
+
+The following sections outline the prerequisites and steps for each approach. At the highest level, both approaches involve:
+
+- Installing the JumpCloud agent on AD managed devices
+- Collecting migration data (either via CSV or device description)
+- Editing the migration data (determining which AD users to migrate to a valid JumpCloud user)
+- Deploying the migration script as a JumpCloud Command to perform the migrations remotely
 
 ## Prerequisites
 
@@ -26,7 +33,7 @@ Both approaches use the same [Remote Migration Script](https://github.com/TheJum
 
 ## Approach 1: CSV-Based Migration
 
-This approach collects data centrally, generates a CSV file with migration mappings, and uploads the CSV to a JumpCloud Command.
+In this approach, a CSV file is generated using the [JumpCloud PowerShell Module](https://jumpcloud.com/support/install-the-jumpcloud-powershell-module) to collect data about AD users on devices with the JumpCloud agent installed. The CSV file is then edited manually to specify which AD users to migrate, and finally uploaded to a JumpCloud Command to perform the migrations.
 
 ### Phase 1: Install the JumpCloud Agent on AD Devices
 
@@ -42,11 +49,13 @@ After installing the JumpCloud agent on AD devices, use two scripts to collect d
 
 The [Collect Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/1_ADMU_Collect.ps1) script queries the JumpCloud API for device and user data. Run this script on your local device with the JumpCloud PowerShell Module installed.
 
+Before
+
 ```powershell
 ./1_ADMU_Collect.ps1 -ExportToCSV -ExportPath $PWD
 ```
 
-This generates a CSV file with the following structure:
+This generates a CSV file in the current directory with the following structure:
 
 | SID                                                | LocalPath               | LocalComputerName | LocalUsername  | JumpCloudUserName | JumpCloudUserID | JumpCloudSystemID        | SerialNumber |
 | -------------------------------------------------- | ----------------------- | ----------------- | -------------- | ----------------- | --------------- | ------------------------ | ------------ |
@@ -71,7 +80,10 @@ Each row represents an AD user discovered on a device. The CSV should contain:
 The [Update Data](https://github.com/TheJumpCloud/jumpcloud-ADMU/blob/master/jumpcloud-ADMU-Advanced-Deployment/InvokeFromJCAgent/2_ADMU_Update.ps1) script performs two functions:
 
 1. Looks up JumpCloud user IDs for usernames you populated
+   1. If a username does not exist in JumpCloud, this script will leave the `JumpCloudUserID` field blank
+   2. If a username exists, it will populate the `JumpCloudUserID` field accordingly
 2. Adds any new devices/users discovered since the initial collection
+   1. New rows will be appended to the existing CSV file
 
 ```powershell
 ./2_ADMU_Update.ps1 -FilePath ./jcdiscovery.csv
