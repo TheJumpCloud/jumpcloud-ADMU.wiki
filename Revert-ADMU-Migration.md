@@ -40,6 +40,16 @@ The GUI will automatically:
 - Preserve migrated files with a `_migrated` suffix
 - Update the ProfileImagePath in the registry
 
+Reverting with an off-domain account
+
+1. Launch the ADMU GUI (`gui_jcadmu.exe`)
+2. Navigate to the **Migrated Accounts** tab
+3. Select the user profile to revert\
+4. Click **Restore Profile**
+<img width="1010" height="575" alt="image" src="https://github.com/user-attachments/assets/37e3f1c2-7e1c-48f9-b22d-057e3fd25e80" />
+
+**Important:** You must rebind it to the domain before the AD user can log back in.
+
 ### Using the CLI (PowerShell Module)
 
 Use the `Start-Reversion` cmdlet to revert a migration programmatically:
