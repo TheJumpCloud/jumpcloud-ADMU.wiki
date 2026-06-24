@@ -49,6 +49,7 @@ Reverting with an off-domain account
 <img width="1010" height="575" alt="image" src="https://github.com/user-attachments/assets/37e3f1c2-7e1c-48f9-b22d-057e3fd25e80" />
 
 **Important:** You must rebind it to the domain before the AD user can log back in.
+See the [Rebinding to the Domain](#rebinding-to-the-domain) section below.
 
 ### Using the CLI (PowerShell Module)
 
