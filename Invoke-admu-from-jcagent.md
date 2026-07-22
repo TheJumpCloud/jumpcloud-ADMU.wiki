@@ -175,7 +175,7 @@ A device with a **single fresh AD user** (under default `Auto` mode) gets that u
 ]
 ```
 
-A device with **multiple fresh AD users** (under default `Auto` mode) gets every user marked `Skip` until an admin picks one. The discovery fields make it easy to spot the active user — here, George logged in yesterday and has 12 GB on disk, while Reid's profile hasn't been written to in over a year and is essentially empty:
+A device with **multiple AD users** (under default `Auto` mode) gets every user marked `Skip` until an admin picks one. The discovery fields make it easy to spot the active user — here, George logged in yesterday and has 12 GB on disk, while Reid's profile hasn't been written to in over a year and is essentially empty:
 
 ```json
 [
