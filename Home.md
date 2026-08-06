@@ -1,6 +1,6 @@
 # JumpCloud Active Directory Migration Utility (ADMU)
 
-![ADMU Migration Flow](https://github.com/TheJumpCloud/jumpcloud-ADMU/wiki/images/admu-overview.png)
+![admu-landging-image](images/ADMU-landing.png)
 
 ## Overview
 The JumpCloud Active Directory Migration Utility (ADMU) is an automation tool designed to help administrators migrate Windows devices and users from Active Directory (AD) or Entra ID (Azure AD) to JumpCloud management—without disrupting user profiles, data, or productivity.
